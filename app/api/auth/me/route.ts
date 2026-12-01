@@ -36,7 +36,11 @@ export async function GET() {
     return NextResponse.json({ user }, { status: 200 });
   } catch (error) {
     console.error("Failed to fetch current user session:", error);
-    return NextResponse.json({ user: null }, { status: 200 });
+
+  return NextResponse.json(
+    { error: "Unable to verify session" },
+    { status: 500 }
+  );
   }
 }
 

@@ -6,6 +6,11 @@ import {
   Bell,
   Plus,
   User,
+  Check,
+  X,
+  Mail,
+  Phone,
+  Clock,
 } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -40,26 +45,7 @@ const MINE = [
   PROPERTIES[4]!,
 ];
 
-const REQUESTS = [
-  {
-    tenant: "Aarav Sharma",
-    property: "Skyline Residency",
-    when: "16 Aug",
-    status: "New",
-  },
-  {
-    tenant: "Neha Verma",
-    property: "Urban Nest",
-    when: "14 Aug",
-    status: "Visit scheduled",
-  },
-  {
-    tenant: "Imran Qureshi",
-    property: "Skyline Residency",
-    when: "11 Aug",
-    status: "Declined",
-  },
-];
+
 
 const NOTIFICATIONS = [
   {
@@ -84,6 +70,15 @@ type LandlordProperty = {
   city: string;
   locality: string;
   rent: number;
+  rentalMode: string;
+  roomPricingMode: string;
+  rentalUnits: {
+    id: string;
+    name: string;
+    description: string | null;
+    rent: number | string;
+    status: string;
+  }[];
   area: number;
   bedrooms: number;
   bathrooms: number;
@@ -109,11 +104,56 @@ type LandlordProperty = {
   } | null;
 };
 
+type RentalRequest = {
+  id: string;
+  tenantId: string;
+  propertyId: string;
+  message: string | null;
+  status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED";
+  response: string | null;
+  createdAt: string;
+  updatedAt: string;
+  tenant: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string | null;
+  };
+  property: {
+    id: string;
+    title: string;
+    city: string;
+    locality: string;
+    rent: number | string;
+    status: string;
+    images: {
+      id: string;
+      url: string;
+      sortOrder: number;
+    }[];
+  };
+};
+const validTabs = [
+  "properties",
+  "requests",
+  "trust",
+  "estimates",
+  "notifications",
+  "profile",
+] as const;
+
+type DashboardTab = (typeof validTabs)[number];
+
 export default function LandlordDashboardClient() {
   const [properties, setProperties] = useState<LandlordProperty[]>([]);
   const [loadingProperties, setLoadingProperties] = useState(true);
   const [propertiesError, setPropertiesError] = useState("");
-
+  const [rentalRequests, setRentalRequests] = useState<RentalRequest[]>([]);
+  const [loadingRequests, setLoadingRequests] = useState(true);
+  const [requestsError, setRequestsError] = useState("");
+  const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
+  const [requestActionError, setRequestActionError] = useState("");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("properties");
   useEffect(() => {
     let active = true;
 
@@ -157,6 +197,143 @@ export default function LandlordDashboardClient() {
       active = false;
     };
   }, []);
+  useEffect(() => {
+    let active = true;
+
+    async function fetchRentalRequests() {
+      try {
+        setLoadingRequests(true);
+        setRequestsError("");
+
+        const response = await fetch("/api/landlord/rental-requests", {
+          method: "GET",
+          cache: "no-store",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load rental requests.");
+        }
+
+        if (active) {
+          setRentalRequests(data.rentalRequests ?? []);
+        }
+      } catch (error) {
+        if (active) {
+          setRequestsError(
+            error instanceof Error
+              ? error.message
+              : "Something went wrong while loading rental requests.",
+          );
+        }
+      } finally {
+        if (active) {
+          setLoadingRequests(false);
+        }
+      }
+    }
+
+    fetchRentalRequests();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
+    function syncTabFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get("tab");
+
+      if (validTabs.includes(tab as DashboardTab)) {
+        setActiveTab(tab as DashboardTab);
+      } else {
+        setActiveTab("properties");
+      }
+    }
+
+    syncTabFromUrl();
+
+    window.addEventListener("popstate", syncTabFromUrl);
+
+    return () => {
+      window.removeEventListener("popstate", syncTabFromUrl);
+    };
+  }, []);
+
+  function handleTabChange(value: string) {
+    if (!validTabs.includes(value as DashboardTab)) return;
+
+    const tab = value as DashboardTab;
+    setActiveTab(tab);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", tab);
+
+    window.history.pushState({}, "", url);
+  }
+
+  async function handleRentalRequest(requestId: string, action: "ACCEPT" | "REJECT") {
+    try {
+      setProcessingRequestId(requestId);
+      setRequestActionError("");
+
+      const response = await fetch(
+        `/api/landlord/rental-requests/${requestId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ action }),
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || `Unable to ${action.toLowerCase()} request.`);
+      }
+
+      // Refresh rental requests so cancelled competing requests
+      // and the final request status are reflected correctly.
+      const requestsResponse = await fetch("/api/landlord/rental-requests", {
+        cache: "no-store",
+      });
+
+      const requestsData = await requestsResponse.json();
+
+      if (!requestsResponse.ok) {
+        throw new Error(
+          requestsData.error || "Request was updated, but the list could not refresh.",
+        );
+      }
+
+      setRentalRequests(requestsData.rentalRequests ?? []);
+
+      // Accepting a request changes the property status to RENTED.
+      // Refresh the landlord's property list too.
+      if (action === "ACCEPT") {
+        const propertiesResponse = await fetch("/api/landlord/properties", {
+          cache: "no-store",
+        });
+
+        const propertiesData = await propertiesResponse.json();
+
+        if (propertiesResponse.ok) {
+          setProperties(propertiesData.properties ?? []);
+        }
+      }
+    } catch (error) {
+      setRequestActionError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while updating the request.",
+      );
+    } finally {
+      setProcessingRequestId(null);
+    }
+  }
 
   const monthly = properties.reduce(
     (sum, property) => sum + property.rent,
@@ -179,6 +356,7 @@ export default function LandlordDashboardClient() {
       ) / currentAssessments.length
     )
     : "—";
+
 
   return (
     <DashboardShell
@@ -229,8 +407,12 @@ export default function LandlordDashboardClient() {
 
         <StatCard
           label="Open requests"
-          value="—"
-          hint="Rental request tracking not connected"
+          value={
+            loadingRequests
+              ? "..."
+              : rentalRequests.filter((request) => request.status === "PENDING").length
+          }
+          hint="Requests awaiting your response"
           tone="warm"
         />
 
@@ -243,7 +425,8 @@ export default function LandlordDashboardClient() {
 
       {/* Dashboard Tabs */}
       <Tabs
-        defaultValue="properties"
+        value={activeTab}
+        onValueChange={handleTabChange}
         className="mt-8"
       >
         <TabsList className="flex-wrap">
@@ -309,6 +492,13 @@ export default function LandlordDashboardClient() {
               ) : (
                 properties.map((property) => {
                   const assessment = property.latestAssessment;
+                  const rents =
+                    property.rentalUnits?.length > 0
+                      ? property.rentalUnits.map((unit) => Number(unit.rent))
+                      : [Number(property.rent)];
+
+                  const minRent = Math.min(...rents);
+                  const maxRent = Math.max(...rents);
 
                   const hasCurrentAssessment =
                     assessment &&
@@ -343,13 +533,21 @@ export default function LandlordDashboardClient() {
 
                       <div className="text-right">
                         <p className="text-sm font-semibold">
-                          {formatINR(property.rent)}
+                          {minRent === maxRent
+                            ? formatINR(minRent)
+                            : `${formatINR(minRent)} – ${formatINR(maxRent)}`}
                         </p>
+
+                        {minRent !== maxRent && (
+                          <p className="text-xs text-muted-foreground">
+                            Monthly rent range
+                          </p>
+                        )}
+
                         <p className="text-xs text-muted-foreground capitalize">
                           {property.status.toLowerCase().replaceAll("_", " ")}
                         </p>
                       </div>
-
                       {hasCurrentAssessment ? (
                         <RiskChip score={assessment.trustScore} />
                       ) : (
@@ -375,46 +573,153 @@ export default function LandlordDashboardClient() {
         {/* ==================== */}
         {/* RENTAL REQUESTS */}
         {/* ==================== */}
-        <TabsContent
-          value="requests"
-          className="mt-6"
-        >
+        <TabsContent value="requests" className="mt-6">
           <Panel
             title="Rental Requests"
-            description="Tenant enquiries awaiting your response."
+            description="Review tenant enquiries and manage requests for your properties."
           >
-            <ul className="space-y-3">
-              {REQUESTS.map((request) => (
-                <li
-                  key={`${request.tenant}-${request.property}`}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3"
-                >
-                  <div>
-                    <p className="text-sm font-medium">
-                      {request.tenant}
-                    </p>
+            <div className="space-y-4">
+              {requestActionError && (
+                <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+                  {requestActionError}
+                </p>
+              )}
 
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {request.property} ·{" "}
-                      {request.when}
-                    </p>
-                  </div>
+              {loadingRequests ? (
+                <p className="py-8 text-center text-sm text-muted-foreground">
+                  Loading rental requests...
+                </p>
+              ) : requestsError ? (
+                <p className="py-8 text-center text-sm text-destructive">
+                  {requestsError}
+                </p>
+              ) : rentalRequests.length === 0 ? (
+                <div className="py-10 text-center">
+                  <p className="font-medium">No rental requests yet.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Tenant requests for your published properties will appear here.
+                  </p>
+                </div>
+              ) : (
+                rentalRequests.map((request) => {
+                  const isProcessing = processingRequestId === request.id;
 
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-card px-3 py-1 text-xs font-semibold text-muted-foreground">
-                      {request.status}
-                    </span>
-
-                    <Button
-                      size="sm"
-                      variant="outline"
+                  return (
+                    <div
+                      key={request.id}
+                      className="rounded-xl border border-border bg-surface p-4"
                     >
-                      Respond
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-start gap-3">
+                          {request.property.images[0]?.url ? (
+                            <img
+                              src={request.property.images[0].url}
+                              alt={request.property.title}
+                              className="size-16 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <div className="grid size-16 shrink-0 place-items-center rounded-lg bg-muted text-xs text-muted-foreground">
+                              No image
+                            </div>
+                          )}
+
+                          <div className="min-w-0">
+                            <p className="font-semibold">{request.tenant.name}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {request.property.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {request.property.locality}, {request.property.city}
+                            </p>
+                            <p className="mt-1 text-sm font-medium">
+                              {formatINR(Number(request.property.rent))}/month
+                            </p>
+                          </div>
+                        </div>
+
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${request.status === "PENDING"
+                            ? "bg-amber-500/10 text-amber-700"
+                            : request.status === "ACCEPTED"
+                              ? "bg-emerald-500/10 text-emerald-700"
+                              : request.status === "REJECTED"
+                                ? "bg-destructive/10 text-destructive"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                        >
+                          {request.status.charAt(0) +
+                            request.status.slice(1).toLowerCase()}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 space-y-2 border-t border-border pt-3">
+                        <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1.5">
+                            <Mail className="size-3.5" />
+                            {request.tenant.email}
+                          </span>
+
+                          {request.tenant.phone && (
+                            <span className="flex items-center gap-1.5">
+                              <Phone className="size-3.5" />
+                              {request.tenant.phone}
+                            </span>
+                          )}
+
+                          <span className="flex items-center gap-1.5">
+                            <Clock className="size-3.5" />
+                            {new Date(request.createdAt).toLocaleString("en-IN", {
+                              dateStyle: "medium",
+                              timeStyle: "short",
+                            })}
+                          </span>
+                        </div>
+
+                        {request.message && (
+                          <div className="rounded-lg bg-background p-3">
+                            <p className="text-xs font-semibold text-muted-foreground">
+                              TENANT MESSAGE
+                            </p>
+                            <p className="mt-1 whitespace-pre-wrap text-sm">
+                              {request.message}
+                            </p>
+                          </div>
+                        )}
+
+                        {request.response && (
+                          <p className="text-sm text-muted-foreground">
+                            **Response:** {request.response}
+                          </p>
+                        )}
+                      </div>
+
+                      {request.status === "PENDING" && (
+                        <div className="mt-4 flex flex-wrap justify-end gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={isProcessing}
+                            onClick={() => handleRentalRequest(request.id, "REJECT")}
+                          >
+                            <X className="mr-1 size-4" />
+                            Reject
+                          </Button>
+
+                          <Button
+                            size="sm"
+                            disabled={isProcessing}
+                            onClick={() => handleRentalRequest(request.id, "ACCEPT")}
+                          >
+                            <Check className="mr-1 size-4" />
+                            {isProcessing ? "Processing..." : "Accept"}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </Panel>
         </TabsContent>
 
@@ -502,6 +807,13 @@ export default function LandlordDashboardClient() {
                   const assessment = property.latestAssessment;
                   const low = assessment?.estimatedRentLow;
                   const high = assessment?.estimatedRentHigh;
+                  const rents =
+                    property.rentalUnits?.length > 0
+                      ? property.rentalUnits.map((unit) => Number(unit.rent))
+                      : [Number(property.rent)];
+
+                  const minRent = Math.min(...rents);
+                  const maxRent = Math.max(...rents);
 
                   return (
                     <div
@@ -522,7 +834,9 @@ export default function LandlordDashboardClient() {
 
                       <div className="text-right">
                         <p className="text-sm font-semibold">
-                          {formatINR(property.rent)} listed
+                          {minRent === maxRent
+                            ? `${formatINR(minRent)} listed`
+                            : `${formatINR(minRent)} – ${formatINR(maxRent)} listed`}
                         </p>
 
                         <p className="text-xs text-muted-foreground">

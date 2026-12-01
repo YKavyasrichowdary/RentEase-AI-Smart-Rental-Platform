@@ -12,8 +12,15 @@ import {
   type Property,
 } from "@/lib/rentease-data";
 
+type SearchResultProperty = Property & {
+  rentRange: {
+    min: number;
+    max: number;
+  };
+};
+
 interface SearchResultsProps {
-  results: Property[];
+  results: SearchResultProperty[];
   searching: boolean;
   onReset: () => void;
 }
@@ -26,10 +33,10 @@ export function SearchResults({
   const minimumRent =
     results.length > 0
       ? Math.min(
-          ...results.map(
-            (property) => property.rent,
-          ),
-        )
+        ...results.map(
+          (property) => property.rent,
+        ),
+      )
       : null;
 
   return (
@@ -45,8 +52,8 @@ export function SearchResults({
           Rent range shown per month{" "}
           {minimumRent !== null
             ? `· from ${formatINR(
-                minimumRent,
-              )}`
+              minimumRent,
+            )}`
             : ""}
         </p>
       </div>
@@ -71,6 +78,7 @@ export function SearchResults({
               <PropertyCard
                 key={property.id}
                 property={property}
+                rentRange={property.rentRange}
                 index={index}
                 variant="wide"
               />

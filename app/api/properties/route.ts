@@ -18,7 +18,12 @@ function getFallbackProperties() {
     bedrooms: p.beds,
     bathrooms: p.baths,
     furnishing: p.furnishing,
+    amenities: p.amenities,
     status: "PUBLISHED",
+    rentalMode: "ENTIRE_PROPERTY" as const,
+    roomPricingMode: "COMMON" as const,
+    rentalUnits: [],
+    availableUnitsCount: 1,
     images: p.images.map((img, i) => ({
       id: `${p.id}-img-${i}`,
       url: typeof img === "string" ? img : img.src,
@@ -30,14 +35,22 @@ function getFallbackProperties() {
       name: p.landlord.name,
       createdAt: new Date().toISOString(),
     },
+    latestAssessment: {
+      trustScore: p.trustScore,
+      signals: p.signals,
+      estimatedRentLow: p.estimate.low,
+      estimatedRentMid: Math.round((p.estimate.low + p.estimate.high) / 2),
+      estimatedRentHigh: p.estimate.high,
+      propertyUpdatedAt: new Date().toISOString(),
+    },
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   }));
 }
 
+
 export async function POST(request: Request) {
   try {
-    // 1. Make sure the user is a logged-in landlord
     const { user, error } = await requireRole(["LANDLORD"]);
 
     if (error === "UNAUTHORIZED") {
@@ -54,7 +67,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Read request body
     const body = await request.json();
 
     const {
@@ -70,10 +82,44 @@ export async function POST(request: Request) {
       bedrooms,
       bathrooms,
       furnishing,
-      amenities
+      amenities,
+      rentalMode = "ENTIRE_PROPERTY",
+      roomPricingMode = "COMMON",
+      rooms,
     } = body;
 
-    // 3. Validate required fields
+    // Validate listing mode
+    if (
+      !["ENTIRE_PROPERTY", "INDIVIDUAL_ROOMS"].includes(rentalMode)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid rental mode." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      !["COMMON", "INDIVIDUAL"].includes(roomPricingMode)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid room pricing mode." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      rentalMode === "ENTIRE_PROPERTY" &&
+      roomPricingMode !== "COMMON"
+    ) {
+      return NextResponse.json(
+        {
+          error: "Entire property listings must use common pricing.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Validate required property fields
     if (
       typeof title !== "string" ||
       typeof description !== "string" ||
@@ -81,20 +127,16 @@ export async function POST(request: Request) {
       typeof city !== "string" ||
       typeof locality !== "string" ||
       typeof furnishing !== "string" ||
-      rent === undefined ||
       area === undefined ||
       bedrooms === undefined ||
       bathrooms === undefined
     ) {
       return NextResponse.json(
-        {
-          error: "All required property fields must be provided.",
-        },
+        { error: "All required property fields must be provided." },
         { status: 400 }
       );
     }
 
-    // 4. Normalize text fields
     const normalizedTitle = title.trim();
     const normalizedDescription = description.trim();
     const normalizedType = type.trim();
@@ -102,7 +144,6 @@ export async function POST(request: Request) {
     const normalizedLocality = locality.trim();
     const normalizedFurnishing = furnishing.trim();
 
-    // 5. Validate text fields
     if (
       !normalizedTitle ||
       !normalizedDescription ||
@@ -112,41 +153,17 @@ export async function POST(request: Request) {
       !normalizedFurnishing
     ) {
       return NextResponse.json(
-        {
-          error: "Property text fields cannot be empty.",
-        },
+        { error: "Property text fields cannot be empty." },
         { status: 400 }
       );
     }
 
-    // 6. Validate numeric values
-    const numericRent = Number(rent);
+    // Validate property numeric fields
     const numericArea = Number(area);
     const numericBedrooms = Number(bedrooms);
     const numericBathrooms = Number(bathrooms);
-    // Validate amenities
-if (
-  amenities !== undefined &&
-  (!Array.isArray(amenities) ||
-    !amenities.every((item) => typeof item === "string"))
-) {
-  return NextResponse.json(
-    { error: "Invalid property amenities." },
-    { status: 400 }
-  );
-}
 
-const normalizedAmenities = Array.isArray(amenities)
-  ? [...new Set(
-      amenities
-        .filter((item: string) => item.trim().length > 0)
-        .map((item: string) => item.trim())
-    )]
-  : [];
     if (
-      !Number.isFinite(numericRent) ||
-      numericRent <= 0 ||
-      numericRent > 10000000 ||
       !Number.isFinite(numericArea) ||
       numericArea <= 0 ||
       numericArea > 1000000 ||
@@ -158,14 +175,34 @@ const normalizedAmenities = Array.isArray(amenities)
       numericBathrooms > 20
     ) {
       return NextResponse.json(
-        {
-          error: "Invalid property numeric values.",
-        },
+        { error: "Invalid property numeric values." },
         { status: 400 }
       );
     }
 
-    // 7. Validate optional coordinates
+    // Validate amenities
+    if (
+      amenities !== undefined &&
+      (!Array.isArray(amenities) ||
+        !amenities.every((item) => typeof item === "string"))
+    ) {
+      return NextResponse.json(
+        { error: "Invalid property amenities." },
+        { status: 400 }
+      );
+    }
+
+    const normalizedAmenities = Array.isArray(amenities)
+      ? [
+        ...new Set(
+          amenities
+            .filter((item: string) => item.trim().length > 0)
+            .map((item: string) => item.trim())
+        ),
+      ]
+      : [];
+
+    // Validate optional coordinates
     const numericLatitude =
       latitude !== undefined && latitude !== null
         ? Number(latitude)
@@ -187,169 +224,378 @@ const normalizedAmenities = Array.isArray(amenities)
           numericLongitude > 180))
     ) {
       return NextResponse.json(
-        {
-          error: "Invalid location coordinates.",
-        },
+        { error: "Invalid location coordinates." },
         { status: 400 }
       );
     }
 
-    // 8. Create property
-    const property = await prisma.property.create({
-      data: {
-        ownerId: user.id,
+    // Prepare rental units
+    let rentalUnits: {
+      name: string;
+      description: string | null;
+      rent: number;
+      area: number | null;
+      maxOccupants: number | null;
+    }[] = [];
 
-        title: normalizedTitle,
-        description: normalizedDescription,
+    let propertyRent: number;
 
-        type: normalizedType,
-        city: normalizedCity,
-        locality: normalizedLocality,
+    if (rentalMode === "ENTIRE_PROPERTY") {
+      const numericRent = Number(rent);
 
-        latitude: numericLatitude,
-        longitude: numericLongitude,
+      if (
+        !Number.isFinite(numericRent) ||
+        numericRent <= 0 ||
+        numericRent > 10000000
+      ) {
+        return NextResponse.json(
+          { error: "Invalid property rent." },
+          { status: 400 }
+        );
+      }
 
-        rent: numericRent,
-        area: numericArea,
-        bedrooms: numericBedrooms,
-        bathrooms: numericBathrooms,
+      propertyRent = numericRent;
 
-        furnishing: normalizedFurnishing,
-        amenities: normalizedAmenities,
+     rentalUnits = [
+  {
+    name: "Entire Property",
+    description: "Complete property available for rent.",
+    rent: numericRent,
+    area: null,
+    maxOccupants: null,
+  },
+];
+    } else {
+      // Individual rooms require a non-empty rooms array.
+      if (
+        !Array.isArray(rooms) ||
+        rooms.length === 0 ||
+        rooms.length > 50
+      ) {
+        return NextResponse.json(
+          {
+            error: "Add at least one room. A maximum of 50 rooms is allowed.",
+          },
+          { status: 400 }
+        );
+      }
 
-        // Every newly created property must start as a draft.
-       // Never accept status from the client.
-       status: "DRAFT",
-      },
-      select: {
-        id: true,
-        ownerId: true,
-        title: true,
-        description: true,
-        type: true,
-        city: true,
-        locality: true,
-        latitude: true,
-        longitude: true,
-        rent: true,
-        area: true,
-        bedrooms: true,
-        bathrooms: true,
-        furnishing: true,
-        status: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    });
+      const normalizedRooms: {
+        name: string;
+        description: string | null;
+        rent: number;
+        area: number;
+        maxOccupants: number;
+      }[] = [];
 
-    // 9. Return created property
-    return NextResponse.json(
-      {
-        message: "Property created successfully.",
-        property,
-      },
-      { status: 201 }
-    );
-  } catch (error) {
-    console.error("Create property error:", error);
+      for (const room of rooms) {
+        if (
+          !room ||
+          typeof room.name !== "string" ||
+          !room.name.trim()
+        ) {
+          return NextResponse.json(
+            { error: "Every room must have a valid name." },
+            { status: 400 }
+          );
+        }
 
-    return NextResponse.json(
-      {
-        error: "Unable to create property.",
-      },
-      { status: 500 }
-    );
+        const roomName = room.name.trim();
+        const roomArea = Number(room.area);
+        const maxOccupants = Number(room.maxOccupants);
+
+        if (
+          !Number.isInteger(roomArea) ||
+          roomArea <= 0 ||
+          roomArea > numericArea
+        ) {
+          return NextResponse.json(
+            { error: `Enter a valid room area for ${roomName}.` },
+            { status: 400 }
+          );
+        }
+
+        if (
+          !Number.isInteger(maxOccupants) ||
+          maxOccupants < 1 ||
+          maxOccupants > 20
+        ) {
+          return NextResponse.json(
+            { error: `Enter a valid maximum occupancy for ${roomName} (1–20).` },
+            { status: 400 }
+          );
+        }
+
+        const roomDescription =
+          typeof room.description === "string" &&
+            room.description.trim()
+            ? room.description.trim()
+            : null;
+
+        if (
+          roomDescription &&
+          roomDescription.length > 500
+        ) {
+          return NextResponse.json(
+            { error: "Room descriptions cannot exceed 500 characters." },
+            { status: 400 }
+          );
+        }
+
+        let roomRent: number;
+
+        if (roomPricingMode === "COMMON") {
+          roomRent = Number(rent);
+        } else {
+          roomRent = Number(room.rent);
+        }
+
+        if (
+          !Number.isFinite(roomRent) ||
+          roomRent <= 0 ||
+          roomRent > 10000000
+        ) {
+          return NextResponse.json(
+            {
+              error:
+                roomPricingMode === "COMMON"
+                  ? "Enter a valid common monthly rent."
+                  : `Enter a valid rent for ${roomName}.`,
+            },
+            { status: 400 }
+          );
+        }
+
+        normalizedRooms.push({
+          name: roomName,
+          description: roomDescription,
+          rent: roomRent,
+          area: roomArea,
+          maxOccupants,
+        });
+      }
+
+        // Room names must be unique within this property.
+        const roomNames = normalizedRooms.map((room) =>
+          room.name.toLowerCase()
+        );
+
+        if (new Set(roomNames).size !== roomNames.length) {
+          return NextResponse.json(
+            { error: "Room names must be unique." },
+            { status: 400 }
+          );
+        }
+
+        rentalUnits = normalizedRooms;
+
+        // Preserve property-level rent compatibility.
+        propertyRent = Math.min(
+          ...normalizedRooms.map((room) => room.rent)
+        );
+      }
+
+      // Create property and its rental units atomically.
+      const property = await prisma.$transaction(async (tx) => {
+        const createdProperty = await tx.property.create({
+          data: {
+            ownerId: user.id,
+            title: normalizedTitle,
+            description: normalizedDescription,
+            type: normalizedType,
+            city: normalizedCity,
+            locality: normalizedLocality,
+            latitude: numericLatitude,
+            longitude: numericLongitude,
+            rent: propertyRent,
+            area: numericArea,
+            bedrooms: numericBedrooms,
+            bathrooms: numericBathrooms,
+            furnishing: normalizedFurnishing,
+            amenities: normalizedAmenities,
+            status: "DRAFT",
+            rentalMode,
+            roomPricingMode:
+              rentalMode === "ENTIRE_PROPERTY"
+                ? "COMMON"
+                : roomPricingMode,
+          },
+        });
+
+              await tx.rentalUnit.createMany({
+        data: rentalUnits.map((unit) => ({
+          propertyId: createdProperty.id,
+          name: unit.name,
+          description: unit.description,
+          rent: unit.rent,
+          area: unit.area,
+          maxOccupants: unit.maxOccupants,
+          status: "AVAILABLE" as const,
+        })),
+      });
+
+        return tx.property.findUnique({
+          where: { id: createdProperty.id },
+          include: {
+            rentalUnits: {
+              orderBy: { createdAt: "asc" },
+            },
+          },
+        });
+      });
+
+      return NextResponse.json(
+        {
+          message: "Property created successfully.",
+          property,
+        },
+        { status: 201 }
+      );
+    } catch (error) {
+      console.error("Create property error:", error);
+
+      return NextResponse.json(
+        { error: "Unable to create property." },
+        { status: 500 }
+      );
+    }
   }
-}
+
 
 
 export async function GET() {
-  try {
-    const properties = await prisma.property.findMany({
-      where: {
-        status: "PUBLISHED",
-      },
-      orderBy: {
-        createdAt: "desc",
-      },
-      include: {
-  images: {
-    orderBy: {
-      sortOrder: "asc",
-    },
-  },
-  owner: {
-    select: {
-      id: true,
-      name: true,
-      createdAt: true,
-    },
-  },
-  assessments: {
-    orderBy: {
-      createdAt: "desc",
-    },
-    take: 1,
-  },
-},
-    });
+    try {
+      const properties = await prisma.property.findMany({
+        where: {
+          status: "PUBLISHED",
+          rentalUnits: {
+            some: {
+              status: "AVAILABLE",
+            },
+          },
+        },
+        orderBy: {
+          createdAt: "desc",
+        },
+        include: {
+          images: {
+            orderBy: {
+              sortOrder: "asc",
+            },
+          },
+          owner: {
+            select: {
+              id: true,
+              name: true,
+              createdAt: true,
+            },
+          },
+          assessments: {
+            orderBy: {
+              createdAt: "desc",
+            },
+            take: 1,
+          },
+          rentalUnits: {
+            where: {
+              status: "AVAILABLE",
+            },
+            orderBy: {
+              createdAt: "asc",
+            },
+          },
+        },
+      });
 
-    const formattedProperties = properties.map((property) => ({
-      id: property.id,
-      title: property.title,
-      description: property.description,
-      type: property.type,
-      city: property.city,
-      locality: property.locality,
-      latitude: property.latitude,
-      longitude: property.longitude,
-      rent: Number(property.rent),
-      area: property.area,
-      bedrooms: property.bedrooms,
-      bathrooms: property.bathrooms,
-      furnishing: property.furnishing,
-      amenities: property.amenities,
-      status: property.status,
-      images: property.images.map((image) => ({
-        id: image.id,
-        url: image.url,
-        storageKey: image.storageKey,
-        sortOrder: image.sortOrder,
-      })),
-      owner: {
-        id: property.owner.id,
-        name: property.owner.name,
-        createdAt: property.owner.createdAt,
-      },
-      createdAt: property.createdAt,
-      updatedAt: property.updatedAt,
-      latestAssessment: property.assessments[0]
-  ? {
-      trustScore: property.assessments[0].trustScore,
-      signals: property.assessments[0].signals,
-      estimatedRentLow: Number(
-        property.assessments[0].estimatedRentLow
-      ),
-      estimatedRentMid: Number(
-        property.assessments[0].estimatedRentMid
-      ),
-      estimatedRentHigh: Number(
-        property.assessments[0].estimatedRentHigh
-      ),
-      propertyUpdatedAt:
-        property.assessments[0].propertyUpdatedAt,
+      const formattedProperties = properties.map((property) => {
+        const availableRents = property.rentalUnits.map((unit) =>
+          Number(unit.rent)
+        );
+
+        const minimumAvailableRent =
+          availableRents.length > 0
+            ? Math.min(...availableRents)
+            : Number(property.rent);
+
+        return {
+          id: property.id,
+          title: property.title,
+          description: property.description,
+          type: property.type,
+          city: property.city,
+          locality: property.locality,
+          latitude: property.latitude,
+          longitude: property.longitude,
+
+          // For room listings, advertise the lowest available room rent.
+          rent: minimumAvailableRent,
+
+          area: property.area,
+          bedrooms: property.bedrooms,
+          bathrooms: property.bathrooms,
+          furnishing: property.furnishing,
+          amenities: property.amenities,
+          status: property.status,
+
+          rentalMode: property.rentalMode,
+          roomPricingMode: property.roomPricingMode,
+
+          rentalUnits: property.rentalUnits.map((unit) => ({
+  id: unit.id,
+  name: unit.name,
+  description: unit.description,
+  rent: Number(unit.rent),
+  area: unit.area,
+  maxOccupants: unit.maxOccupants,
+  status: unit.status,
+})),
+
+          availableUnitsCount: property.rentalUnits.length,
+
+          images: property.images.map((image) => ({
+            id: image.id,
+            url: image.url,
+            storageKey: image.storageKey,
+            sortOrder: image.sortOrder,
+          })),
+
+          owner: {
+            id: property.owner.id,
+            name: property.owner.name,
+            createdAt: property.owner.createdAt,
+          },
+
+          createdAt: property.createdAt,
+          updatedAt: property.updatedAt,
+
+          latestAssessment: property.assessments[0]
+            ? {
+              trustScore: property.assessments[0].trustScore,
+              signals: property.assessments[0].signals,
+              estimatedRentLow: Number(
+                property.assessments[0].estimatedRentLow
+              ),
+              estimatedRentMid: Number(
+                property.assessments[0].estimatedRentMid
+              ),
+              estimatedRentHigh: Number(
+                property.assessments[0].estimatedRentHigh
+              ),
+              propertyUpdatedAt:
+                property.assessments[0].propertyUpdatedAt,
+            }
+            : null,
+        };
+      });
+
+      return NextResponse.json({
+        properties: formattedProperties,
+      });
+    } catch (error) {
+      console.error("Fetch properties error (falling back to static properties):", error);
+
+      return NextResponse.json({
+        properties: getFallbackProperties(),
+      });
     }
-  : null,
-    }));
-
-    return NextResponse.json({
-      properties: formattedProperties,
-    });
-  } catch (error) {
-    console.error("Fetch properties error (falling back to static properties):", error);
-
-    return NextResponse.json({
-      properties: getFallbackProperties(),
-    });
   }
-}

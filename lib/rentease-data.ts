@@ -17,6 +17,15 @@ export type TrustSignal = {
   score: number;
   note: string;
 };
+export type RentalUnit = {
+  id: string;
+  name: string;
+  description: string | null;
+  rent: number;
+  area: number | null;
+  maxOccupants: number | null;
+  status: string;
+};
 
 export type Property = {
   id: string;
@@ -25,6 +34,7 @@ export type Property = {
   city: string;
   locality: string;
   rent: number;
+    rentalUnits?: RentalUnit[];
   beds: number;
   baths: number;
   area: number;

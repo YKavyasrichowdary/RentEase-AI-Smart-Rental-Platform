@@ -27,6 +27,15 @@ type Property = {
   city: string;
   locality: string;
   rent: string;
+  rentalMode: string;
+  roomPricingMode: string;
+  rentalUnits: {
+    id: string;
+    name: string;
+    description: string | null;
+    rent: string | number;
+    status: string;
+  }[];
   area: number;
   bedrooms: number;
   bathrooms: number;
@@ -131,7 +140,13 @@ export default function AdminPropertiesClient() {
         <div className="space-y-5">
           {properties.map((property) => {
             const assessment = property.assessments?.[0];
+            const rents =
+              property.rentalUnits?.length > 0
+                ? property.rentalUnits.map((unit) => Number(unit.rent))
+                : [Number(property.rent)];
 
+            const minRent = Math.min(...rents);
+            const maxRent = Math.max(...rents);
             return (
               <article
                 key={property.id}
@@ -177,8 +192,15 @@ export default function AdminPropertiesClient() {
                       <div>
                         <p className="text-muted-foreground">Monthly rent</p>
                         <p className="font-semibold">
-                          ₹{Number(property.rent).toLocaleString("en-IN")}
+                          {minRent === maxRent
+                            ? `₹${minRent.toLocaleString("en-IN")}`
+                            : `₹${minRent.toLocaleString("en-IN")} – ₹${maxRent.toLocaleString("en-IN")}`}
                         </p>
+                        {minRent !== maxRent && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Minimum – Maximum
+                          </p>
+                        )}
                       </div>
 
                       <div>

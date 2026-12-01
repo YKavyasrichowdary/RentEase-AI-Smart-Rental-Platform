@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -90,6 +90,26 @@ type SavedPropertyRecord = {
   id: string;
   createdAt: string;
   property: ApiProperty;
+};
+type RentalRequestRecord = {
+  id: string;
+  propertyId: string;
+  message: string | null;
+  status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED";
+  response: string | null;
+  createdAt: string;
+  property: {
+    id: string;
+    title: string;
+    city: string;
+    locality: string;
+    rent: number | string;
+    status: string;
+    owner: {
+      name: string;
+      email: string;
+    } | null;
+  };
 };
 
 type DashboardData = {
@@ -186,8 +206,11 @@ export default function TenantDashboardClient() {
   >([]);
 
   const [properties, setProperties] = useState<ApiProperty[]>([]);
-
+  const [rentalRequests, setRentalRequests] = useState<
+    RentalRequestRecord[]
+  >([]);
   const [loading, setLoading] = useState(true);
+  const [refreshingRequests, setRefreshingRequests] = useState(false);
   const [error, setError] = useState("");
 
   // -----------------------------------------------
@@ -228,15 +251,21 @@ export default function TenantDashboardClient() {
           );
         }
 
-        const [savedResponse, propertiesResponse] =
-          await Promise.all([
-            fetch("/api/saved-properties", {
-              cache: "no-store",
-            }),
-            fetch("/api/properties", {
-              cache: "no-store",
-            }),
-          ]);
+        const [
+          savedResponse,
+          propertiesResponse,
+          requestsResponse,
+        ] = await Promise.all([
+          fetch("/api/saved-properties", {
+            cache: "no-store",
+          }),
+          fetch("/api/properties", {
+            cache: "no-store",
+          }),
+          fetch("/api/rental-requests", {
+            cache: "no-store",
+          }),
+        ]);
 
         if (!savedResponse.ok) {
           throw new Error("Unable to load your saved properties.");
@@ -246,17 +275,19 @@ export default function TenantDashboardClient() {
           throw new Error("Unable to load available properties.");
         }
 
+        if (!requestsResponse.ok) {
+          throw new Error("Unable to load your rental requests.");
+        }
+
         const savedData = await savedResponse.json();
         const propertiesData = await propertiesResponse.json();
+        const requestsData = await requestsResponse.json();
 
         if (!cancelled) {
           setUser(userData.user);
-          setSavedProperties(
-            savedData.savedProperties ?? [],
-          );
-          setProperties(
-            propertiesData.properties ?? [],
-          );
+          setSavedProperties(savedData.savedProperties ?? []);
+          setProperties(propertiesData.properties ?? []);
+          setRentalRequests(requestsData.rentalRequests ?? []);
         }
       } catch (err) {
         if (!cancelled) {
@@ -279,6 +310,55 @@ export default function TenantDashboardClient() {
       cancelled = true;
     };
   }, []);
+  const refreshRentalRequests = useCallback(async () => {
+  try {
+    setRefreshingRequests(true);
+
+    const response = await fetch("/api/rental-requests", {
+      cache: "no-store",
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to refresh rental requests.");
+    }
+
+    const data = await response.json();
+
+    setRentalRequests(data.rentalRequests ?? []);
+  } catch (error) {
+    console.error("Rental activity refresh error:", error);
+  } finally {
+    setRefreshingRequests(false);
+  }
+}, []);
+useEffect(() => {
+  const interval = window.setInterval(() => {
+    if (document.visibilityState === "visible") {
+      refreshRentalRequests();
+    }
+  }, 30000);
+
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === "visible") {
+      refreshRentalRequests();
+    }
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibilityChange
+  );
+
+  return () => {
+    window.clearInterval(interval);
+
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+  };
+}, [refreshRentalRequests]);
 
   // -----------------------------------------------
   // CURRENT TRUST ASSESSMENTS
@@ -309,11 +389,11 @@ export default function TenantDashboardClient() {
   const averageTrustScore =
     validScores.length > 0
       ? Math.round(
-          validScores.reduce(
-            (sum, score) => sum + score,
-            0,
-          ) / validScores.length,
-        )
+        validScores.reduce(
+          (sum, score) => sum + score,
+          0,
+        ) / validScores.length,
+      )
       : null;
 
   // -----------------------------------------------
@@ -471,7 +551,7 @@ export default function TenantDashboardClient() {
           description="Properties you have shortlisted."
           action={
             <Button
-              
+
               variant="ghost"
               size="sm"
             >
@@ -597,25 +677,198 @@ export default function TenantDashboardClient() {
 
       {/* ACTIVITY STATUS */}
 
-      <div className="mt-6">
-        <Panel
-          title="Rental Activity"
-          description="Your search history and rental request tracking."
+      {/* RENTAL ACTIVITY */}
+
+<div className="mt-6">
+  <Panel
+  title="Rental Activity"
+  description="Track your rental requests and landlord responses."
+  action={
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={refreshRentalRequests}
+      disabled={refreshingRequests}
+    >
+      <RefreshCw
+        className={`mr-2 size-4 ${
+          refreshingRequests ? "animate-spin" : ""
+        }`}
+      />
+      {refreshingRequests ? "Refreshing..." : "Refresh"}
+    </Button>
+  }
+>
+    <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {[
+        {
+          label: "Total",
+          value: rentalRequests.length,
+        },
+        {
+          label: "Pending",
+          value: rentalRequests.filter(
+            (request) => request.status === "PENDING"
+          ).length,
+        },
+        {
+          label: "Accepted",
+          value: rentalRequests.filter(
+            (request) => request.status === "ACCEPTED"
+          ).length,
+        },
+        {
+          label: "Rejected",
+          value: rentalRequests.filter(
+            (request) => request.status === "REJECTED"
+          ).length,
+        },
+      ].map((stat) => (
+        <div
+          key={stat.label}
+          className="rounded-xl border border-border bg-surface p-3"
         >
-          <div className="rounded-xl border border-dashed border-border p-5 text-center">
-            <Search className="mx-auto size-7 text-muted-foreground" />
+          <p className="text-xs text-muted-foreground">
+            {stat.label}
+          </p>
+          <p className="mt-1 text-xl font-semibold">
+            {stat.value}
+          </p>
+        </div>
+      ))}
+    </div>
 
-            <p className="mt-3 text-sm font-medium">
-              Activity tracking is not available yet
-            </p>
+    {rentalRequests.length === 0 ? (
+      <EmptyState
+        title="No rental requests yet"
+        body="When you request a property, its status and landlord response will appear here."
+        action={
+          <Button size="sm">
+            <Link href="/properties">
+              Browse properties
+            </Link>
+          </Button>
+        }
+      />
+    ) : (
+      <div className="space-y-4">
+        {rentalRequests.map((request) => {
+          const statusStyles = {
+            PENDING: "bg-amber-500/10 text-amber-700",
+            ACCEPTED: "bg-green-500/10 text-green-700",
+            REJECTED: "bg-red-500/10 text-red-700",
+            CANCELLED: "bg-muted text-muted-foreground",
+          };
 
-            <p className="mt-1 text-xs text-muted-foreground">
-              Search history and rental request tracking
-              will appear here once those features are implemented.
-            </p>
-          </div>
-        </Panel>
+          const statusLabels = {
+            PENDING: "Pending",
+            ACCEPTED: "Accepted",
+            REJECTED: "Rejected",
+            CANCELLED: "Cancelled",
+          };
+
+          return (
+            <div
+              key={request.id}
+              className="rounded-xl border border-border p-4"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <Link
+                    href={`/properties/${request.property.id}`}
+                    className="font-semibold transition-colors hover:text-primary"
+                  >
+                    {request.property.title}
+                  </Link>
+
+                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                    <MapPin className="size-3" />
+                    {request.property.locality},{" "}
+                    {request.property.city}
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium">
+                    {formatINR(Number(request.property.rent))}/month
+                  </p>
+                </div>
+
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                    statusStyles[request.status]
+                  }`}
+                >
+                  {statusLabels[request.status]}
+                </span>
+              </div>
+
+              <div className="mt-4 border-t border-border pt-3">
+                <p className="text-xs text-muted-foreground">
+                  Requested on{" "}
+                  {new Date(request.createdAt).toLocaleDateString(
+                    "en-IN",
+                    {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    }
+                  )}
+                </p>
+
+                {request.message && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    <strong>Your message:</strong>{" "}
+                    {request.message}
+                  </p>
+                )}
+
+                {request.property.owner && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Landlord: {request.property.owner.name}
+                  </p>
+                )}
+
+                {request.response && (
+                  <div className="mt-3 rounded-lg bg-surface p-3">
+                    <p className="text-xs font-semibold">
+                      Landlord response
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {request.response}
+                    </p>
+                  </div>
+                )}
+
+                {request.status === "PENDING" && (
+                  <p className="mt-3 text-xs text-amber-700">
+                    Waiting for the landlord to respond.
+                  </p>
+                )}
+
+                {request.status === "ACCEPTED" && (
+                  <p className="mt-3 text-xs text-green-700">
+                    Your rental request has been accepted.
+                  </p>
+                )}
+
+                {request.status === "REJECTED" && (
+                  <p className="mt-3 text-xs text-red-700">
+                    Your rental request was declined.
+                  </p>
+                )}
+
+                {request.status === "CANCELLED" && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    This request was cancelled.
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
+    )}
+  </Panel>
+</div>
 
       {/* AVAILABLE PROPERTIES */}
 

@@ -29,6 +29,35 @@ enum PropertyStatus {
   REJECTED
 }
 
+enum RentalRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum NotificationType {
+  RENTAL_REQUEST_ACCEPTED
+  RENTAL_REQUEST_REJECTED
+  RENTAL_REQUEST_CANCELLED
+}
+
+enum RentalMode {
+  ENTIRE_PROPERTY
+  INDIVIDUAL_ROOMS
+}
+
+enum RoomPricingMode {
+  COMMON
+  INDIVIDUAL
+}
+
+enum RentalUnitStatus {
+  AVAILABLE
+  RENTED
+  UNAVAILABLE
+}
+
 model User {
   id           String  @id @default(cuid())
   name         String
@@ -37,10 +66,12 @@ model User {
   passwordHash String
   role         Role
 
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
-  property  Property[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  property        Property[]
   savedProperties SavedProperty[]
+  rentalRequests  RentalRequest[] @relation("TenantRequests")
+  notifications Notification[]
 }
 
 model Property {
@@ -57,23 +88,27 @@ model Property {
   latitude  Float?
   longitude Float?
 
-  rent       Decimal @db.Decimal(12, 2)
+  rent       Decimal  @db.Decimal(12, 2)
   area       Int
   bedrooms   Int
   bathrooms  Int
   furnishing String
-  amenities String[] @default([])
+  amenities  String[] @default([])
 
-  status PropertyStatus @default(DRAFT)
+  status          PropertyStatus @default(DRAFT)
   rejectionReason String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  rentalMode      RentalMode      @default(ENTIRE_PROPERTY)
+  roomPricingMode RoomPricingMode @default(COMMON)
+  rentalUnits     RentalUnit[]
 
-  owner  User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  images PropertyImage[]
-  assessments PropertyAssessment[]
-  savedBy SavedProperty[]
+  owner          User                 @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  images         PropertyImage[]
+  assessments    PropertyAssessment[]
+  savedBy        SavedProperty[]
+  rentalRequests RentalRequest[]
 
   @@index([ownerId])
   @@index([city])
@@ -95,7 +130,7 @@ model PropertyImage {
 }
 
 model PropertyAssessment {
-  id         String   @id @default(cuid())
+  id         String @id @default(cuid())
   propertyId String
 
   trustScore Int
@@ -105,12 +140,12 @@ model PropertyAssessment {
   estimatedRentMid  Decimal @db.Decimal(12, 2)
   estimatedRentHigh Decimal @db.Decimal(12, 2)
 
-  listedRentOutsideRange Boolean @default(false)
-  propertyUpdatedAt DateTime
-  createdAt DateTime @default(now())
+  listedRentOutsideRange Boolean  @default(false)
+  propertyUpdatedAt      DateTime
+  createdAt              DateTime @default(now())
 
   property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
-  
+
   @@index([propertyId])
   @@index([trustScore])
 }
@@ -127,4 +162,77 @@ model SavedProperty {
   @@unique([userId, propertyId])
   @@index([userId])
   @@index([propertyId])
+}
+
+model RentalRequest {
+  id         String @id @default(cuid())
+  tenantId   String
+  propertyId String
+
+  message  String?
+  status   RentalRequestStatus @default(PENDING)
+  response String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant User @relation("TenantRequests", fields: [tenantId], references: [id], onDelete: Cascade)
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+rentalUnitId String
+
+rentalUnit RentalUnit @relation(fields: [rentalUnitId], references: [id], onDelete: Restrict)
+
+@@index([rentalUnitId])
+@@index([tenantId, rentalUnitId])
+  @@index([tenantId])
+  @@index([propertyId])
+  @@index([status])
+  @@index([tenantId, propertyId])
+  @@index([tenantId, rentalUnitId, status])
+}
+
+model Notification {
+  id     String           @id @default(cuid())
+  userId String
+  type   NotificationType
+
+  title   String
+  message String
+
+  isRead  Boolean   @default(false)
+  readAt  DateTime?
+
+  rentalRequestId String?
+  propertyId      String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@index([rentalRequestId])
+  @@index([propertyId])
+}
+
+model RentalUnit {
+  id          String   @id @default(cuid())
+  propertyId  String
+  name        String
+  description String?
+  rent        Decimal  @db.Decimal(12, 2)
+
+  // Room-level details
+  area         Int?
+  maxOccupants Int?
+
+  status      RentalUnitStatus @default(AVAILABLE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  property       Property        @relation(fields: [propertyId], references: [id])
+  rentalRequests RentalRequest[]
+
+  @@index([propertyId])
+  @@index([propertyId, status])
 }

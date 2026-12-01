@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
 import prisma from "@/lib/prisma";
@@ -10,6 +9,7 @@ type RouteContext = {
 };
 
 const TRUST_SCORE_THRESHOLD = 75;
+const MIN_IMAGES_REQUIRED = 5;
 
 export async function POST(
   _request: Request,
@@ -36,7 +36,7 @@ export async function POST(
     // 2. Get property ID
     const { propertyId } = await context.params;
 
-    // 3. Verify ownership and retrieve property
+    // 3. Verify property ownership and retrieve latest assessment
     const property = await prisma.property.findFirst({
       where: {
         id: propertyId,
@@ -59,7 +59,7 @@ export async function POST(
       );
     }
 
-    // 4. Only draft properties can be submitted
+    // 4. Only DRAFT properties can be submitted
     if (property.status !== "DRAFT") {
       return NextResponse.json(
         { error: "Only draft properties can be submitted." },
@@ -86,13 +86,14 @@ export async function POST(
     ) {
       return NextResponse.json(
         {
-          error: "Your property has changed since its last assessment. Reassess it before submitting.",
+          error:
+            "Your property has changed since its last assessment. Reassess it before submitting.",
         },
         { status: 409 },
       );
     }
 
-    // 7. Enforce the minimum Trust Score
+    // 7. Enforce minimum Trust Score
     if (latestAssessment.trustScore < TRUST_SCORE_THRESHOLD) {
       return NextResponse.json(
         {
@@ -104,32 +105,79 @@ export async function POST(
       );
     }
 
-    // 8. Submit without publishing
-    const result = await prisma.property.updateMany({
-      where: {
-        id: property.id,
-        ownerId: user.id,
-        status: "DRAFT",
-        updatedAt: property.updatedAt,
-      },
-      data: {
-        status: "SUBMITTED",
+    // 8. Verify image count and submit atomically
+    const result = await prisma.$transaction(async (tx) => {
+      // Lock the property row to prevent concurrent image changes
+      // or property status changes during submission.
+      const lockedProperties = await tx.$queryRaw<{ id: string }[]>`
+        SELECT "id"
+        FROM "Property"
+        WHERE "id" = ${property.id}
+          AND "ownerId" = ${user.id}
+          AND "status" = 'DRAFT'
+          AND "updatedAt" = ${property.updatedAt}
+        FOR UPDATE
+      `;
 
-        // A status transition must not invalidate the property assessment.
-        updatedAt: property.updatedAt,
-      },
+      if (lockedProperties.length !== 1) {
+        return {
+          success: false as const,
+          reason: "PROPERTY_CHANGED",
+        };
+      }
+
+      // Enforce minimum 5 property images
+      const currentImageCount = await tx.propertyImage.count({
+        where: {
+          propertyId: property.id,
+        },
+      });
+
+      if (currentImageCount < MIN_IMAGES_REQUIRED) {
+        return {
+          success: false as const,
+          reason: "INSUFFICIENT_IMAGES",
+        };
+      }
+
+      // Submit property for Admin review, without publishing it
+      await tx.property.update({
+        where: {
+          id: property.id,
+        },
+        data: {
+          status: "SUBMITTED",
+
+          // Preserve assessment freshness during the status transition.
+          updatedAt: property.updatedAt,
+        },
+      });
+
+      return {
+        success: true as const,
+      };
     });
 
-    if (result.count !== 1) {
+    if (!result.success) {
+      if (result.reason === "INSUFFICIENT_IMAGES") {
+        return NextResponse.json(
+          {
+            error: `Please upload at least ${MIN_IMAGES_REQUIRED} property images before submitting.`,
+          },
+          { status: 400 },
+        );
+      }
+
       return NextResponse.json(
         {
-          error: "The property changed during submission. Please reassess and try again.",
+          error:
+            "The property changed during submission. Please reassess and try again.",
         },
         { status: 409 },
       );
     }
 
-    // 9. Return submission result
+    // 9. Return successful submission result
     return NextResponse.json({
       message: "Property submitted successfully for Admin review.",
       property: {

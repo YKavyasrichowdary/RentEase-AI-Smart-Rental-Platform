@@ -27,6 +27,10 @@ interface PropertyCardProps {
   canSave?: boolean;
   saving?: boolean;
   onSaveToggle?: (propertyId: string) => void;
+  rentRange?: {
+    min: number;
+    max: number;
+  };
 }
 
 export function PropertyCard({
@@ -37,6 +41,7 @@ export function PropertyCard({
   canSave = false,
   saving = false,
   onSaveToggle,
+  rentRange,
 }: PropertyCardProps) {
   return (
     <motion.article
@@ -124,15 +129,24 @@ export function PropertyCard({
         </p>
 
         {/* Rent */}
-        <div className="mt-4 flex items-baseline gap-1.5">
+        {/* Rent */}
+        <div className="mt-4 flex flex-wrap items-baseline gap-1.5">
           <span className="font-display text-xl font-semibold text-foreground">
-            {formatINR(property.rent)}
+            {rentRange && rentRange.min !== rentRange.max
+              ? `${formatINR(rentRange.min)} – ${formatINR(rentRange.max)}`
+              : formatINR(rentRange?.min ?? property.rent)}
           </span>
 
           <span className="text-sm text-muted-foreground">
             / month
           </span>
         </div>
+
+        {rentRange && rentRange.min !== rentRange.max && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            Available room rent range
+          </p>
+        )}
 
         {/* Property Specifications */}
         <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-surface px-3 py-2.5 text-sm">

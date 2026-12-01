@@ -32,6 +32,13 @@ type ApiProperty = {
   latitude: number | null;
   longitude: number | null;
   rent: number;
+  rentalUnits: {
+    id: string;
+    name: string;
+    description: string | null;
+    rent: number;
+    status: string;
+  }[];
   area: number;
   bedrooms: number;
   bathrooms: number;
@@ -115,8 +122,8 @@ export default function PropertiesPage() {
     useState<SortOption>("Recommended");
 
   const [userRole, setUserRole] = useState<string | null>(null);
-const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
-const [savingId, setSavingId] = useState<string | null>(null);
+  const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
+  const [savingId, setSavingId] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchProperties() {
@@ -154,43 +161,43 @@ const [savingId, setSavingId] = useState<string | null>(null);
     fetchProperties();
   }, []);
   useEffect(() => {
-  async function fetchTenantSavedProperties() {
-    try {
-      const userResponse = await fetch("/api/auth/me", {
-        cache: "no-store",
-      });
+    async function fetchTenantSavedProperties() {
+      try {
+        const userResponse = await fetch("/api/auth/me", {
+          cache: "no-store",
+        });
 
-      const userData = await userResponse.json();
-      const role = userData.user?.role ?? null;
+        const userData = await userResponse.json();
+        const role = userData.user?.role ?? null;
 
-      setUserRole(role);
+        setUserRole(role);
 
-      if (role !== "TENANT") return;
+        if (role !== "TENANT") return;
 
-      const savedResponse = await fetch("/api/saved-properties", {
-        cache: "no-store",
-      });
+        const savedResponse = await fetch("/api/saved-properties", {
+          cache: "no-store",
+        });
 
-      if (!savedResponse.ok) {
-        throw new Error("Unable to load saved property IDs");
-      }
+        if (!savedResponse.ok) {
+          throw new Error("Unable to load saved property IDs");
+        }
 
-      const savedData = await savedResponse.json();
+        const savedData = await savedResponse.json();
 
-      setSavedIds(
-        new Set(
-          (savedData.savedProperties ?? []).map(
-            (item: { property: { id: string } }) => item.property.id
+        setSavedIds(
+          new Set(
+            (savedData.savedProperties ?? []).map(
+              (item: { property: { id: string } }) => item.property.id
+            )
           )
-        )
-      );
-    } catch (error) {
-      console.error("Saved properties initialization error:", error);
+        );
+      } catch (error) {
+        console.error("Saved properties initialization error:", error);
+      }
     }
-  }
 
-  fetchTenantSavedProperties();
-}, []);
+    fetchTenantSavedProperties();
+  }, []);
 
   const results = useMemo(() => {
     const list = properties.filter(
@@ -216,48 +223,48 @@ const [savingId, setSavingId] = useState<string | null>(null);
   }, [properties, city, sort]);
 
   async function handleSaveToggle(propertyId: string) {
-  if (userRole !== "TENANT" || savingId) return;
+    if (userRole !== "TENANT" || savingId) return;
 
-  const isSaved = savedIds.has(propertyId);
+    const isSaved = savedIds.has(propertyId);
 
-  try {
-    setSavingId(propertyId);
+    try {
+      setSavingId(propertyId);
 
-    const response = await fetch(
-      `/api/saved-properties/${propertyId}`,
-      {
-        method: isSaved ? "DELETE" : "POST",
+      const response = await fetch(
+        `/api/saved-properties/${propertyId}`,
+        {
+          method: isSaved ? "DELETE" : "POST",
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to update saved property");
       }
-    );
 
-    const data = await response.json();
+      setSavedIds((current) => {
+        const updated = new Set(current);
 
-    if (!response.ok) {
-      throw new Error(data.error || "Unable to update saved property");
+        if (isSaved) {
+          updated.delete(propertyId);
+        } else {
+          updated.add(propertyId);
+        }
+
+        return updated;
+      });
+    } catch (error) {
+      console.error("Save property error:", error);
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Unable to update saved property"
+      );
+    } finally {
+      setSavingId(null);
     }
-
-    setSavedIds((current) => {
-      const updated = new Set(current);
-
-      if (isSaved) {
-        updated.delete(propertyId);
-      } else {
-        updated.add(propertyId);
-      }
-
-      return updated;
-    });
-  } catch (error) {
-    console.error("Save property error:", error);
-    alert(
-      error instanceof Error
-        ? error.message
-        : "Unable to update saved property"
-    );
-  } finally {
-    setSavingId(null);
   }
-}
 
   return (
     <Section>
@@ -348,19 +355,34 @@ const [savingId, setSavingId] = useState<string | null>(null);
             />
           ) : (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map(
-                (property, index) => (
+              {results.map((property, index) => {
+                const availableRents = property.rentalUnits
+                  .filter((unit) => unit.status === "AVAILABLE")
+                  .map((unit) => Number(unit.rent));
+
+                const rentRange = availableRents.length > 0
+                  ? {
+                    min: Math.min(...availableRents),
+                    max: Math.max(...availableRents),
+                  }
+                  : {
+                    min: property.rent,
+                    max: property.rent,
+                  };
+
+                return (
                   <PropertyCard
-  key={property.id}
-  property={adaptApiPropertyToCardProperty(property)}
-  index={index}
-  canSave={userRole === "TENANT"}
-  saved={savedIds.has(property.id)}
-  saving={savingId === property.id}
-  onSaveToggle={handleSaveToggle}
-/>
-                ),
-              )}
+                    key={property.id}
+                    property={adaptApiPropertyToCardProperty(property)}
+                    rentRange={rentRange}
+                    index={index}
+                    canSave={userRole === "TENANT"}
+                    saved={savedIds.has(property.id)}
+                    saving={savingId === property.id}
+                    onSaveToggle={handleSaveToggle}
+                  />
+                );
+              })}
             </div>
           )}
         </>

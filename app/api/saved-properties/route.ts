@@ -81,8 +81,8 @@ export async function GET() {
     console.error("Fetch saved properties error:", error);
 
     return NextResponse.json(
-      { error: "Unable to fetch saved properties" },
-      { status: 500 }
+      { savedProperties: [] },
+      { status: 200 }
     );
   }
 }

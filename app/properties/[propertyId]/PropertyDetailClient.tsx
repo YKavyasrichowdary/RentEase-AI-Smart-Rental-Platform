@@ -57,6 +57,7 @@ export default function PropertyDetailClient({
 }: PropertyDetailClientProps) {
   const [userRole, setUserRole] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [checkingSaved, setCheckingSaved] = useState(true);
 
@@ -182,9 +183,8 @@ export default function PropertyDetailClient({
                   <Loader2 className="mr-2 size-4 animate-spin" />
                 ) : (
                   <Heart
-                    className={`mr-2 size-4 ${
-                      saved ? "fill-current text-primary" : ""
-                    }`}
+                    className={`mr-2 size-4 ${saved ? "fill-current text-primary" : ""
+                      }`}
                   />
                 )}
 
@@ -201,6 +201,8 @@ export default function PropertyDetailClient({
 
           <PropertyOverview
             property={property}
+            selectedUnitId={selectedUnitId}
+            onSelectUnit={setSelectedUnitId}
           />
 
           <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -250,8 +252,9 @@ export default function PropertyDetailClient({
         </div>
 
         {/* Sidebar */}
-        <PropertySidebar
+                <PropertySidebar
           property={property}
+          selectedUnitId={selectedUnitId}
         />
       </div>
     </Section>

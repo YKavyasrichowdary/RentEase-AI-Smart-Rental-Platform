@@ -58,6 +58,18 @@ type PropertyDetails = {
         propertyUpdatedAt: string;
         createdAt: string;
     } | null;
+    rentalMode: "ENTIRE_PROPERTY" | "INDIVIDUAL_ROOMS";
+    roomPricingMode: "COMMON" | "INDIVIDUAL";
+
+    rentalUnits: {
+        id: string;
+        name: string;
+        description: string | null;
+        rent: number;
+        status: "AVAILABLE" | "RENTED" | "UNAVAILABLE";
+        createdAt: string;
+        updatedAt: string;
+    }[];
 };
 
 export default function LandlordPropertyDetailClient({
@@ -70,6 +82,9 @@ export default function LandlordPropertyDetailClient({
     const [property, setProperty] = useState<PropertyDetails | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [updatingUnitId, setUpdatingUnitId] = useState<string | null>(null);
+    const [availabilityMessage, setAvailabilityMessage] = useState("");
+    const [availabilityError, setAvailabilityError] = useState("");
 
     useEffect(() => {
         let active = true;
@@ -116,6 +131,73 @@ export default function LandlordPropertyDetailClient({
             active = false;
         };
     }, [propertyId]);
+    async function handleAvailabilityChange(
+        unitId: string,
+        currentStatus: "AVAILABLE" | "RENTED" | "UNAVAILABLE"
+    ) {
+        if (currentStatus === "RENTED") return;
+
+        const newStatus =
+            currentStatus === "AVAILABLE" ? "UNAVAILABLE" : "AVAILABLE";
+
+        const confirmed = window.confirm(
+            newStatus === "UNAVAILABLE"
+                ? "Mark this rental unit unavailable? All pending requests for this unit will be cancelled and tenants will be notified."
+                : "Make this rental unit available to tenants again?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            setUpdatingUnitId(unitId);
+            setAvailabilityMessage("");
+            setAvailabilityError("");
+
+            const response = await fetch(
+                `/api/landlord/rental-units/${unitId}/availability`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        status: newStatus,
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Unable to update availability."
+                );
+            }
+
+            setProperty((previous) => {
+                if (!previous) return previous;
+
+                return {
+                    ...previous,
+                    rentalUnits: previous.rentalUnits.map((unit) =>
+                        unit.id === unitId
+                            ? { ...unit, status: newStatus }
+                            : unit
+                    ),
+                };
+            });
+
+            setAvailabilityMessage(data.message);
+        } catch (err) {
+            setAvailabilityError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong."
+            );
+        } finally {
+            setUpdatingUnitId(null);
+        }
+    }
 
     if (loading) {
         return (
@@ -150,6 +232,13 @@ export default function LandlordPropertyDetailClient({
     }
 
     const assessment = property.latestAssessment;
+    const rents =
+        property.rentalUnits?.length > 0
+            ? property.rentalUnits.map((unit) => Number(unit.rent))
+            : [Number(property.rent)];
+
+    const minRent = Math.min(...rents);
+    const maxRent = Math.max(...rents);
 
     const hasCurrentAssessment =
         assessment !== null &&
@@ -307,16 +396,142 @@ export default function LandlordPropertyDetailClient({
                 </div>
 
                 <div className="space-y-6">
+                    <div className="rounded-2xl border border-border p-6">
+                        <h2 className="font-display text-lg font-semibold">
+                            Rental Unit Management
+                        </h2>
+
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Manage the availability of your rental units.
+                        </p>
+
+                        <div className="mt-4 space-y-3">
+                            <div className="flex justify-between text-sm">
+                                <span className="text-muted-foreground">Rental mode</span>
+                                <span className="font-medium">
+                                    {property.rentalMode === "ENTIRE_PROPERTY"
+                                        ? "Entire Property"
+                                        : "Individual Rooms"}
+                                </span>
+                            </div>
+
+                            <div className="flex justify-between text-sm">
+                                <span className="text-muted-foreground">Pricing mode</span>
+                                <span className="font-medium">
+                                    {property.roomPricingMode === "COMMON"
+                                        ? "Common Pricing"
+                                        : "Individual Pricing"}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="mt-5 space-y-4">
+                            {property.rentalUnits.map((unit) => (
+                                <div
+                                    key={unit.id}
+                                    className="rounded-xl border border-border p-4"
+                                >
+                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                        <div>
+                                            <h3 className="font-semibold">
+                                                {unit.name}
+                                            </h3>
+
+                                            {unit.description && (
+                                                <p className="mt-1 text-xs text-muted-foreground">
+                                                    {unit.description}
+                                                </p>
+                                            )}
+
+                                            <p className="mt-2 font-semibold">
+                                                {formatINR(unit.rent)}
+                                                <span className="text-xs font-normal text-muted-foreground">
+                                                    {" "}/ month
+                                                </span>
+                                            </p>
+                                        </div>
+
+                                        <span
+                                            className={`rounded-full px-3 py-1 text-xs font-semibold ${unit.status === "AVAILABLE"
+                                                    ? "bg-emerald-100 text-emerald-800"
+                                                    : unit.status === "RENTED"
+                                                        ? "bg-blue-100 text-blue-800"
+                                                        : "bg-muted text-muted-foreground"
+                                                }`}
+                                        >
+                                            {unit.status.replaceAll("_", " ")}
+                                        </span>
+                                    </div>
+
+                                    <div className="mt-4">
+                                        {unit.status === "RENTED" ? (
+                                            <p className="text-xs text-muted-foreground">
+                                                This unit is rented. Manual availability changes are disabled.
+                                            </p>
+                                        ) : (
+                                            <Button
+                                                size="sm"
+                                                variant={
+                                                    unit.status === "AVAILABLE"
+                                                        ? "outline"
+                                                        : "default"
+                                                }
+                                                disabled={updatingUnitId !== null}
+                                                onClick={() =>
+                                                    handleAvailabilityChange(
+                                                        unit.id,
+                                                        unit.status
+                                                    )
+                                                }
+                                            >
+                                                {updatingUnitId === unit.id ? (
+                                                    <>
+                                                        <Loader2 className="mr-2 size-4 animate-spin" />
+                                                        Updating...
+                                                    </>
+                                                ) : unit.status === "AVAILABLE" ? (
+                                                    "Mark Unavailable"
+                                                ) : (
+                                                    "Make Available"
+                                                )}
+                                            </Button>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {availabilityMessage && (
+                            <p className="mt-4 text-sm text-emerald-700">
+                                {availabilityMessage}
+                            </p>
+                        )}
+
+                        {availabilityError && (
+                            <p className="mt-4 text-sm text-red-600">
+                                {availabilityError}
+                            </p>
+                        )}
+                    </div>
+
                     <div className="rounded-2xl border border-border bg-card p-6">
                         <p className="text-sm text-muted-foreground">
                             Monthly Listed Rent
                         </p>
 
                         <h2 className="mt-2 font-display text-3xl font-bold">
-                            {formatINR(property.rent)}
+                            {minRent === maxRent
+                                ? formatINR(minRent)
+                                : `${formatINR(minRent)} – ${formatINR(maxRent)}`}
                         </h2>
 
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        {minRent !== maxRent && (
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                Minimum – Maximum monthly rent
+                            </p>
+                        )}
+
+                        <p className="mt-2 text-xs text-muted-foreground">
                             {property.bedrooms} BHK {property.type}
                         </p>
                     </div>

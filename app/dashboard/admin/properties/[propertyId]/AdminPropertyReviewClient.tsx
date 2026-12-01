@@ -45,6 +45,16 @@ type Property = {
         url: string;
     }[];
     assessments: Assessment[];
+    rentalMode: string;
+    roomPricingMode: string;
+    rentalUnits: {
+        id: string;
+        name: string;
+        description: string | null;
+        rent: string | number;
+        status: string;
+    }[];
+
 };
 
 export default function AdminPropertyReviewClient({
@@ -179,7 +189,13 @@ export default function AdminPropertyReviewClient({
     }
 
     const assessment = property.assessments?.[0];
-    const rent = Number(property.rent);
+    const rents =
+    property.rentalUnits?.length > 0
+        ? property.rentalUnits.map((unit) => Number(unit.rent))
+        : [Number(property.rent)];
+
+const minRent = Math.min(...rents);
+const maxRent = Math.max(...rents);
 
     return (
         <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
@@ -232,9 +248,50 @@ export default function AdminPropertyReviewClient({
                             <div>
                                 <p className="text-muted-foreground">Monthly rent</p>
                                 <p className="mt-1 font-medium">
-                                    ₹{rent.toLocaleString("en-IN")}
-                                </p>
+    {minRent === maxRent
+        ? `₹${minRent.toLocaleString("en-IN")}`
+        : `₹${minRent.toLocaleString("en-IN")} – ₹${maxRent.toLocaleString("en-IN")}`}
+</p>
                             </div>
+                            {property.rentalMode === "INDIVIDUAL_ROOMS" && (
+                                <div className="col-span-2 border-t pt-4 sm:col-span-3">
+                                    <h3 className="font-semibold">Room Details</h3>
+
+                                    <p className="mt-1 text-xs text-muted-foreground">
+                                        Pricing mode: {property.roomPricingMode}
+                                    </p>
+
+                                    <div className="mt-4 space-y-3">
+                                        {property.rentalUnits.map((unit) => (
+                                            <div
+                                                key={unit.id}
+                                                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
+                                            >
+                                                <div>
+                                                    <p className="font-medium">{unit.name}</p>
+
+                                                    {unit.description && (
+                                                        <p className="mt-1 text-sm text-muted-foreground">
+                                                            {unit.description}
+                                                        </p>
+                                                    )}
+
+                                                    <span className="mt-2 inline-block rounded-full border px-2.5 py-1 text-xs">
+                                                        {unit.status}
+                                                    </span>
+                                                </div>
+
+                                                <p className="font-semibold">
+                                                    ₹{Number(unit.rent).toLocaleString("en-IN")}
+                                                    <span className="text-xs font-normal text-muted-foreground">
+                                                        /month
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
                             <div>
                                 <p className="text-muted-foreground">Area</p>
                                 <p className="mt-1 font-medium">{property.area} sq ft</p>

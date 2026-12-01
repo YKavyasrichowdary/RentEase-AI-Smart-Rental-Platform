@@ -18,10 +18,10 @@ function createPool(connString: string | undefined): Pool {
     connectionString: connString,
     ssl: { rejectUnauthorized: false },
     max: 10,
-    connectionTimeoutMillis: 15000,
+    connectionTimeoutMillis: 20000,
     idleTimeoutMillis: 30000,
-    statement_timeout: 15000,
-    query_timeout: 15000,
+    statement_timeout: 45000,
+    query_timeout: 45000,
     keepAlive: true,
     keepAliveInitialDelayMillis: 10000,
   });

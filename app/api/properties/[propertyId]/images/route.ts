@@ -3,7 +3,7 @@ import { requireRole } from "@/lib/auth/authorization";
 import prisma from "@/lib/prisma";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
-
+import { fileTypeFromBuffer } from "file-type";
 type RouteContext = {
     params: Promise<{
         propertyId: string;
@@ -58,6 +58,8 @@ export async function POST(
         const formData = await req.formData();
         const file = formData.get("file");
         const sortOrder = Number(formData.get("sortOrder") ?? 0);
+        const MAX_IMAGES_PER_PROPERTY = 15;
+        const MAX_IMAGE_SIZE = 1 * 1024 * 1024;
 
         if (!(file instanceof File)) {
             return NextResponse.json(
@@ -66,24 +68,52 @@ export async function POST(
             );
         }
 
-        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        if (file.size === 0 || file.size >= MAX_IMAGE_SIZE) {
             return NextResponse.json(
-                { message: "Only JPEG, PNG and WebP images are allowed." },
+                { message: "Each image must be less than 1 MB." },
+                { status: 400 }
+            );
+        }
+        const allowedImageTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+        ];
+
+        const fileBuffer = Buffer.from(await file.arrayBuffer());
+        const detectedType = await fileTypeFromBuffer(fileBuffer);
+
+        if (
+            !detectedType ||
+            !allowedImageTypes.includes(detectedType.mime) ||
+            detectedType.mime !== file.type
+        ) {
+            return NextResponse.json(
+                { message: "Invalid image content. Only genuine JPEG, PNG and WebP images are allowed." },
                 { status: 400 }
             );
         }
 
-        if (file.size === 0 || file.size > 5 * 1024 * 1024) {
+
+        const existingImageCount = await prisma.propertyImage.count({
+            where: { propertyId },
+        });
+
+        if (existingImageCount >= MAX_IMAGES_PER_PROPERTY) {
             return NextResponse.json(
-                { message: "Image size must be between 1 byte and 5 MB." },
-                { status: 400 }
+                { message: "A property can have a maximum of 5 images." },
+                { status: 409 }
             );
         }
 
-        if (!Number.isInteger(sortOrder) || sortOrder < 0) {
+        if (
+            !Number.isInteger(sortOrder) ||
+            sortOrder < 0 ||
+            sortOrder > 14
+        ) {
             return NextResponse.json(
-                { message: "Invalid image sort order." },
-                { status: 400 }
+                { message: "Image sort order must be between 0 and 14." },
+                { status: 400 },
             );
         }
 
@@ -91,7 +121,7 @@ export async function POST(
             "image/jpeg": "jpg",
             "image/png": "png",
             "image/webp": "webp",
-        }[file.type];
+        }[detectedType.mime];
 
         const storageKey = `${propertyId}/${crypto.randomUUID()}.${extension}`;
         uploadedStorageKey = storageKey;
@@ -100,10 +130,10 @@ export async function POST(
 
         const { error: uploadError } = await supabase.storage
             .from("property-images")
-            .upload(storageKey, file, {
+            .upload(storageKey, fileBuffer, {
                 cacheControl: "3600",
                 upsert: false,
-                contentType: file.type,
+                contentType: detectedType.mime,
             });
 
         if (uploadError) {
@@ -120,9 +150,32 @@ export async function POST(
             .getPublicUrl(storageKey);
 
         const image = await prisma.$transaction(async (tx) => {
+            const lockedProperties = await tx.$queryRaw<{ id: string }[]>`
+    SELECT "id"
+    FROM "Property"
+    WHERE "id" = ${propertyId}
+      AND "ownerId" = ${user.id}
+      AND "status" IN ('DRAFT', 'REJECTED')
+    FOR UPDATE
+`;
+
+            if (lockedProperties.length === 0) {
+                throw new Error("PROPERTY_NOT_EDITABLE");
+            }
+
+            const editableProperty = lockedProperties[0];
+
+            const imageCount = await tx.propertyImage.count({
+                where: { propertyId: editableProperty.id },
+            });
+
+            if (imageCount >= MAX_IMAGES_PER_PROPERTY) {
+                throw new Error("IMAGE_LIMIT_REACHED");
+            }
+
             const savedImage = await tx.propertyImage.create({
                 data: {
-                    propertyId: property.id,
+                    propertyId: editableProperty.id,
                     url: data.publicUrl,
                     storageKey,
                     sortOrder,
@@ -130,12 +183,13 @@ export async function POST(
             });
 
             await tx.property.update({
-                where: { id: property.id },
+                where: { id: editableProperty.id },
                 data: { updatedAt: new Date() },
             });
 
             return savedImage;
         });
+
 
         return NextResponse.json(
             {
@@ -158,6 +212,18 @@ export async function POST(
             } catch (cleanupError) {
                 console.error("Storage cleanup failed:", cleanupError);
             }
+        }
+        if (error instanceof Error && error.message === "PROPERTY_NOT_EDITABLE") {
+            return NextResponse.json(
+                { message: "This property can no longer be edited." },
+                { status: 409 }
+            );
+        }
+        if (error instanceof Error && error.message === "IMAGE_LIMIT_REACHED") {
+            return NextResponse.json(
+                { message: "A property can have a maximum of 5 images." },
+                { status: 409 }
+            );
         }
 
         return NextResponse.json(
@@ -191,15 +257,32 @@ export async function DELETE(
         }
 
         const { propertyId } = await context.params;
-        const body = await req.json();
-        const { imageId } = body;
+        let body: unknown;
 
-        if (typeof imageId !== "string" || !imageId.trim()) {
+        try {
+            body = await req.json();
+        } catch {
+            return NextResponse.json(
+                { message: "Invalid JSON request body." },
+                { status: 400 }
+            );
+        }
+
+        if (
+            typeof body !== "object" ||
+            body === null ||
+            Array.isArray(body) ||
+            !("imageId" in body) ||
+            typeof body.imageId !== "string" ||
+            !body.imageId.trim()
+        ) {
             return NextResponse.json(
                 { message: "A valid image ID is required." },
                 { status: 400 }
             );
         }
+
+        const imageId = body.imageId.trim();
 
         const property = await prisma.property.findFirst({
             where: {
@@ -244,24 +327,24 @@ export async function DELETE(
         }
 
         // Delete the stored file when it has a Supabase Storage key.
-        
+
         // Delete the database record first, after rechecking ownership and status.
         await prisma.$transaction(async (tx) => {
-            const currentProperty = await tx.property.findFirst({
-                where: {
-                    id: property.id,
-                    ownerId: user.id,
-                    status: {
-                        in: ["DRAFT", "REJECTED"],
-                    },
-                },
-                select: { id: true },
-            });
+            // Lock the parent property row.
+            const lockedProperties = await tx.$queryRaw<{ id: string }[]>`
+    SELECT "id"
+    FROM "Property"
+    WHERE "id" = ${property.id}
+      AND "ownerId" = ${user.id}
+      AND "status" IN ('DRAFT', 'REJECTED')
+    FOR UPDATE
+  `;
 
-            if (!currentProperty) {
+            if (lockedProperties.length !== 1) {
                 throw new Error("PROPERTY_NOT_EDITABLE");
             }
 
+            // Verify that the image still belongs to this property.
             const currentImage = await tx.propertyImage.findFirst({
                 where: {
                     id: image.id,
@@ -273,13 +356,21 @@ export async function DELETE(
                 throw new Error("IMAGE_NOT_FOUND");
             }
 
+            // Delete the database record.
             await tx.propertyImage.delete({
-                where: { id: currentImage.id },
+                where: {
+                    id: currentImage.id,
+                },
             });
 
+            // Invalidate the previous assessment.
             await tx.property.update({
-                where: { id: property.id },
-                data: { updatedAt: new Date() },
+                where: {
+                    id: property.id,
+                },
+                data: {
+                    updatedAt: new Date(),
+                },
             });
         });
 
@@ -314,18 +405,24 @@ export async function DELETE(
         });
 
     } catch (error) {
-       if (error instanceof Error && error.message === "PROPERTY_NOT_EDITABLE") {
-    return NextResponse.json(
-        { message: "This property can no longer be edited." },
-        { status: 409 }
-    );
-}
+        if (error instanceof Error && error.message === "PROPERTY_NOT_EDITABLE") {
+            return NextResponse.json(
+                { message: "This property can no longer be edited." },
+                { status: 409 }
+            );
+        }
 
-if (error instanceof Error && error.message === "IMAGE_NOT_FOUND") {
-    return NextResponse.json(
-        { message: "Image not found for this property." },
-        { status: 404 }
-    );
-}
+        if (error instanceof Error && error.message === "IMAGE_NOT_FOUND") {
+            return NextResponse.json(
+                { message: "Image not found for this property." },
+                { status: 404 }
+            );
+        }
+        console.error("Property image deletion error:", error);
+
+        return NextResponse.json(
+            { message: "Unable to delete property image." },
+            { status: 500 }
+        );
     }
 }

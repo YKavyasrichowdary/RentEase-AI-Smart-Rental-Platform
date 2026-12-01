@@ -18,7 +18,9 @@ async function getSession(request: NextRequest) {
   }
 
   try {
-    const { payload } = await jwtVerify(token, secretKey);
+   const { payload } = await jwtVerify(token, secretKey, {
+  algorithms: ["HS256"],
+});
 
     if (
       typeof payload.userId !== "string" ||
@@ -53,7 +55,7 @@ export async function proxy(request: NextRequest) {
 
     if (session.role !== "TENANT") {
       return NextResponse.redirect(
-        new URL("/dashboard", request.url)
+        new URL("/", request.url)
       );
     }
   }

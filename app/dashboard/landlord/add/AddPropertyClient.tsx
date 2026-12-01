@@ -45,7 +45,6 @@ import {
 import {
   FormField,
 } from "@/components/rentease/landlord/FormField";
-
 type Assessment = {
   score: number;
   signals: {
@@ -80,6 +79,20 @@ type PropertyForm = {
   baths: string;
   furnishing: string;
   description: string;
+};
+
+type RentalMode = "ENTIRE_PROPERTY" | "INDIVIDUAL_ROOMS";
+
+type RoomPricingMode = "COMMON" | "INDIVIDUAL";
+
+type RentalRoom = {
+  clientId: string;
+  id?: string;
+  name: string;
+  description: string;
+  rent: string;
+  area: string;
+  maxOccupants: string;
 };
 
 export default function AddPropertyClient() {
@@ -119,6 +132,14 @@ export default function AddPropertyClient() {
 
   const [submitted, setSubmitted] = useState(false);
 
+  const [rentalMode, setRentalMode] =
+    useState<RentalMode>("ENTIRE_PROPERTY");
+
+  const [roomPricingMode, setRoomPricingMode] =
+    useState<RoomPricingMode>("COMMON");
+
+  const [rooms, setRooms] = useState<RentalRoom[]>([]);
+
   const set = (
     key: keyof PropertyForm,
     value: string,
@@ -136,6 +157,50 @@ export default function AddPropertyClient() {
       [key]: undefined,
     }));
   };
+  const addRoom = () => {
+    if (rooms.length >= 50) {
+      toast.error("You can add a maximum of 50 rooms.");
+      return;
+    }
+
+    setRooms((current) => [
+      ...current,
+      {
+        clientId: crypto.randomUUID(),
+        name: "",
+        description: "",
+        rent: "",
+        area: "",
+        maxOccupants: "1",
+      },
+    ]);
+
+    setAssessment(null);
+  };
+
+  const updateRoom = (
+    clientId: string,
+    key: keyof Omit<RentalRoom, "clientId" | "id">,
+    value: string,
+  ) => {
+    setRooms((current) =>
+      current.map((room) =>
+        room.clientId === clientId
+          ? { ...room, [key]: value }
+          : room,
+      ),
+    );
+
+    setAssessment(null);
+  };
+
+  const removeRoom = (clientId: string) => {
+    setRooms((current) =>
+      current.filter((room) => room.clientId !== clientId),
+    );
+
+    setAssessment(null);
+  };
 
   const submit = async (
     event: React.FormEvent<HTMLFormElement>,
@@ -145,37 +210,107 @@ export default function AddPropertyClient() {
     const next: Record<string, string> = {};
 
     if (form.title.trim().length < 5) {
-      next.title =
-        "Give the listing a descriptive title.";
+      next.title = "Give the listing a descriptive title.";
     }
 
     if (form.locality.trim().length < 3) {
-      next.locality =
-        "Add the locality or neighbourhood.";
+      next.locality = "Add the locality or neighbourhood.";
     }
 
     if (
-      !form.rent ||
-      Number(form.rent) < 1000
+      rentalMode === "ENTIRE_PROPERTY" ||
+      roomPricingMode === "COMMON"
     ) {
-      next.rent =
-        "Enter a monthly rent in rupees.";
+      if (!form.rent || Number(form.rent) < 1000) {
+        next.rent = "Enter a monthly rent of at least ₹1,000.";
+      }
     }
 
     if (
-      !form.area ||
-      Number(form.area) < 150
+      rentalMode === "INDIVIDUAL_ROOMS" &&
+      rooms.length === 0
     ) {
-      next.area =
-        "Enter the carpet area in sq ft.";
+      next.rooms = "Add at least one room.";
+    }
+
+    if (rentalMode === "INDIVIDUAL_ROOMS") {
+      const roomNames = rooms.map((room) =>
+        room.name.trim().toLowerCase()
+      );
+
+
+      if (roomNames.some((name) => !name)) {
+        next.rooms = "Enter a name for every room.";
+      } else if (new Set(roomNames).size !== roomNames.length) {
+        next.rooms = "Room names must be unique.";
+      }
+
+      if (
+        roomPricingMode === "INDIVIDUAL" &&
+        rooms.some(
+          (room) =>
+            !room.rent ||
+            Number(room.rent) < 1000 ||
+            Number(room.rent) > 10000000
+        )
+      ) {
+        next.rooms = "Enter a valid rent of at least ₹1,000 for every room.";
+      }
+      if (
+        rooms.some(
+          (room) =>
+            !room.area ||
+            !Number.isInteger(Number(room.area)) ||
+            Number(room.area) <= 0
+        )
+      ) {
+        next.rooms = "Enter a valid area in sq ft for every room.";
+      }
+
+      if (
+        rooms.some(
+          (room) =>
+            !room.maxOccupants ||
+            !Number.isInteger(Number(room.maxOccupants)) ||
+            Number(room.maxOccupants) < 1
+        )
+      ) {
+        next.rooms = "Enter the maximum occupancy for every room.";
+      }
+    }
+    if (
+      rentalMode === "INDIVIDUAL_ROOMS" &&
+      rooms.some(
+        (room) =>
+          !room.area ||
+          !Number.isInteger(Number(room.area)) ||
+          Number(room.area) <= 0
+      )
+    ) {
+      next.rooms = "Enter a valid area in sq ft for every room.";
     }
 
     if (
-      form.description.trim().length < 40
+      rentalMode === "INDIVIDUAL_ROOMS" &&
+      rooms.some(
+        (room) =>
+          !room.maxOccupants ||
+          !Number.isInteger(Number(room.maxOccupants)) ||
+          Number(room.maxOccupants) < 1
+      )
     ) {
+      next.rooms = "Enter the maximum occupancy for every room.";
+    }
+
+    if (!form.area || Number(form.area) < 150) {
+      next.area = "Enter the carpet area in sq ft.";
+    }
+
+    if (form.description.trim().length < 40) {
       next.description =
         "Write at least 40 characters so tenants know what to expect.";
     }
+
 
     setErrors(next);
 
@@ -185,15 +320,27 @@ export default function AddPropertyClient() {
 
     setLoading(true);
     setAssessment(null);
+    const advertisedRent =
+      rentalMode === "INDIVIDUAL_ROOMS" &&
+        roomPricingMode === "INDIVIDUAL"
+        ? Math.min(...rooms.map((room) => Number(room.rent)))
+        : Number(form.rent);
 
     try {
+
       const propertyPayload = {
         title: form.title.trim(),
         description: form.description.trim(),
         type: form.type,
         city: form.city,
         locality: form.locality.trim(),
-        rent: Number(form.rent),
+
+        rent:
+          rentalMode === "INDIVIDUAL_ROOMS" &&
+            roomPricingMode === "INDIVIDUAL"
+            ? undefined
+            : Number(form.rent),
+
         area: Number(form.area),
         bedrooms: Number(form.beds),
         bathrooms: Number(form.baths),
@@ -201,7 +348,29 @@ export default function AddPropertyClient() {
         amenities,
         latitude: null,
         longitude: null,
+
+        rentalMode,
+        roomPricingMode:
+          rentalMode === "ENTIRE_PROPERTY"
+            ? "COMMON"
+            : roomPricingMode,
+
+        ...(rentalMode === "INDIVIDUAL_ROOMS"
+          ? {
+            rooms: rooms.map((room) => ({
+              ...(room.id ? { id: room.id } : {}),
+              name: room.name.trim(),
+              description: room.description.trim(),
+              area: Number(room.area),
+              maxOccupants: Number(room.maxOccupants),
+              ...(roomPricingMode === "INDIVIDUAL"
+                ? { rent: Number(room.rent) }
+                : {}),
+            })),
+          }
+          : {}),
       };
+
 
       const response = await fetch(
         propertyId
@@ -224,8 +393,44 @@ export default function AddPropertyClient() {
         );
       }
 
+
       const savedPropertyId: string = data.property.id;
       setPropertyId(savedPropertyId);
+
+      // Fetch the saved rental units so subsequent PUT requests
+      // preserve their database IDs instead of creating duplicates.
+      const detailsResponse = await fetch("/api/landlord/properties");
+      const detailsData = await detailsResponse.json();
+
+      if (!detailsResponse.ok || !Array.isArray(detailsData.properties)) {
+        throw new Error("Unable to retrieve saved rental units.");
+      }
+
+      const savedProperty = detailsData.properties.find(
+        (property: { id: string }) => property.id === savedPropertyId
+      );
+
+      if (!savedProperty) {
+        throw new Error("Saved property was not found.");
+      }
+
+      const savedUnits = savedProperty.rentalUnits ?? [];
+
+      if (rentalMode === "INDIVIDUAL_ROOMS") {
+        setRooms((current) =>
+          current.map((room) => {
+            const savedUnit = savedUnits.find(
+              (unit: { id: string; name: string }) =>
+                unit.name === room.name.trim()
+            );
+
+            return savedUnit
+              ? { ...room, id: savedUnit.id }
+              : room;
+          })
+        );
+      }
+
 
 
       const pendingImages = images.filter((image) => image.file);
@@ -293,9 +498,9 @@ export default function AddPropertyClient() {
       // Prepare explanations for the existing assessment panel.
       const issues: string[] = [];
 
-      if (images.length < 3) {
+      if (images.length < 5) {
         issues.push(
-          "Add at least three photos, including one exterior shot.",
+          "Add at least five property photos, including an exterior shot.",
         );
       }
 
@@ -322,7 +527,7 @@ export default function AddPropertyClient() {
         signals: serverAssessment.signals,
         issues,
         estimate: serverAssessment.estimate,
-        listed: Number(form.rent),
+        listed: advertisedRent,
       });
 
       toast.success("Property assessment completed", {
@@ -400,45 +605,45 @@ export default function AddPropertyClient() {
   const handleImageSelect = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    const files = Array.from(
-      event.target.files ?? [],
-    );
+    const files = Array.from(event.target.files ?? []);
 
     if (files.length === 0) {
       return;
     }
 
-    const validFiles = files.filter((file) => {
-      if (!file.type.startsWith("image/")) {
-        toast.error(
-          `${file.name} is not a valid image.`,
-        );
+    const MAX_IMAGE_SIZE = 1 * 1024 * 1024;
+    const MAX_IMAGES = 15;
 
+    const allowedImageTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    const validFiles = files.filter((file) => {
+      if (!allowedImageTypes.includes(file.type)) {
+        toast.error(
+          `${file.name}: Only JPEG, PNG and WebP images are allowed.`,
+        );
         return false;
       }
 
-      if (file.size > 5 * 1024 * 1024) {
+      if (file.size === 0 || file.size >= MAX_IMAGE_SIZE) {
         toast.error(
-          `${file.name} is larger than 5 MB.`,
+          `${file.name}: Image must be smaller than 1 MB.`,
         );
-
         return false;
       }
 
       return true;
     });
 
-    const remainingSlots = 10 - images.length;
+    const remainingSlots = MAX_IMAGES - images.length;
 
-    const filesToAdd = validFiles.slice(
-      0,
-      remainingSlots,
-    );
+    const filesToAdd = validFiles.slice(0, remainingSlots);
 
     if (validFiles.length > remainingSlots) {
-      toast.error(
-        "You can upload a maximum of 10 images.",
-      );
+      toast.error("You can upload a maximum of 15 images.");
     }
 
     const newImages = filesToAdd.map((file) => ({
@@ -569,6 +774,233 @@ export default function AddPropertyClient() {
             />
           </FormField>
 
+          {/* Rental Mode */}
+          <Panel
+            title="What are you renting?"
+            description="Choose whether tenants can rent the complete property or individual rooms."
+          >
+            <FormField label="Rental type">
+              <Select
+                value={rentalMode}
+                onValueChange={(value) => {
+                  if (
+                    value !== "ENTIRE_PROPERTY" &&
+                    value !== "INDIVIDUAL_ROOMS"
+                  ) {
+                    return;
+                  }
+
+                  setRentalMode(value);
+                  setAssessment(null);
+
+                  if (
+                    value === "INDIVIDUAL_ROOMS" &&
+                    rooms.length === 0
+                  ) {
+                    setRooms([
+                      {
+                        clientId: crypto.randomUUID(),
+                        name: "",
+                        description: "",
+                        rent: "",
+                        area: "",
+                        maxOccupants: "1",
+                      },
+                    ]);
+                  }
+
+                  if (value === "ENTIRE_PROPERTY") {
+                    setRoomPricingMode("COMMON");
+                  }
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Choose rental type" />
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectItem value="ENTIRE_PROPERTY">
+                    Entire Apartment / House
+                  </SelectItem>
+                  <SelectItem value="INDIVIDUAL_ROOMS">
+                    Individual Rooms
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </FormField>
+
+            {rentalMode === "INDIVIDUAL_ROOMS" && (
+              <div className="mt-4 space-y-4">
+                <FormField label="Room pricing method">
+                  <Select
+                    value={roomPricingMode}
+                    onValueChange={(value) => {
+                      if (
+                        value !== "COMMON" &&
+                        value !== "INDIVIDUAL"
+                      ) {
+                        return;
+                      }
+
+                      setRoomPricingMode(value);
+                      setAssessment(null);
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choose pricing method" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                      <SelectItem value="COMMON">
+                        Same rent for every room
+                      </SelectItem>
+                      <SelectItem value="INDIVIDUAL">
+                        Different rent for each room
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </FormField>
+
+                <p className="text-sm text-muted-foreground">
+                  {roomPricingMode === "COMMON"
+                    ? "You will enter one monthly rent that applies to every room."
+                    : "You can enter a separate monthly rent for each room."}
+                </p>
+              </div>
+            )}
+          </Panel>
+
+          {/* Individual Rooms */}
+          {rentalMode === "INDIVIDUAL_ROOMS" && (
+            <Panel
+              title="Room details"
+              description="Add the rooms available for individual rental."
+            >
+              <div className="space-y-4">
+                {rooms.map((room, index) => (
+                  <div
+                    key={room.clientId}
+                    className="space-y-3 rounded-xl border border-border p-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-semibold">
+                        Room {index + 1}
+                      </h3>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => removeRoom(room.clientId)}
+                      >
+                        Remove
+                      </Button>
+                    </div>
+
+                    <FormField label="Room name">
+                      <Input
+                        value={room.name}
+                        onChange={(event) =>
+                          updateRoom(
+                            room.clientId,
+                            "name",
+                            event.target.value,
+                          )
+                        }
+                        placeholder="Example: Master Bedroom"
+                      />
+                    </FormField>
+
+                    <FormField label="Room description (optional)">
+                      <Textarea
+                        rows={2}
+                        value={room.description}
+                        onChange={(event) =>
+                          updateRoom(
+                            room.clientId,
+                            "description",
+                            event.target.value,
+                          )
+                        }
+                        placeholder="Example: Attached bathroom and balcony"
+                      />
+                    </FormField>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <FormField label="Room area (sq ft)">
+                        <Input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={room.area}
+                          onChange={(event) =>
+                            updateRoom(
+                              room.clientId,
+                              "area",
+                              event.target.value
+                            )
+                          }
+                          placeholder="150"
+                        />
+                      </FormField>
+
+                      <FormField label="Maximum occupants">
+                        <Input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={room.maxOccupants}
+                          onChange={(event) =>
+                            updateRoom(
+                              room.clientId,
+                              "maxOccupants",
+                              event.target.value
+                            )
+                          }
+                          placeholder="2"
+                        />
+                      </FormField>
+                    </div>
+
+                    {roomPricingMode === "INDIVIDUAL" && (
+
+                      <FormField label="Monthly Rent per Room (₹)">
+                        <Input
+                          inputMode="numeric"
+                          value={room.rent}
+                          onChange={(event) =>
+                            updateRoom(
+                              room.clientId,
+                              "rent",
+                              event.target.value.replace(
+                                /[^0-9]/g,
+                                "",
+                              ),
+                            )
+                          }
+                          placeholder="10000"
+                        />
+                      </FormField>
+                    )}
+                  </div>
+                ))}
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={addRoom}
+                  disabled={rooms.length >= 50}
+                >
+                  + Add another room
+                </Button>
+
+                <p className="text-xs text-muted-foreground">
+                  Maximum 50 rooms per property.
+                </p>
+              </div>
+            </Panel>
+          )}
+
           <div className="grid gap-5 sm:grid-cols-2">
             <FormField label="Property type">
               <Select
@@ -636,25 +1068,34 @@ export default function AddPropertyClient() {
               />
             </FormField>
 
-            <FormField
-              label="Monthly rent (₹)"
-              error={errors.rent}
-            >
-              <Input
-                inputMode="numeric"
-                value={form.rent}
-                onChange={(event) =>
-                  set(
-                    "rent",
-                    event.target.value.replace(
-                      /[^0-9]/g,
-                      "",
-                    ),
-                  )
-                }
-                placeholder="24000"
-              />
-            </FormField>
+            {(
+              rentalMode === "ENTIRE_PROPERTY" ||
+              roomPricingMode === "COMMON"
+            ) && (
+                <FormField
+                  label={
+                    rentalMode === "INDIVIDUAL_ROOMS"
+                      ? "Common Monthly Rent per Room (₹)"
+                      : "Monthly rent (₹)"
+                  }
+                  error={errors.rent}
+                >
+                  <Input
+                    inputMode="numeric"
+                    value={form.rent}
+                    onChange={(event) =>
+                      set(
+                        "rent",
+                        event.target.value.replace(
+                          /[^0-9]/g,
+                          "",
+                        ),
+                      )
+                    }
+                    placeholder="24000"
+                  />
+                </FormField>
+              )}
 
             <FormField
               label="Area (sq ft)"
@@ -847,7 +1288,7 @@ export default function AddPropertyClient() {
                 </div>
               ))}
 
-              {images.length < 10 && (
+              {images.length < 15 && (
                 <button
                   type="button"
                   onClick={() =>
@@ -871,7 +1312,8 @@ export default function AddPropertyClient() {
             </div>
 
             <p className="mt-2 text-xs text-muted-foreground">
-              Upload up to 10 images. Maximum 5 MB per image.
+              Upload 5–15 images. Each image must be smaller than 1 MB.
+              Supported formats: JPEG, PNG and WebP.
             </p>
           </FormField>
 
