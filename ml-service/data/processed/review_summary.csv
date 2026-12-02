@@ -1,0 +1,173 @@
+id,locality,type_bhk,property_size,bathroom,rent_amount,furnishingDesc,review_flags
+8a9f97ca76c152d80176c6ed0c3d065f,Kondapur,RK1,150,1,12000,Full,rent_per_sqft_above_60
+8a9fa082777aabf901777acd5f930db1,Madinaguda,BHK3,1200,2,20,Full,rent_per_sqft_below_3
+8a9fa48276ea79780176eab519810f8a,Begumpet,BHK2,0,2,25000,Full,"invalid_area, apartment_area_below_300"
+8a9f9d8276fb3d2a0176fb717cb70ecf,S.P. Road,RK1,120,1,10000,Semi,rent_per_sqft_above_60
+8a9f9a8277724d79017772e80f2c4ca9,Boston Living,BHK3,1232,3,1200,Unfurnished,rent_per_sqft_below_3
+8a9f9f827778196e0177782f0d7107fa,New Mig C Park,BHK2,1000,2,1000,Unfurnished,rent_per_sqft_below_3
+8a9fac91774e0383017751e9191c218e,Kothaguda,BHK3,0,2,26000,Full,"invalid_area, apartment_area_below_300"
+8a9fa39b775115b3017751efe5a1376e,Borabanda,BHK1,240,1,10000,Full,apartment_area_below_300
+8a9f911273be65190173be85e0560d94,Moti Nagar,RK1,40,1,5800,Unfurnished,"area_below_100, rent_per_sqft_above_60"
+8a9fa682770fcf9401770ffa4f310f71,Balaji Nagar,RK1,80,1,3500,Full,area_below_100
+8a9fa08c7732961f0177332ec8bc38d2,zamistanpur,BHK1,222,1,7500,Semi,apartment_area_below_300
+8a9faf8377724d87017772a54e242df8,Ramanthapur,BHK1,250,1,6200,Semi,apartment_area_below_300
+8a9fb6907761866d01776228a5d84190,Lakdi Ka Pul,RK1,140,1,10000,Semi,rent_per_sqft_above_60
+8a9fb28277348174017734f5ff6923f1,Nagole,BHK1,200,1,7000,Unfurnished,apartment_area_below_300
+ff8081816badbb63016bb133775e0c0b,Chanda Nagar,BHK2,900,2,1100,Semi,rent_per_sqft_below_3
+8a9fa082776b389e01776b773873121c,"Secunderabad, ",BHK1,180,1,5000,Unfurnished,apartment_area_below_300
+8a9fa382776fba1601777058eb8b1b2d,Bachupally,BHK4PLUS,5000,5,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3, area_above_4000"
+8a9f912d7628c40b017628e75bc10abc,Mirjalguda,BHK1,200,1,4500,Semi,apartment_area_below_300
+8a9f915a730e3f5b01730e547b4b0b63,Hafeezpet,RK1,110,1,8500,Unfurnished,rent_per_sqft_above_60
+ff8081816c516122016c5195e07333a1,Boduppal,BHK1,150,1,5500,Unfurnished,apartment_area_below_300
+8a9f82ab74f1e3380174f792680c5d0b,Dulapally,BHK3,4501,3,14000,Unfurnished,area_above_4000
+8a9f9d937757478a017757c31ade3287,Gachibowli,BHK1,150,1,14000,Unfurnished,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9f9a847766ba7e01776710da2f211f,Nri Anand Nagar Colony,BHK2,534,2,12,Full,rent_per_sqft_below_3
+8a9fa883772992c3017729f843912265,HITEC City,RK1,100,1,7000,Unfurnished,rent_per_sqft_above_60
+8a9f913175fd96730175fdca39360ae5,Kondapur,BHK4PLUS,5200,5,80000,Unfurnished,area_above_4000
+8a9fc282767bc83701767c47f42014b4,Kukatpally,BHK2,950,2,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3"
+8a9f926a7642a966017642caf5f10865,Gachibowli,BHK3,2500,3,4542,Full,rent_per_sqft_below_3
+ff8081816c60968c016c6133a7622d10, Gachibowli,BHK1,150,1,6000,Unfurnished,apartment_area_below_300
+8a9f9a837762398401776274572d1a85,Banjara Hills,RK1,150,1,12000,Semi,rent_per_sqft_above_60
+8a9f908476f9efe70176fa58962f1ced,Vidya Nagar,BHK4PLUS,5000,6,99999,Full,area_above_4000
+8a9f924f738f1cd001738f1f31ac00b7,Kondapur,BHK2,150,2,14000,Unfurnished,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9f9f86776382af017763a5519008c1,Dilsukhnagar,BHK1,600,1,4,Unfurnished,rent_per_sqft_below_3
+8a9f923773805c3d017384705ae85b12,"Mahendra Hills, Malkajgiri",BHK4PLUS,6000,7,65000,Full,area_above_4000
+8a9fb683774e08b001774f706a4a598a,Kondapur,BHK1,200,1,9000,Unfurnished,apartment_area_below_300
+8a9f932974b06e050174b11e0c004c2e,Kondapur,RK1,130,1,10000,Full,rent_per_sqft_above_60
+8a9f920673e358da0173e6877dc00a03,Punjagutta ,RK1,50,1,6000,Unfurnished,"area_below_100, rent_per_sqft_above_60"
+8a9fb882775bc56401775c2a2ee72097,Nanakramguda,BHK3,2018,3,1,Full,rent_per_sqft_below_3
+8a9f917d7329c63501732e31e38e17c6,Yella Reddy Guda,RK1,100,1,6500,Unfurnished,rent_per_sqft_above_60
+8a9f916d7448db6501744dc886a119c3,"Gulshan Colony, Qutub Shahi Tombs",BHK2,1000,2,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3"
+8a9faa8a776615420177668428842648,Barkatpura,BHK4PLUS,5500,6,100000,Full,area_above_4000
+8a9f923f766b044b01766b1f6f190810,Borabanda,BHK1,225,1,7000,Unfurnished,apartment_area_below_300
+8a9fa886772df5b401772e27dea114de,Old Bowenpally,BHK1,2604,1,6000,Unfurnished,rent_per_sqft_below_3
+8a9f8c8370473cf901704820568c7258,Madhapur,RK1,216,1,17000,Full,rent_per_sqft_above_60
+8a9fb683775222bc0177544a58d83be8,Hyderabad,BHK2,1742,1,5000,Unfurnished,rent_per_sqft_below_3
+8a9f9e857762d98901776348036f2438,sofa colony,RK1,120,2,20000,Full,rent_per_sqft_above_60
+8a9f97ca76c152d80176c379f004502f, Mokila,BHK4PLUS,4390,5,40000,Unfurnished,area_above_4000
+8a9f912a72f480bc0172f950bc9f58ae,Kondapur,BHK1,200,1,8500,Unfurnished,apartment_area_below_300
+8a9fba84775d43a001775e7917e764e6,"yousuf manzil, Kachiguda Kamela",BHK3,2470,3,13,Semi,rent_per_sqft_below_3
+8a9fba84775d43a001775df1e3a93dba,Moti Nagar,BHK1,250,1,8000,Unfurnished,apartment_area_below_300
+8a9fba92774c566c01774d17a3ac4130,Ameerpet Metro Station,BHK3,1400,2,0,Semi,"invalid_rent, rent_per_sqft_below_3"
+8a9fb08276dcf4bc0176dd3468bc13bb,Karachi Bakery Banjara Hills,BHK1,250,1,8000,Semi,apartment_area_below_300
+8a9fa08a76acacd10176ad2351572105,Miyapur,BHK2,0,2,9000,Unfurnished,"invalid_area, apartment_area_below_300"
+8a9fb48276894d9c017689dbc0c62f04,Gachibowli,RK1,120,1,9000,Unfurnished,rent_per_sqft_above_60
+ff8081816c0fc8df016c137925344d7c,Vanasthalipuram,BHK1,120,1,5500,Semi,apartment_area_below_300
+8a9fab827738711701773877b86701a4,S R Nagar,BHK1,15,1,8000,Full,"area_below_100, rent_per_sqft_above_60, apartment_area_below_300"
+8a9fa08c774352d001774362a8bd0464,Sanjeeva Reddy Nagar,BHK1,40,1,6000,Full,"area_below_100, rent_per_sqft_above_60, apartment_area_below_300"
+8a9f93da74e338f10174e4492cd30426,Ramanthapur,BHK1,280,1,5000,Unfurnished,apartment_area_below_300
+8a9fa888772f1e9901772f31985d05ac,Nizampet,BHK1,280,1,6500,Unfurnished,apartment_area_below_300
+8a9f916d763827f301763896c87126a7,Old Bowenpally,BHK2,10000,2,25000,Semi,"rent_per_sqft_below_3, area_above_4000"
+8a9fa08b7742bba0017742d65181092d,Miysput,BHK1,250,2,7000,Semi,apartment_area_below_300
+8a9faa86773de44301773e1dbf9f1548,Gachibowli,RK1,120,1,10000,Semi,rent_per_sqft_above_60
+8a9fa39b775115b3017752648a6068ed,Masab Tank,RK1,150,1,11000,Unfurnished,rent_per_sqft_above_60
+8a9fab82772d4f2c01772dca19162353,New Bowenpally,BHK2,800,2,1,Unfurnished,rent_per_sqft_below_3
+8a9fac8477333ac90177334225e6027a,Gachibowli,BHK3,0,2,23000,Semi,"invalid_area, apartment_area_below_300"
+8a9f911e74f1e0620174f35db03a4bcb,HITEC City,RK1,108,1,7500,Unfurnished,rent_per_sqft_above_60
+8a9fa48276b2793c0176b2df00642476,Sanath Nagar,BHK1,250,1,9500,Unfurnished,apartment_area_below_300
+8a9fb682774c52b401774d6485fb5bd9,Kavadiguda,BHK1,240,1,5500,Unfurnished,apartment_area_below_300
+8a9fac91774c560801774cffcc4538e3,Madhapur,RK1,120,1,8000,Unfurnished,rent_per_sqft_above_60
+8a9fa895773c048c01773d462bce2dc1,"1prsoonanagar qutbullapur, Quthbullapur",BHK1,250,1,7500,Unfurnished,apartment_area_below_300
+8a9f9397766016c101766028b19605ab,Gachibowli,RK1,120,1,10000,Unfurnished,rent_per_sqft_above_60
+ff8081816c516122016c51c0d5a5675f,Kukatpally,RK1,110,1,8500,Unfurnished,rent_per_sqft_above_60
+8a9f9c827739a7fc01773a3433442616,Shaikpet,BHK1,250,1,5000,Unfurnished,apartment_area_below_300
+8a9fa0827739a7fc01773a38a956274e,Shaikpet,RK1,80,1,3000,Unfurnished,area_below_100
+8a9fac84772decdc01772e27f2541972, Kukatpally,BHK1,250,1,7000,Unfurnished,apartment_area_below_300
+8a9fa483772992e3017729c7c32211f0,Nagaram,BHK2,1100,2,1000,Full,rent_per_sqft_below_3
+8a9fac82773292ad017732d22a5911c3,Shamirpet,BHK2,1050,2,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3"
+ff8081816c759f79016c764927d35e6f,Serilingampally,BHK1,300,2,30000,Full,rent_per_sqft_above_60
+ff8081816e92afb0016e930df8015168,Manikonda,RK1,100,1,10000,Unfurnished,rent_per_sqft_above_60
+8a9fb785772f910601772fe476e516fa,"Pragathi Colony, Meerpet",BHK1,550,1,500,Unfurnished,rent_per_sqft_below_3
+8a9f8cd970aacef30170aad1c3d70160,Kukatpally,RK1,100,1,7500,Unfurnished,rent_per_sqft_above_60
+8a9f91be73f1afda0173f328f4651956,Bowenpally,BHK4PLUS,5500,5,70000,Full,area_above_4000
+8a9f80eb727b6b8f01727f416f627414,"Bhavana Main Road, Bowenpally",BHK4PLUS,5500,5,70000,Full,area_above_4000
+8a9fb782773ece0f01773f0b9bf612cf,Alijapur,BHK1,600,2,45000,Unfurnished,rent_per_sqft_above_60
+8a9f93976f843b04016f8446de1001f4,Hafeezpet,RK1,120,1,7500,Semi,rent_per_sqft_above_60
+8a9f9f82773292a6017732e9449c1a6e,Kondapur,BHK1,280,1,10000,Unfurnished,apartment_area_below_300
+8a9f82837641fcdf017642518fe619ec,Madhapur,BHK4PLUS,4375,5,85000,Semi,area_above_4000
+8a9fa68277182dbe0177186c3331030b,Nawab Saheb Kunta,BHK4,900,1,1,Semi,rent_per_sqft_below_3
+8a9f8c6071a7df640171aa7f866521a9,Kondapur,RK1,180,1,12000,Semi,rent_per_sqft_above_60
+8a9f82937617f7d80176180b575907a7,Venkatagiri,BHK1,5000,1,12000,Unfurnished,"rent_per_sqft_below_3, area_above_4000"
+8a9f91b67458e3080174640614c874ce,Badangpet,BHK1,900,1,2500,Semi,rent_per_sqft_below_3
+8a9f93a47486c85301748b8203ed16a0,Serilingampally,BHK1,137,1,11000,Semi,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9fb28277231f270177233e5e400657,"Balaji Nagar, Kukatpally",BHK1,250,1,7500,Unfurnished,apartment_area_below_300
+8a9f998276d873c10176d8ebbcb6381e,asad baba nagar kishan bagh,BHK2,200,2,10000,Full,apartment_area_below_300
+ff8081816f11b90c016f1412a5d6577a,Kapra,BHK1,250,1,8000,Unfurnished,apartment_area_below_300
+8a9fa9827713ac460177143deb082c0c,Dabeerpura,BHK2,900,2,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3"
+8a9fb382771ee6d001771f32fc9f1943,Gachibowli,BHK1,200,1,12000,Unfurnished,apartment_area_below_300
+8a9f916676364277017636d60f3337d4,Quthbullapur,BHK1,250,1,4500,Unfurnished,apartment_area_below_300
+8a9f97ca76b86b2a0176bd96526455ed,Chintal,BHK4PLUS,1620,12,60000,Semi,bathrooms_above_8
+8a9f92d572d59ae40172dbf6046247ab,Jagathgiri Gutta,BHK1,500,1,60000,Unfurnished,rent_per_sqft_above_60
+8a9f93ad75c644070175c645be0b0011,"Shaikpet Road, Toli Chowki",BHK3,1800,3,1,Semi,rent_per_sqft_below_3
+8a9f8cad6f5a51e0016f60eb3d3e23bf,Gachibowli,RK1,150,1,10000,Semi,rent_per_sqft_above_60
+8a9fac8277182dc001771849f80600dc,Malkajgiri,BHK4,2000,4,0,Full,"invalid_rent, rent_per_sqft_below_3"
+8a9f82b375f00e3d0175f0b9fc853027,Pedda Shapur,BHK2,1000,2,2000,Unfurnished,rent_per_sqft_below_3
+8a9f931b7516138801751718420318b0,Begumpet,BHK1,270,1,7000,Unfurnished,apartment_area_below_300
+8a9f82906f99a2e4016f9f18ae3b21c3,Serlingampalli,BHK1,250,1,8000,Unfurnished,apartment_area_below_300
+8a9fa9827714c939017714d587c3037f,Nacharam,BHK3,1860,3,0,Full,"invalid_rent, rent_per_sqft_below_3"
+8a9fa982771fe71c0177205388732064,Gachibowli,BHK2,250,2,16000,Semi,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9fa682770fcf94017710472dc52a6e,Gachibowli,RK1,250,1,19000,Full,rent_per_sqft_above_60
+8a9fb682771f6db901771f798b120327,Neredmet,RK1,90,1,3000,Semi,area_below_100
+8a9fa1a9770e853901770ed10ae11650,Gachibowli,RK1,12000,1,16000,Full,"rent_per_sqft_below_3, area_above_4000"
+8a9f9209762dde8101762e0f01100e42,Suraram,BHK1,200,1,6500,Unfurnished,apartment_area_below_300
+8a9fae82771e9ded01771eb9542f08de,Kphp,RK1,120,1,8000,Full,rent_per_sqft_above_60
+8a9f8c9870f7a3060170fc0a449145ef,Kollur,BHK4PLUS,7000,4,80000,Unfurnished,area_above_4000
+8a9f94c276c5a78a0176c7d3a54d230b,Trimulgherry,BHK2,5000,2,13000,Unfurnished,"rent_per_sqft_below_3, area_above_4000"
+8a9f918475ce15710175cf2c3c691823,Madhapur,RK1,212,1,14000,Full,rent_per_sqft_above_60
+8a9f82f27507b2af01750815f1693117,Kokapet,BHK4,6200,7,55000,Semi,area_above_4000
+8a9f9c837705c25a017705d8301c0514,Jagadgiri Gutta,RK1,40,1,5500,Unfurnished,"area_below_100, rent_per_sqft_above_60"
+8a9f929476122cbd01761283514d183c,Ramnagar,BHK2,100,2,10000,Semi,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9f87a971688baa01716bfd63d4583b,Chandrayangutta,BHK4PLUS,6000,14,18000,Unfurnished,"area_above_4000, bathrooms_above_8"
+8a9fac84770a07d601770aa580e13a64,Gachibowli,RK1,90,1,5000,Unfurnished,area_below_100
+8a9fa08276f9ec9e0176fa6833392412,Kukatpally,RK1,90,1,3700,Unfurnished,area_below_100
+8a9f988276c768eb0176c862933b5d12,Khairathabad,BHK4PLUS,7000,6,60000,Full,area_above_4000
+ff8081816e4f6051016e53c5d0ae281f,Madhura Nagar,RK1,140,1,12000,Semi,rent_per_sqft_above_60
+8a9fab8276eb1e880176eb57030216bc,Vanasthalipuram,BHK2,250,2,12000,Semi,apartment_area_below_300
+8a9f8a037028d24d0170291e076329c5,Gachibowli,RK1,135,1,8500,Unfurnished,rent_per_sqft_above_60
+8a9f9a8476efa2860176f013f73f2138,Sanjeeva Reddy Nagar,BHK2,1000,2,70000,Unfurnished,rent_per_sqft_above_60
+8a9f92e0735b410b01735c2a7333632d,Gachibowli,RK1,120,1,8000,Unfurnished,rent_per_sqft_above_60
+ff8081816ef49174016ef931847d6a66,Gachibowli,BHK1,250,1,12000,Unfurnished,apartment_area_below_300
+8a9f9308736ad7cf01736c92d9d74102,Manikonda,RK1,200,1,12500,Full,rent_per_sqft_above_60
+8a9f912a74b4c82f0174b4fe81f3183b, Khairtabad,BHK1,250,1,7000,Unfurnished,apartment_area_below_300
+8a9fac8276f6b4f50176f6bfa86d032c,Chandanagar,BHK1,120,1,6500,Unfurnished,apartment_area_below_300
+8a9fb28276dbab330176dc33292b3410,Kharmanghat,BHK1,200,1,6000,Unfurnished,apartment_area_below_300
+ff8081816b562516016b5637a9ff0d85,Puppalaguda,BHK3,1615,3,1600,Semi,rent_per_sqft_below_3
+8a9f9e8276e176840176e1d1924f1dfd,Hafeezpet,BHK1,250,1,8000,Unfurnished,apartment_area_below_300
+8a9fa18276f078cb0176f0b4b9c6137b,"Ramachandrapuram,",BHK1,294,1,5000,Unfurnished,apartment_area_below_300
+8a9f9263739942d7017399a5e2c02b96,Hafeezpet,RK1,100,1,7500,Unfurnished,rent_per_sqft_above_60
+8a9f97ca76c152d80176c19808581666,Miyapur,BHK2,0,2,13000,Semi,"invalid_area, apartment_area_below_300"
+8a9fa88276ec67b00176ecebb4382972,Bandlaguda Jagir,BHK2,1190,2,0,Semi,"invalid_rent, rent_per_sqft_below_3"
+8a9fa98376dc53950176dc8a3f7a1159,Medipalle,BHK1,150,1,5000,Unfurnished,apartment_area_below_300
+8a9f998276e5534f0176e5e44cea3195,Yousafguda Metro Station,BHK2,254,2,20000,Full,"rent_per_sqft_above_60, apartment_area_below_300"
+8a9fa98276e69cb20176e6b94c270aa0,Bahadurpura,BHK1,300,1,20000,Unfurnished,rent_per_sqft_above_60
+8a9f829e75eb6fc10175ebc2e9380e00,"OU Colony, Shaikpet",BHK4PLUS,5000,6,65000,Full,area_above_4000
+8a9f94c976d5df130176d5f58c1709a8,Gudimalkapur Flower Market,BHK2,900,2,1200,Semi,rent_per_sqft_below_3
+8a9fad82769ddf4601769e75e24934fe,Ayyappa Society Main Road,RK1,0,1,6000,Full,invalid_area
+8a9f93ab6feaab94016feb77be3d3c40,Madhapur,BHK1,500,2,35000,Full,rent_per_sqft_above_60
+8a9fb1c076ccb9180176cd60b2f6423a,Toli Chowki,BHK4PLUS,2200,12,85000,Semi,bathrooms_above_8
+8a9f97cb76cabb0d0176cc0f09f5359b,Chandrayangutta ,BHK4PLUS,2250,5,0,Semi,"invalid_rent, rent_per_sqft_below_3"
+8a9f80b5708b0a4f0170906b66e73844,Manikonda,RK1,120,1,12000,Full,rent_per_sqft_above_60
+ff8081816ba1baad016ba1d1dbc61824,Sanjeeva Reddy Nagar,RK1,150,1,10000,Unfurnished,rent_per_sqft_above_60
+8a9fb1c776d7292d0176d75709fd1ae6,Manchirevula,BHK4,4750,4,70000,Semi,area_above_4000
+8a9f9d8276d729f80176d75a73be1c96,Manchirevula ,BHK4,4750,4,73000,Semi,area_above_4000
+8a9f9d8276bfbe340176c2abdcf22405,Serilingampally,BHK1,200,2,9000,Unfurnished,apartment_area_below_300
+8a9f87b4723a5b1d01723b2f6c7d3e7b,Madhapur,RK1,212,1,14000,Full,rent_per_sqft_above_60
+8a9f92e275e3d3a10175e4505c3d252b,Gachibowli,BHK4PLUS,4500,8,100000,Semi,area_above_4000
+8a9f920d72ef19f80172ef517a261707,Nallagandla,BHK2,1150,2,0,Semi,"invalid_rent, rent_per_sqft_below_3"
+8a9fa78276ac08dd0176ac772e970772,Jagapathi Hills,BHK1,285,1,10000,Full,apartment_area_below_300
+8a9f8cd771260e690171262c628505ab,Gachibowli,RK1,120,1,11000,Semi,rent_per_sqft_above_60
+8a9f97ca76c6ee750176c85b0ef81155,Khairathabad,BHK4PLUS,7000,6,65000,Full,area_above_4000
+8a9f9e8276b6fa4e0176b6fc98e50020,park walk,RK1,100,1,10000,Unfurnished,rent_per_sqft_above_60
+8a9f9149750377d001750385b686056b,upperpally,BHK4,4200,4,50000,Semi,area_above_4000
+8a9f998276bb5be00176bd16f0c249ac,Shivarampally Jagir,RK1,90,1,2200,Unfurnished,area_below_100
+8a9f97b476a3a9dd0176a3d730d10e71,Madhapur,BHK4,4770,6,70000,Semi,area_above_4000
+8a9f92a8769fcd3a0176a0709b123380,HITEC City,RK1,80,2,5000,Unfurnished,"area_below_100, rent_per_sqft_above_60"
+8a9f910d72df53300172ea2f6d22432e,Gachibowli,BHK4,4211,4,100000,Semi,area_above_4000
+8a9f92ee749b036601749b11e85a06a6,VIKASPURI 110085,BHK3,1100,2,0,Unfurnished,"invalid_rent, rent_per_sqft_below_3"
+ff8081816bb66ceb016bb703c5e97015,"Bapu Nagar, Langar Houz",BHK1,220,1,5500,Unfurnished,apartment_area_below_300
+8a9f91c472bc94f20172c18f27582ec1,Kukatpally,BHK1,250,1,9000,Unfurnished,apartment_area_below_300
+ff8081816ee4511e016ee5ed52395050,Moti Nagar,BHK1,250,1,7500,Unfurnished,apartment_area_below_300
+8a9fa3827693b1ad017693f5963e14f2,Secunderabad,BHK1,250,1,5000,Semi,apartment_area_below_300
+8a9fb1a776a25fec0176a2d9617f23cc,Hayath Nagar ,BHK4PLUS,3000,12,55000,Semi,bathrooms_above_8
+ff8081816bd1d50f016bd546d4bb3fed,Chanda Nagar,BHK1,200,1,8000,Unfurnished,apartment_area_below_300
+8a9f9b82769d3a8401769d98506d19f5,malkajgiri,BHK3,0,2,12000,Semi,"invalid_area, apartment_area_below_300"
