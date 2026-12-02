@@ -1,0 +1,484 @@
+Rent,BHK,Size,Bathroom,Furnishing Status,Area Locality
+10000,2.0,1100.0,2.0,Unfurnished,Meerpet
+60000,3.0,3200.0,3.0,,"Himayath Nagar, NH 7"
+12000,2.0,647.0,,Unfurnished,Moti Nagar
+14000,2.0,930.0,2.0,,Langar Houz
+7000,1.0,150.0,1.0,Unfurnished,Musheerabad
+13000,2.0,1200.0,2.0,,
+11000,2.0,1250.0,2.0,Unfurnished,poush
+7500,1.0,500.0,1.0,Semi-Furnished,Hyderguda
+14000,2.0,900.0,,Semi-Furnished,Karmanghat
+12000,3.0,1300.0,3.0,Furnished,"Ghatkesar, NH 2 2"
+10000,1.0,300.0,1.0,Furnished,Attapur
+10500,1.0,500.0,1.0,,Kothapet
+14000,3.0,1350.0,2.0,Semi-Furnished,"Gayatri Hills, Jubilee Hills"
+9000,2.0,1100.0,2.0,Semi-Furnished,
+23382,3.0,1500.0,3.0,Semi-Furnished,"Alkapur Township, Manikonda, Outer Ring Road"
+9500,2.0,1140.0,2.0,Semi-Furnished,Nizampet
+60000,3.0,1700.0,,Semi-Furnished,Gachibowli
+11000,2.0,1200.0,2.0,Unfurnished,Bandlaguda Jagir
+11000,2.0,850.0,2.0,Unfurnished,Mehdipatnam
+9000,2.0,1000.0,,,Hydershakote
+8000,2.0,1020.0,2.0,Semi-Furnished,Hydershakote
+12000,2.0,1800.0,,Semi-Furnished,
+25000,3.0,919.0,2.0,Semi-Furnished,"Rajendra Nagar, Outer Ring Road"
+12000,2.0,1050.0,2.0,Semi-Furnished,
+6500,2.0,200.0,,Unfurnished,Dammaiguda
+9000,1.0,450.0,1.0,Unfurnished,Moti Nagar
+27000,2.0,1500.0,2.0,,"Banjara Hills, NH 9"
+12000,2.0,700.0,2.0,Unfurnished,
+24000,3.0,1700.0,,,"Alkapur Township, Manikonda, Outer Ring Road"
+12000,2.0,745.0,2.0,Unfurnished,Sainikpuri
+30000,3.0,1450.0,3.0,Semi-Furnished,"Chandanagar, NH 9"
+20000,3.0,1400.0,3.0,Semi-Furnished,Narayanaguda
+22000,3.0,2000.0,3.0,Furnished,A 307 Blossom Heights
+23000,2.0,1000.0,1.0,Semi-Furnished,"Banjara Hills, NH 9"
+12000,2.0,1000.0,2.0,Unfurnished,
+55000,3.0,2430.0,3.0,Semi-Furnished,Gachibowli
+5000,1.0,140.0,1.0,Unfurnished,Malkajgiri
+13000,2.0,1200.0,2.0,Semi-Furnished,
+9000,2.0,1100.0,3.0,Unfurnished,"Boduppal, NH 2 2"
+28000,3.0,1500.0,3.0,Semi-Furnished,"Banjara Hills, NH 9"
+15000,2.0,1200.0,2.0,,Amberpet
+14000,3.0,1350.0,3.0,Semi-Furnished,KTR Colony
+12000,1.0,1300.0,2.0,,Alwal
+12500,2.0,1000.0,2.0,Semi-Furnished,"Upparpally, Hyderabad Expressway"
+13000,2.0,1210.0,2.0,Unfurnished,Nizampet
+35000,3.0,1600.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally"
+4000,1.0,300.0,1.0,Unfurnished,in Syed Ali Guda
+12500,2.0,1010.0,2.0,Unfurnished,ECIL
+65000,3.0,1850.0,3.0,Furnished,"Patrika Nagar, Hitech City"
+13000,2.0,1300.0,2.0,Semi-Furnished,"Ramanthapur, NH 2 2"
+12500,2.0,1100.0,2.0,,Chanda Nagar
+6000,1.0,500.0,1.0,Unfurnished,Seri Lingampally
+50000,3.0,2290.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally"
+7000,2.0,800.0,1.0,Unfurnished,Chandrayanguttabalguda
+9000,1.0,500.0,1.0,Unfurnished,"Miyapur, NH 9"
+16000,3.0,1500.0,3.0,Furnished,"Pragathi Nagar, Kukatpally"
+9000,2.0,1200.0,,,
+24000,2.0,1200.0,2.0,,Dr A.S. Rao Nagar
+10000,2.0,1100.0,2.0,Unfurnished,Gajularamaram
+22000,2.0,1000.0,2.0,Semi-Furnished,Gachibowli
+6500,1.0,455.0,1.0,Unfurnished,Bandlaguda Jagir
+40000,3.0,1473.0,2.0,Furnished,"Kukatpally, NH 9"
+4000,1.0,400.0,1.0,Unfurnished,
+12000,2.0,1300.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda"
+10000,2.0,200.0,1.0,Unfurnished,"Pathar Gatti, NH 7"
+10000,2.0,1200.0,2.0,Unfurnished,Upperpally
+18000,3.0,1950.0,3.0,Semi-Furnished,Toli Chowki
+14500,1.0,500.0,1.0,Semi-Furnished,Kondapur
+9500,2.0,720.0,2.0,Semi-Furnished,"Pocharam, NH 2 2"
+49000,3.0,1800.0,3.0,Unfurnished,Nanakram Guda
+9000,1.0,450.0,,Semi-Furnished,"Chandulal bela colony, shahalibanda"
+8000,2.0,690.0,2.0,Unfurnished,New Malakpet
+18000,3.0,1500.0,2.0,Semi-Furnished,Shivaji Nagar
+18000,3.0,1150.0,,Semi-Furnished,New Nallakunta
+32000,3.0,1783.0,2.0,Semi-Furnished,Gopanapalli
+35000,3.0,1725.0,3.0,Furnished,
+6000,1.0,680.0,1.0,Unfurnished,Bapu Nagar-Langar Houz
+12500,2.0,1450.0,2.0,Semi-Furnished,"Arvind Nagar Colony, Toli Chowki"
+25000,2.0,1300.0,2.0,Semi-Furnished,Madhapur
+15000,2.0,1450.0,2.0,,Nagole
+15000,3.0,1600.0,3.0,Semi-Furnished,Old Bowenpally
+130000,3.0,3500.0,3.0,Semi-Furnished,Jubilee Hills
+27000,3.0,1850.0,3.0,,"Red Hills, Lakdikapul, NH 7"
+16000,2.0,1210.0,2.0,Unfurnished,Secunderabad
+13000,2.0,1400.0,2.0,,"Mallampet, Outer Ring Road"
+17000,2.0,875.0,2.0,Unfurnished,"Bolarum, Medchal Road"
+25000,3.0,1800.0,3.0,Furnished,
+35000,3.0,1956.0,3.0,Semi-Furnished,"Miyapur, NH 9"
+12000,2.0,800.0,,Unfurnished,"Kachiguda, NH 2 2"
+15000,2.0,1080.0,2.0,Semi-Furnished,Anupuram Colony
+20000,2.0,950.0,2.0,Unfurnished,Masab Tank
+15000,3.0,1450.0,3.0,,Bandari Layout
+19800,2.0,1070.0,2.0,Semi-Furnished,
+8500,2.0,60.0,2.0,Unfurnished,"Gulmohar Park Colony, Serilingampally"
+4500,1.0,60.0,1.0,Semi-Furnished,"Hayathnagar, NH 9"
+13000,1.0,750.0,1.0,Semi-Furnished,Hyderaguda-Attapur
+18000,2.0,900.0,2.0,Unfurnished,Jubilee Hills
+26000,3.0,1800.0,3.0,Semi-Furnished,filmnagar. hydrabad
+8000,1.0,450.0,1.0,,"Somajiguda, NH 9"
+12000,2.0,1100.0,2.0,Unfurnished,"Hyder Shah Kote, Chevella Road"
+22000,2.0,1200.0,2.0,Furnished,Gachibowli
+20000,3.0,2000.0,3.0,Semi-Furnished,Kapra
+16000,2.0,800.0,2.0,Unfurnished,"Lakdikapul, NH 9"
+35000,3.0,1000.0,3.0,Semi-Furnished,Nizampet
+15000,2.0,1200.0,2.0,,"Manikonda, Outer Ring Road"
+5500,1.0,400.0,1.0,Unfurnished,"Ramanthapur, NH 2 2"
+35000,3.0,1250.0,2.0,Unfurnished,"Somajiguda, NH 9"
+14000,1.0,700.0,1.0,Semi-Furnished,"Chanda Naik Nagar, Madhapur"
+20000,2.0,1428.0,2.0,Semi-Furnished,"Beeramguda, Ramachandra Puram, NH 9"
+30000,3.0,1700.0,3.0,Furnished,"Ashok Nagar, Himayath Nagar"
+16000,2.0,1000.0,2.0,Semi-Furnished,
+15000,1.0,450.0,1.0,Unfurnished,Madhapur
+14000,3.0,1540.0,2.0,Unfurnished,Attapur
+8000,2.0,550.0,1.0,Unfurnished,Ram nagar
+15000,3.0,1600.0,3.0,Semi-Furnished,"Miyapur, NH 9"
+12000,2.0,500.0,2.0,,"Saidabad Colony, Sayeedabad"
+25000,3.0,1300.0,,Semi-Furnished,"Manikonda, Outer Ring Road"
+13000,2.0,600.0,1.0,Unfurnished,Ramchandrapuram Mandal
+35000,3.0,1565.0,3.0,Furnished,"KMR Estates, Serilingampally"
+6500,1.0,350.0,,Unfurnished,Langar Houz
+11000,2.0,1100.0,2.0,Unfurnished,"Padmanabha Nagar, Mehdipatnam"
+25000,2.0,1200.0,2.0,Semi-Furnished,Vijay nagar colony m
+27000,3.0,2200.0,3.0,Semi-Furnished,Toli Chowki
+18000,3.0,1400.0,3.0,Unfurnished,Toli Chowki
+16000,2.0,1135.0,2.0,Semi-Furnished,Suchitra Circle
+18000,3.0,1400.0,3.0,Furnished,Attapur
+10000,2.0,950.0,2.0,Unfurnished,"Bolarum, Medchal Road"
+12000,2.0,650.0,2.0,Unfurnished,Begumpet
+5300,1.0,100.0,,Semi-Furnished,in 1-71/1/a
+11000,2.0,950.0,2.0,Unfurnished,IDA Uppal
+12000,2.0,1000.0,2.0,Unfurnished,
+12000,2.0,900.0,1.0,Semi-Furnished,Gwachiwali
+15000,2.0,1000.0,2.0,,Hyderguda
+5400,1.0,450.0,1.0,Unfurnished,
+12000,2.0,1150.0,2.0,Furnished,
+14000,2.0,1050.0,2.0,,Attapur
+6000,2.0,750.0,2.0,Unfurnished,"Ramachandra Puram, NH 9"
+14000,2.0,1100.0,2.0,Semi-Furnished,Mehdipatnam
+15000,2.0,800.0,2.0,Unfurnished,Road no 3 banjara hills hyderabad 500035
+12000,2.0,1080.0,2.0,Semi-Furnished,"Habsiguda, NH 2 2"
+12000,2.0,1100.0,2.0,Unfurnished,Nizampet
+60000,3.0,2405.0,4.0,Semi-Furnished,"Khaja Guda, Outer Ring Road"
+18000,2.0,1248.0,2.0,Semi-Furnished,Kothapet
+50000,3.0,2300.0,3.0,Semi-Furnished,"Ashok Nagar, Himayath Nagar"
+17000,2.0,1000.0,2.0,Furnished,"Madinaguda, Hafeezpet, NH 9"
+9000,2.0,800.0,2.0,Unfurnished,Old Bowenpally
+7500,1.0,500.0,1.0,Unfurnished,"Saroornagar, NH 9"
+15000,2.0,1200.0,2.0,Unfurnished,
+12000,2.0,1200.0,2.0,Semi-Furnished,Patelguda
+52000,3.0,2800.0,3.0,Furnished,"Kokapet, Outer Ring Road"
+25000,3.0,1800.0,3.0,Semi-Furnished,Prashanth hills
+12500,2.0,950.0,2.0,Semi-Furnished,"Kachiguda, NH 2 2"
+12000,2.0,780.0,2.0,Unfurnished,Sri BALAJI CLASSIC BHAVANI NAGAR RD NO 5
+15500,1.0,600.0,1.0,Semi-Furnished,Kondapur
+65000,3.0,1800.0,3.0,,"Banjara Hills, NH 9"
+60000,3.0,1800.0,3.0,Unfurnished,Gachibowli
+10500,2.0,1100.0,,Unfurnished,"Safilguda, Secunderabad"
+9000,2.0,200.0,1.0,Unfurnished,BHEL
+20000,3.0,1400.0,3.0,,Nawab Saheb Kunta
+12000,2.0,130.0,2.0,Unfurnished,"Subhash Nagar, Secunderabad"
+28000,3.0,1720.0,3.0,Semi-Furnished,"Narsingi, Outer Ring Road"
+6000,1.0,500.0,1.0,Unfurnished,"Hayathnagar, NH 9"
+12500,2.0,1200.0,2.0,Unfurnished,Mehdipatnam
+14000,2.0,650.0,2.0,Unfurnished,"Padmarao Nagar, Hyderabad-Karimnagar Highway"
+7000,1.0,950.0,,Semi-Furnished,
+15000,3.0,1500.0,3.0,Unfurnished,RTC Colony-Chandanagar
+15000,3.0,1550.0,2.0,Unfurnished," in Miyapur, NH 9"
+5500,1.0,500.0,1.0,Unfurnished,Vikas Nagar-Bandlaguda Jagir
+10000,2.0,800.0,2.0,,"Kukatpally, NH 9"
+10000,2.0,1300.0,2.0,Unfurnished,"Safilguda, Secunderabad"
+13000,2.0,600.0,2.0,,"Banjara Hills, NH 9"
+25000,3.0,1000.0,3.0,Semi-Furnished,
+12000,2.0,1100.0,2.0,Unfurnished,"Gangaram, Chandanagar, NH 9"
+9500,2.0,1100.0,2.0,Unfurnished,"Kanaka Durga Colony, Gudimalkapur"
+9500,1.0,400.0,1.0,Unfurnished,"Bharat Nagar, Moosapet"
+16000,2.0,1200.0,2.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+14000,3.0,1300.0,3.0,Unfurnished,Rock Town Colony
+7500,1.0,400.0,1.0,Unfurnished,"DNM Colony, Sanath Nagar"
+13900,1.0,650.0,1.0,Unfurnished,Suraram
+5500,1.0,500.0,1.0,Unfurnished,Vidyanagar
+9000,2.0,875.0,2.0,Semi-Furnished,Attapur
+4700,1.0,850.0,2.0,Unfurnished," in Boduppal, NH 2 2"
+30000,3.0,1730.0,3.0,Semi-Furnished,Nalagandla
+9500,2.0,900.0,2.0,Unfurnished,"Peerzadiguda, NH 2 2"
+12000,2.0,925.0,2.0,Semi-Furnished,"Chandanagar, NH 9"
+32000,3.0,1300.0,,Semi-Furnished,"Banjara Hills, NH 9"
+10000,2.0,1200.0,2.0,,Sainikpuri
+13000,2.0,133.0,2.0,Semi-Furnished,Old Bowenpally
+7000,2.0,950.0,2.0,Unfurnished,
+7500,2.0,950.0,2.0,Unfurnished,
+15000,2.0,1095.0,2.0,,"Gundlapochampally, Outer Ring Road"
+8000,1.0,400.0,1.0,,Chanda Nagar
+25000,3.0,2210.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally"
+3000,1.0,80.0,1.0,Semi-Furnished,Rhoda Mistri Nagar
+12500,2.0,1315.0,2.0,Semi-Furnished,Aminpur
+42000,3.0,1600.0,3.0,Semi-Furnished,Jubilee Hills
+20000,2.0,1450.0,2.0,Semi-Furnished,
+40000,3.0,1900.0,,Semi-Furnished,
+9000,2.0,100.0,2.0,Unfurnished,Chanchalguda
+11000,2.0,1200.0,,Unfurnished,"Troop Bazaar, Koti"
+10000,2.0,1400.0,2.0,Unfurnished,"Ramachandra Puram, NH 9"
+55000,3.0,2000.0,3.0,Semi-Furnished,Gachibowli
+10000,2.0,1070.0,2.0,Unfurnished,HMT Swarnapuri Colony
+12000,2.0,1000.0,3.0,Semi-Furnished,LIG Colony
+16000,2.0,1200.0,,Unfurnished,Chintalakunta
+14000,2.0,850.0,2.0,Semi-Furnished,
+16000,2.0,1250.0,2.0,Semi-Furnished,"Pragathi Nagar, Kukatpally"
+28000,3.0,1600.0,2.0,Semi-Furnished,Bandlaguda Jagir
+8500,2.0,1200.0,3.0,Unfurnished,Medipally
+25000,3.0,1970.0,3.0,,Kompally
+10000,2.0,650.0,2.0,Unfurnished,Namalagundu
+12000,2.0,1000.0,3.0,,Secunderabad
+15000,3.0,1500.0,3.0,Unfurnished,Old Bowenpally
+30000,3.0,1940.0,3.0,,
+18000,2.0,700.0,2.0,Unfurnished,Rajendra Mandal
+8500,2.0,700.0,1.0,Semi-Furnished,Budwel
+7500,2.0,100.0,2.0,Unfurnished,Amberpet
+15000,2.0,980.0,2.0,,Langar Houz
+15500,2.0,800.0,2.0,Semi-Furnished,Prakash Nagar
+20000,3.0,1250.0,2.0,Unfurnished,Qutub Shahi Tombs
+11000,2.0,1000.0,2.0,Semi-Furnished,"Beeramguda, Ramachandra Puram, NH 9"
+15000,2.0,1000.0,2.0,Unfurnished,Mehdipatnam
+17000,3.0,1800.0,3.0,Unfurnished,Bandlaguda Jagir
+20000,3.0,1500.0,3.0,Semi-Furnished,Peeramcheru
+25000,2.0,1100.0,2.0,Furnished,"Upparpally, Hyderabad Expressway"
+11500,2.0,1000.0,2.0,Semi-Furnished,Attapur
+6500,2.0,700.0,2.0,Unfurnished,Meerpet
+10000,1.0,750.0,1.0,Unfurnished,"Mallampet, Outer Ring Road"
+14000,3.0,1000.0,2.0,Unfurnished,"Malakpet, NH 9"
+34000,3.0,1500.0,3.0,Semi-Furnished,Gachibowli
+30000,3.0,1500.0,,Semi-Furnished,Kondapur
+13000,2.0,900.0,,Furnished,Puppalaguda
+8000,2.0,600.0,2.0,Unfurnished,"Alijapur, Qutub Shahi Tombs"
+15000,2.0,1150.0,2.0,Semi-Furnished,Suchitra Circle
+10000,2.0,1050.0,2.0,Unfurnished,"Hayathnagar, NH 9"
+15000,2.0,1170.0,2.0,Unfurnished,"Sitaphalmandi, Padmarao Nagar"
+9500,2.0,167.0,2.0,Unfurnished,"Hari Hara Puram, B N Reddy Nagar"
+10000,1.0,600.0,1.0,Unfurnished,Jubilee Hills
+3300,1.0,200.0,1.0,Unfurnished,Moula Ali
+20000,2.0,900.0,2.0,Semi-Furnished,"Himayath Nagar, NH 7"
+12000,2.0,800.0,2.0,Unfurnished,Bandlaguda Jagir
+20000,3.0,1000.0,2.0,Semi-Furnished,Opposite andhra mahila sabha
+70000,3.0,3200.0,3.0,Semi-Furnished,"Financial District, Nanakram Guda"
+10000,2.0,1400.0,2.0,Furnished,
+8500,1.0,550.0,1.0,,
+10000,2.0,1197.0,2.0,,Dammaiguda
+18000,2.0,1150.0,2.0,Semi-Furnished,Kondapur
+9000,2.0,1200.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda"
+36000,2.0,1100.0,2.0,Furnished,
+20000,3.0,1500.0,3.0,Furnished,"Habsiguda, NH 2 2"
+9000,1.0,500.0,1.0,Unfurnished,KPHB Road
+9500,2.0,850.0,2.0,Unfurnished,Dellapur
+7000,2.0,1000.0,2.0,Unfurnished,
+17000,3.0,100.0,3.0,Unfurnished,Masab Tank
+19500,2.0,1140.0,2.0,Furnished,"Miyapur, NH 9"
+14000,3.0,1400.0,2.0,Semi-Furnished,"Bolarum, Medchal Road"
+16000,2.0,1350.0,2.0,Semi-Furnished,"Kukatpally, NH 9"
+13000,2.0,1250.0,2.0,,"LB Nagar, NH 9"
+12000,2.0,840.0,2.0,Unfurnished,Old Nallakunta
+7500,2.0,1200.0,2.0,,Dammaiguda
+13000,2.0,700.0,2.0,Furnished,"Habsiguda, NH 2 2"
+22000,2.0,1100.0,2.0,Furnished,"Miyapur, NH 9"
+6000,1.0,500.0,1.0,Semi-Furnished,RTC Cross Road
+21000,2.0,1100.0,2.0,Semi-Furnished,"Himayath Nagar, NH 7"
+10000,3.0,1000.0,,Furnished,"Manikonda, Outer Ring Road"
+10000,2.0,1100.0,2.0,,Kapra
+9000,2.0,950.0,2.0,Unfurnished,Chanda Nagar
+8500,2.0,1000.0,2.0,Semi-Furnished,Medipally
+5000,2.0,600.0,1.0,Unfurnished,Meerpet
+15500,2.0,1100.0,2.0,Semi-Furnished,"Kachiguda, NH 2 2"
+8000,1.0,550.0,1.0,Semi-Furnished,"Rasoolpura, Mahatma Gandhi Road"
+12000,2.0,933.0,2.0,Unfurnished,Kompally
+15000,3.0,1100.0,2.0,Semi-Furnished,Prashanth Nagar
+20000,3.0,1150.0,3.0,Semi-Furnished,"Pragathi Nagar, Moosapet"
+95000,3.0,2700.0,3.0,Furnished,
+12000,2.0,1440.0,2.0,Semi-Furnished,Attapur
+10000,2.0,1200.0,2.0,Unfurnished,"Beeramguda, Ramachandra Puram, NH 9"
+32000,1.0,1050.0,,Furnished,"Banjara Hills, NH 9"
+7000,1.0,400.0,1.0,Unfurnished,Humayun Nagar
+40000,3.0,1960.0,3.0,Unfurnished,"Nallagandla, Serilingampally"
+15000,2.0,1000.0,2.0,Unfurnished,
+18000,2.0,1100.0,2.0,Unfurnished,Begumpet
+25000,3.0,1480.0,3.0,Furnished,Nizam Colony
+20000,3.0,1500.0,2.0,Furnished,"Miyapur, NH 9"
+12000,2.0,1000.0,2.0,Semi-Furnished,Upperpally
+12500,2.0,900.0,,Semi-Furnished,Toli Chowki
+10000,2.0,1100.0,3.0,Unfurnished,
+12000,3.0,1275.0,2.0,,"Rajendra Nagar, Outer Ring Road"
+13000,3.0,1265.0,3.0,Semi-Furnished,"Pragathi Nagar, Kukatpally"
+13000,1.0,700.0,1.0,Unfurnished,Panjagutta Colony
+25000,2.0,1150.0,2.0,Furnished,Madhapur
+9000,2.0,850.0,2.0,Semi-Furnished,"Srinivasa Colony, Secunderabad"
+10000,2.0,1285.0,2.0,Semi-Furnished,
+15000,3.0,2000.0,3.0,Semi-Furnished,Thumukunta
+20000,2.0,1000.0,3.0,Semi-Furnished,"Bolarum, Medchal Road"
+10000,2.0,1000.0,,Semi-Furnished,Toli Chowki
+10000,2.0,800.0,2.0,Unfurnished,"Chintal, NH 7"
+10000,2.0,1400.0,2.0,Furnished,Ammenpur
+24000,2.0,1350.0,2.0,Semi-Furnished,Hitech City
+13000,2.0,1100.0,2.0,Semi-Furnished,"Hyder Nagar, NH 9"
+8000,2.0,840.0,2.0,Unfurnished,"SV Nagar, Secunderabad"
+55000,2.0,1325.0,2.0,Furnished,Gachibowli
+32000,3.0,1250.0,3.0,Semi-Furnished,
+8500,2.0,1050.0,2.0,Unfurnished,Hydershakote
+15000,3.0,1500.0,3.0,Semi-Furnished,KBR Laxmi Residency
+3000,1.0,100.0,1.0,,New Nallakunta
+52000,3.0,1742.0,3.0,Semi-Furnished,Gachibowli
+9500,2.0,650.0,2.0,Unfurnished,
+46000,3.0,2235.0,5.0,Unfurnished,Gachibowli
+8000,2.0,175.0,2.0,Semi-Furnished,
+39000,2.0,1283.0,2.0,Unfurnished,Gachibowli
+9000,1.0,600.0,1.0,Semi-Furnished,"Domalguda, Himayath Nagar, NH 7"
+14000,1.0,540.0,1.0,Unfurnished,Kondapur
+6000,1.0,500.0,1.0,Unfurnished,"Lalaguda, Secunderabad"
+15000,2.0,1100.0,2.0,Unfurnished,"Dilsukh Nagar, NH 9"
+8000,2.0,1350.0,,Unfurnished,"Boduppal, NH 2 2"
+16000,2.0,400.0,,Unfurnished,Old Bowenpally
+14000,2.0,800.0,2.0,Semi-Furnished,Dr A.S. Rao Nagar
+7000,1.0,500.0,1.0,,
+8000,2.0,1150.0,,Unfurnished,Kistareddypet
+22000,3.0,1700.0,,Semi-Furnished,"Vahini nagar, Karkhana, Hyderabad road no 2a"
+10000,3.0,1100.0,1.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+15000,3.0,1360.0,3.0,,Badesahebguda
+9000,1.0,100.0,1.0,Unfurnished,"Hafeezpet, NH 9"
+20000,2.0,500.0,2.0,Semi-Furnished,East Nehru Nagar
+9000,2.0,900.0,2.0,Semi-Furnished,"Ramanthapur, NH 2 2"
+30000,3.0,1500.0,,,
+15500,3.0,1600.0,3.0,Semi-Furnished,Madhura Nagar
+10500,2.0,1300.0,2.0,Unfurnished,
+6000,1.0,400.0,1.0,Unfurnished,Meerpet
+21000,2.0,1130.0,2.0,,"Hyder Nagar, NH 9"
+6500,1.0,650.0,1.0,Unfurnished,"Quthbullapur, NH 7"
+6000,2.0,600.0,1.0,Unfurnished,"Vanasthalipuram, NH 9"
+13000,2.0,800.0,2.0,Semi-Furnished,Qutub Shahi Tombs
+15000,3.0,2000.0,3.0,Semi-Furnished,"Bongloor, Outer Ring Road"
+9000,1.0,750.0,,Unfurnished,Balanagar
+20000,3.0,1650.0,2.0,Semi-Furnished,"Pocharam, NH 2 2"
+45000,3.0,2352.0,4.0,Semi-Furnished,Gachibowli
+42000,3.0,2671.0,3.0,Semi-Furnished,Whitefields
+12000,2.0,550.0,2.0,,"Padmarao Nagar, Hyderabad-Karimnagar Highway"
+24000,3.0,1700.0,,Semi-Furnished,"Manikonda, Outer Ring Road"
+16000,2.0,1050.0,,Semi-Furnished,
+15000,2.0,800.0,,Semi-Furnished,Vijaya Puri Colony
+15000,2.0,1000.0,2.0,Semi-Furnished,"Koti, NH 9"
+22000,2.0,1230.0,2.0,Semi-Furnished,"Narsingi, Outer Ring Road"
+6200,1.0,500.0,1.0,Unfurnished,Ram nagar
+9000,1.0,300.0,1.0,Furnished,Begumpet
+9000,2.0,1156.0,2.0,Unfurnished,"Beeramguda, Ramachandra Puram, NH 9"
+15000,2.0,1100.0,2.0,,Old Bowenpally
+15000,3.0,900.0,3.0,Semi-Furnished,"Malakpet, NH 9"
+6800,1.0,650.0,1.0,Unfurnished,"Padmarao Nagar, Hyderabad-Karimnagar Highway"
+5000,1.0,350.0,,,Attapur
+12000,2.0,1500.0,2.0,Furnished,Akhilandeswari Nagar
+12000,2.0,900.0,2.0,Semi-Furnished,Bandlaguda Jagir
+18000,2.0,990.0,2.0,Furnished,"Somajiguda, NH 9"
+25000,3.0,1700.0,,Semi-Furnished,
+15000,2.0,900.0,2.0,Furnished,
+37000,3.0,1550.0,3.0,Semi-Furnished,
+16000,2.0,1050.0,2.0,Semi-Furnished,Suchitra Circle
+10000,2.0,700.0,1.0,Semi-Furnished,Old Nallakunta
+12500,2.0,1100.0,2.0,Semi-Furnished,Bandlaguda Jagir
+5500,1.0,67.0,1.0,Semi-Furnished,Jagadgiri Gutta
+8500,2.0,1060.0,2.0,Semi-Furnished,Dammaiguda
+8000,2.0,900.0,1.0,Furnished,
+16000,2.0,1650.0,1.0,Semi-Furnished,Kapra
+9000,3.0,1100.0,1.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+70000,3.0,2780.0,3.0,Semi-Furnished,Nanakram Guda
+9000,2.0,1100.0,2.0,Unfurnished,Aminpur
+9500,1.0,800.0,1.0,,"Yousufguda, NH 9"
+12500,2.0,1250.0,3.0,Unfurnished,"Quthbullapur, NH 7"
+38000,3.0,1400.0,,Semi-Furnished,Madhapur
+5000,2.0,650.0,2.0,,Balanagar
+25000,1.0,700.0,2.0,Semi-Furnished,
+11000,2.0,1125.0,2.0,Unfurnished,"Gandhamguda, Bairagiguda"
+10000,2.0,650.0,2.0,Unfurnished,Vandanapuri colony
+10000,2.0,900.0,2.0,Semi-Furnished,Jagadgiri Gutta
+11000,2.0,1250.0,3.0,Semi-Furnished,Hyderabad Shah Guda
+21000,2.0,1020.0,2.0,Furnished,"Boduppal, NH 2 2"
+15000,3.0,1270.0,2.0,Furnished,Tarnaka
+7500,1.0,600.0,1.0,Unfurnished,"Miyapur, NH 9"
+6500,1.0,500.0,,Unfurnished,"Tellapur, Outer Ring Road"
+7500,2.0,800.0,,,
+11000,2.0,1200.0,2.0,Semi-Furnished,BHEL
+11000,2.0,950.0,,Unfurnished,Nagole
+13000,2.0,1250.0,2.0,Unfurnished,"Tellapur, Outer Ring Road"
+12000,2.0,1100.0,2.0,Semi-Furnished,Prem nagar-Erragadda
+20000,2.0,1500.0,,Semi-Furnished,Jeedimetla
+18000,3.0,1400.0,,Semi-Furnished,"Saidabad Colony, Sayeedabad"
+50000,3.0,1742.0,3.0,,Gachibowli
+25000,3.0,1545.0,2.0,Furnished,"Miyapur, NH 9"
+13000,1.0,700.0,2.0,Unfurnished,"Mythri Nagar, Hafeezpet, NH 9"
+12000,2.0,1600.0,2.0,Unfurnished,Dr A.S. Rao Nagar
+37000,3.0,1700.0,3.0,Furnished,Gopanapalli
+13000,2.0,1115.0,2.0,Unfurnished,
+17500,3.0,1000.0,2.0,Semi-Furnished,"Opp. Deccan college, Darusalam"
+15000,2.0,1200.0,2.0,Unfurnished,
+15000,3.0,1850.0,2.0,Semi-Furnished,"Tarapuri Colony, Secunderabad"
+9000,1.0,600.0,2.0,Unfurnished,Secretariat Hills
+13000,2.0,200.0,2.0,Unfurnished,Puppalaguda
+25000,3.0,1500.0,3.0,Semi-Furnished,Serilingampally
+37000,3.0,2100.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally"
+25000,3.0,1250.0,3.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+13000,1.0,800.0,1.0,Semi-Furnished,Hyderabad
+40000,3.0,1965.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally"
+15000,2.0,1150.0,,,Amberpet
+37000,3.0,1800.0,3.0,Furnished,"Nallagandla, Serilingampally"
+8000,2.0,1200.0,2.0,Unfurnished,
+30000,3.0,2000.0,,Unfurnished,Mithila Nagar-Banjara Hills
+12000,1.0,700.0,1.0,Semi-Furnished,
+20000,2.0,1000.0,2.0,Unfurnished,
+10000,2.0,1200.0,2.0,Unfurnished,
+25000,3.0,1650.0,2.0,Semi-Furnished,Begumpet
+11000,1.0,550.0,1.0,Furnished,Qutub Shahi Tombs
+7500,1.0,500.0,1.0,Unfurnished,"Hafeezpet, NH 9"
+11000,2.0,1100.0,,Unfurnished,Nizampet
+15000,2.0,1205.0,2.0,Furnished,
+5000,1.0,540.0,1.0,Semi-Furnished,
+8500,1.0,500.0,,Unfurnished,"Hafeezpet, NH 9"
+9000,2.0,1200.0,2.0,Semi-Furnished,Manneguda
+15000,2.0,1180.0,,Semi-Furnished,"Miyapur, NH 9"
+20000,2.0,1000.0,2.0,Unfurnished,Asif Nagar
+11500,2.0,675.0,2.0,Unfurnished,
+11000,1.0,100.0,1.0,Unfurnished,B.S.Maktha
+6000,1.0,500.0,1.0,Unfurnished,Rodamestri Nagar
+6000,1.0,300.0,1.0,,
+15000,2.0,1280.0,3.0,,Shamshabad
+10000,2.0,110.0,2.0,Unfurnished,Sangareddy District
+9000,2.0,920.0,2.0,Semi-Furnished,Moula Ali
+16000,2.0,2000.0,2.0,,"Old Malakpet, NH 9"
+45000,3.0,3200.0,3.0,Semi-Furnished,"Kukatpally, NH 9"
+12000,2.0,1500.0,2.0,Unfurnished,"Hayathnagar, NH 9"
+8000,1.0,450.0,1.0,Unfurnished,Puppalaguda
+15000,3.0,10.0,3.0,Furnished,"Ghatkesar, NH 2 2"
+5000,1.0,450.0,1.0,Unfurnished,Hydershakote
+15000,2.0,1300.0,2.0,,
+6000,1.0,350.0,1.0,,"Naseeb Nagar, Hyderabad"
+12000,2.0,350.0,1.0,Unfurnished,Malkajgiri
+16000,2.0,1100.0,2.0,Furnished,"Chandanagar, NH 9"
+13000,2.0,1100.0,2.0,Semi-Furnished,"Chandanagar, NH 9"
+9000,1.0,550.0,1.0,Unfurnished,sanath nagar Ashok colony
+11000,2.0,1000.0,2.0,Unfurnished,"Beeramguda, Ramachandra Puram, NH 9"
+26000,2.0,1160.0,,Furnished,"Madinaguda, Hafeezpet, NH 9"
+8000,2.0,800.0,2.0,Furnished,
+7000,2.0,1200.0,2.0,Unfurnished,Balapur
+16000,2.0,1080.0,2.0,Semi-Furnished,Old Nallakunta
+19000,2.0,1124.0,2.0,Furnished,"Uppal, NH 2 2"
+7000,1.0,650.0,1.0,,Karmanghat
+9000,2.0,850.0,2.0,,"Sai Raghavendra Colony, uppal"
+20000,2.0,1350.0,2.0,Semi-Furnished,"Rajendra Nagar, Outer Ring Road"
+6500,1.0,600.0,1.0,Unfurnished,"Kukatpally, NH 9"
+7000,1.0,300.0,1.0,Semi-Furnished,Sainikpuri
+12000,2.0,1000.0,2.0,Unfurnished,Nagole
+11000,2.0,900.0,2.0,Unfurnished,"Miyapur, NH 9"
+7500,1.0,650.0,1.0,Semi-Furnished,Begumpet
+7500,1.0,850.0,,Semi-Furnished,Begumpet
+12000,2.0,950.0,2.0,Furnished,"Anandbagh, Secunderabad, Moula Ali Road"
+25000,2.0,1200.0,,Unfurnished,"Srinagar Colony, Old Malakpet, NH 9"
+13000,2.0,1350.0,2.0,Unfurnished,
+6000,1.0,400.0,1.0,,Nagaram
+26000,3.0,1450.0,2.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+60000,3.0,2405.0,3.0,Semi-Furnished,"Manikonda, Outer Ring Road"
+35000,3.0,2500.0,,Unfurnished,"Vikrampuri, Secunderabad"
+12000,2.0,1200.0,2.0,Unfurnished,"Uppal, NH 2 2"
+20000,3.0,1600.0,3.0,Semi-Furnished,Sainikpuri
+12000,2.0,980.0,2.0,Unfurnished,Nagole
+17000,2.0,1000.0,2.0,Semi-Furnished,"Netaji Nagar Colony, Langar Houz"
+5500,1.0,40.0,1.0,Unfurnished,Jagadgiri Gutta
+15000,2.0,600.0,1.0,Unfurnished,"Nallagandla, Serilingampally"
+9000,1.0,650.0,,Furnished,"Basheer Bagh, NH 7"
+16000,2.0,1100.0,2.0,Furnished,"Basheer Bagh, NH 7"
+30000,3.0,214.0,4.0,Furnished,Jubilee Hills
+30000,3.0,1700.0,3.0,Semi-Furnished,K P H B Phase 9
+8000,2.0,600.0,2.0,Unfurnished,Suraram
+13000,2.0,950.0,2.0,Unfurnished,"Manikonda, Outer Ring Road"
+7000,2.0,900.0,1.0,Unfurnished,Vinayaka Nagar
+5000,1.0,500.0,1.0,Furnished,
+18000,3.0,1450.0,3.0,Semi-Furnished,"Miyapur, NH 9"
+35000,3.0,1250.0,2.0,Furnished,Raj Bhawan Road
+15000,3.0,1500.0,3.0,Semi-Furnished,Almasguda
+17000,2.0,855.0,2.0,Unfurnished,"Godavari Homes, Quthbullapur"
+12000,2.0,1350.0,2.0,,Old Alwal
+29000,3.0,2000.0,3.0,Semi-Furnished,
+15000,2.0,1000.0,2.0,,Suchitra Circle

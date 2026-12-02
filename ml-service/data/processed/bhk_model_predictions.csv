@@ -1,0 +1,292 @@
+BHK,Size,Bathroom,Furnishing Status,Area Locality,Actual_Rent,Predicted_Rent,Absolute_Error,Model
+1.0,500.0,,Unfurnished,"Hafeezpet, NH 9",8500.0,7457.349744704137,1042.6502552958627,Current Locality
+2.0,950.0,2.0,Unfurnished,"Manikonda, Outer Ring Road",13000.0,10680.857396240997,2319.1426037590027,Current Locality
+1.0,850.0,2.0,Unfurnished,"in Boduppal, NH 2 2",4700.0,10453.0268389416,5753.0268389416,Current Locality
+2.0,1124.0,2.0,Furnished,"Uppal, NH 2 2",19000.0,21758.114955414952,2758.1149554149524,Current Locality
+2.0,1400.0,2.0,Furnished,Ammenpur,10000.0,20458.619690494703,10458.619690494703,Current Locality
+2.0,1200.0,2.0,Semi-Furnished,Patelguda,12000.0,15323.073692678241,3323.073692678241,Current Locality
+1.0,600.0,1.0,Unfurnished,"Miyapur, NH 9",7500.0,8245.685730447742,745.6857304477417,Current Locality
+2.0,1180.0,,Semi-Furnished,"Miyapur, NH 9",15000.0,15020.15311054124,20.153110541239585,Current Locality
+3.0,1500.0,3.0,Semi-Furnished,Almasguda,15000.0,24045.561001850005,9045.561001850005,Current Locality
+1.0,750.0,1.0,Unfurnished,"Mallampet, Outer Ring Road",10000.0,10680.894391416703,680.894391416703,Current Locality
+3.0,1300.0,3.0,Furnished,"Ghatkesar, NH 2 2",12000.0,20117.65237801088,8117.65237801088,Current Locality
+2.0,1200.0,2.0,Semi-Furnished,"Manikonda, Outer Ring Road",16000.0,15323.073692678241,676.9263073217589,Current Locality
+3.0,1250.0,2.0,Furnished,Raj Bhawan Road,35000.0,21402.87451437452,13597.125485625482,Current Locality
+1.0,100.0,1.0,Unfurnished,"Hafeezpet, NH 9",9000.0,6320.344091376173,2679.6559086238267,Current Locality
+2.0,1000.0,3.0,Unknown,Secunderabad,12000.0,14301.170015489151,2301.1700154891514,Current Locality
+2.0,110.0,2.0,Unfurnished,Sangareddy District,10000.0,10221.439172787199,221.4391727871989,Current Locality
+2.0,1400.0,2.0,Unknown,"Mallampet, Outer Ring Road",13000.0,16623.23374651177,3623.2337465117707,Current Locality
+3.0,1450.0,3.0,Semi-Furnished,"Chandanagar, NH 9",30000.0,20192.024290014324,9807.975709985676,Current Locality
+1.0,200.0,1.0,Unfurnished,Moula Ali,3300.0,6920.8416544726915,3620.8416544726915,Current Locality
+2.0,950.0,2.0,Unfurnished,Masab Tank,20000.0,11819.263469155549,8180.736530844451,Current Locality
+2.0,1200.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",9000.0,16511.310984177082,7511.310984177082,Current Locality
+3.0,1450.0,3.0,Semi-Furnished,"Miyapur, NH 9",18000.0,22237.910153642668,4237.910153642668,Current Locality
+2.0,1100.0,2.0,Unfurnished,Begumpet,18000.0,10884.187759867382,7115.812240132618,Current Locality
+2.0,1200.0,2.0,Unfurnished,"Uppal, NH 2 2",12000.0,11885.46195600501,114.5380439949895,Current Locality
+2.0,1000.0,1.0,Semi-Furnished,"Banjara Hills, NH 9",23000.0,12977.014314568183,10022.985685431817,Current Locality
+1.0,600.0,1.0,Semi-Furnished,Kondapur,15500.0,9030.086316211025,6469.913683788975,Current Locality
+2.0,900.0,1.0,Unfurnished,Vinayaka Nagar,7000.0,11383.018707112964,4383.018707112964,Current Locality
+1.0,650.0,,Furnished,"Basheer Bagh, NH 7",9000.0,10547.378545528542,1547.3785455285415,Current Locality
+2.0,1450.0,2.0,Semi-Furnished,"Arvind Nagar Colony, Toli Chowki",12500.0,18823.265133639114,6323.265133639114,Current Locality
+1.0,450.0,,Semi-Furnished,"Chandulal bela colony, shahalibanda",9000.0,10138.271988616656,1138.271988616656,Current Locality
+3.0,1150.0,,Semi-Furnished,New Nallakunta,18000.0,18302.128024537742,302.128024537742,Current Locality
+3.0,2405.0,3.0,Semi-Furnished,"Manikonda, Outer Ring Road",60000.0,50693.80519480521,9306.194805194791,Current Locality
+2.0,1100.0,2.0,Furnished,"Chandanagar, NH 9",16000.0,23441.32016224517,7441.320162245171,Current Locality
+2.0,1300.0,2.0,Semi-Furnished,Madhapur,25000.0,14339.071746500867,10660.928253499133,Current Locality
+2.0,1100.0,2.0,Unfurnished,Meerpet,10000.0,10870.406465427879,870.4064654278791,Current Locality
+1.0,500.0,1.0,Unknown,Kothapet,10500.0,7112.556023414745,3387.443976585255,Current Locality
+2.0,1200.0,2.0,Unknown,"Manikonda, Outer Ring Road",15000.0,14006.173501007752,993.8264989922482,Current Locality
+2.0,600.0,1.0,Unfurnished,Ramchandrapuram Mandal,13000.0,9294.920127747639,3705.0798722523614,Current Locality
+2.0,1100.0,2.0,Semi-Furnished,Bandlaguda Jagir,12500.0,13885.005105951546,1385.0051059515463,Current Locality
+3.0,2000.0,,Unfurnished,Mithila Nagar-Banjara Hills,30000.0,30309.335164835156,309.3351648351563,Current Locality
+2.0,900.0,1.0,Semi-Furnished,Gwachiwali,12000.0,11217.036579737514,782.9634202624857,Current Locality
+3.0,1800.0,3.0,Unfurnished,Bandlaguda Jagir,17000.0,42613.928673178685,25613.928673178685,Current Locality
+3.0,1500.0,3.0,Furnished,"Pragathi Nagar, Kukatpally",16000.0,24190.47504754746,8190.475047547461,Current Locality
+3.0,2500.0,,Unfurnished,"Vikrampuri, Secunderabad",35000.0,46078.50111000113,11078.501110001132,Current Locality
+2.0,850.0,2.0,Unfurnished,Mehdipatnam,11000.0,11216.066597439736,216.06659743973614,Current Locality
+2.0,1300.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",12000.0,14339.071746500867,2339.0717465008674,Current Locality
+2.0,720.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",9500.0,13766.401310392977,4266.401310392977,Current Locality
+2.0,1135.0,2.0,Semi-Furnished,Suchitra Circle,16000.0,16429.280056013555,429.2800560135547,Current Locality
+2.0,950.0,2.0,Furnished,"Anandbagh, Secunderabad, Moula Ali Road",12000.0,14160.27277222834,2160.27277222834,Current Locality
+3.0,1500.0,3.0,Semi-Furnished,"Banjara Hills, NH 9",28000.0,21274.94275462379,6725.057245376211,Current Locality
+3.0,3200.0,3.0,Semi-Furnished,"Kukatpally, NH 9",45000.0,77249.72466422472,32249.72466422472,Current Locality
+1.0,600.0,2.0,Unfurnished,Secretariat Hills,9000.0,9040.500764214874,40.500764214873925,Current Locality
+3.0,1300.0,,Semi-Furnished,"Banjara Hills, NH 9",32000.0,18448.340449389587,13551.659550610413,Current Locality
+1.0,500.0,1.0,Unfurnished,KPHB Road,9000.0,6754.050773884146,2245.949226115854,Current Locality
+2.0,1200.0,2.0,Semi-Furnished,BHEL,11000.0,16511.310984177082,5511.310984177082,Current Locality
+2.0,1500.0,2.0,Unfurnished,"Hayathnagar, NH 9",12000.0,13763.157778580276,1763.1577785802765,Current Locality
+3.0,1970.0,3.0,Unknown,Kompally,25000.0,38349.00775150777,13349.007751507772,Current Locality
+2.0,1100.0,2.0,Furnished,"Miyapur, NH 9",22000.0,23049.288702963706,1049.2887029637059,Current Locality
+3.0,2000.0,3.0,Semi-Furnished,Kapra,20000.0,27440.72896547896,7440.72896547896,Current Locality
+2.0,1050.0,,Semi-Furnished,Unknown,16000.0,13551.018774739576,2448.9812252604243,Current Locality
+1.0,80.0,1.0,Semi-Furnished,Rhoda Mistri Nagar,3000.0,5894.212145262146,2894.212145262146,Current Locality
+2.0,650.0,2.0,Unfurnished,Unknown,9500.0,10933.038016721453,1433.0380167214535,Current Locality
+2.0,875.0,2.0,Semi-Furnished,Attapur,9000.0,11888.764847103945,2888.7648471039447,Current Locality
+2.0,600.0,1.0,Unfurnished,Meerpet,5000.0,8823.412961473368,3823.4129614733683,Current Locality
+3.0,1800.0,3.0,Furnished,Unknown,25000.0,42165.193093943104,17165.193093943104,Current Locality
+2.0,60.0,2.0,Unfurnished,"Gulmohar Park Colony, Serilingampally",8500.0,10221.439172787199,1721.439172787199,Current Locality
+2.0,1100.0,2.0,Semi-Furnished,Mehdipatnam,14000.0,14576.197340996052,576.1973409960519,Current Locality
+3.0,1850.0,3.0,Unknown,"Red Hills, Lakdikapul, NH 7",27000.0,43008.00563325564,16008.005633255641,Current Locality
+2.0,600.0,2.0,Unfurnished,Suraram,8000.0,10285.53530441296,2285.5353044129606,Current Locality
+2.0,600.0,1.0,Unfurnished,"Nallagandla, Serilingampally",15000.0,9294.920127747639,5705.079872252361,Current Locality
+2.0,950.0,2.0,Unfurnished,Chanda Nagar,9000.0,11819.263469155549,2819.2634691555486,Current Locality
+3.0,1500.0,2.0,Semi-Furnished,Shivaji Nagar,18000.0,26097.90455128205,8097.9045512820485,Current Locality
+1.0,680.0,1.0,Unfurnished,Bapu Nagar-Langar Houz,6000.0,10528.66101973648,4528.661019736481,Current Locality
+2.0,200.0,2.0,Unfurnished,Puppalaguda,13000.0,9145.2477706708,3854.7522293292004,Current Locality
+1.0,540.0,1.0,Unfurnished,Kondapur,14000.0,7464.6048026727,6535.3951973273,Current Locality
+2.0,1450.0,2.0,Unknown,Nagole,15000.0,17852.925345094332,2852.9253450943324,Current Locality
+2.0,1060.0,2.0,Semi-Furnished,Dammaiguda,8500.0,14148.141860187641,5648.141860187641,Current Locality
+3.0,1600.0,3.0,Semi-Furnished,Jubilee Hills,42000.0,20903.122978289008,21096.877021710992,Current Locality
+3.0,1300.0,3.0,Unfurnished,Rock Town Colony,14000.0,18466.076775076766,4466.076775076766,Current Locality
+2.0,800.0,2.0,Semi-Furnished,Qutub Shahi Tombs,13000.0,12846.91487432772,153.0851256722799,Current Locality
+2.0,1100.0,2.0,Unfurnished,Nizampet,12000.0,10870.406465427879,1129.593534572121,Current Locality
+3.0,2210.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally",25000.0,39119.656325156335,14119.656325156335,Current Locality
+3.0,1650.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",20000.0,24907.90648858549,4907.90648858549,Current Locality
+3.0,1725.0,3.0,Furnished,Unknown,35000.0,37379.42344692345,2379.4234469234507,Current Locality
+1.0,300.0,1.0,Unknown,Unknown,6000.0,6183.6612577652795,183.66125776527952,Current Locality
+2.0,1140.0,2.0,Semi-Furnished,Nizampet,9500.0,16412.04596510446,6912.045965104458,Current Locality
+2.0,1020.0,2.0,Furnished,"Boduppal, NH 2 2",21000.0,19323.516270442236,1676.4837295577636,Current Locality
+2.0,650.0,2.0,Unfurnished,Vandanapuri colony,10000.0,11027.4173759688,1027.4173759688001,Current Locality
+2.0,1000.0,,Unknown,Hydershakote,9000.0,14261.084899826317,5261.084899826317,Current Locality
+2.0,1000.0,2.0,Unfurnished,Nagole,12000.0,13912.121993832303,1912.121993832303,Current Locality
+3.0,1360.0,3.0,Unknown,Badesahebguda,15000.0,18539.841717171726,3539.8417171717265,Current Locality
+2.0,1200.0,,Unknown,Unknown,9000.0,13587.637352419599,4587.637352419599,Current Locality
+2.0,800.0,2.0,Semi-Furnished,Prakash Nagar,15500.0,12422.646510041497,3077.353489958503,Current Locality
+3.0,1700.0,3.0,Furnished,Gopanapalli,37000.0,34644.55216505716,2355.447834942839,Current Locality
+3.0,1100.0,1.0,Semi-Furnished,"Manikonda, Outer Ring Road",10000.0,16862.68155727715,6862.681557277148,Current Locality
+3.0,2000.0,3.0,Semi-Furnished,"Bongloor, Outer Ring Road",15000.0,30579.050754800744,15579.050754800744,Current Locality
+2.0,950.0,2.0,Unfurnished,"Bolarum, Medchal Road",10000.0,11819.263469155549,1819.2634691555486,Current Locality
+1.0,500.0,,Unfurnished,"Hafeezpet, NH 9",8500.0,7535.124555061637,964.8754449383632,Without Locality
+2.0,950.0,2.0,Unfurnished,"Manikonda, Outer Ring Road",13000.0,10408.28432214727,2591.7156778527296,Without Locality
+1.0,850.0,2.0,Unfurnished,"in Boduppal, NH 2 2",4700.0,10762.071360040452,6062.071360040452,Without Locality
+2.0,1124.0,2.0,Furnished,"Uppal, NH 2 2",19000.0,21950.953815628818,2950.953815628818,Without Locality
+2.0,1400.0,2.0,Furnished,Ammenpur,10000.0,22597.738608613625,12597.738608613625,Without Locality
+2.0,1200.0,2.0,Semi-Furnished,Patelguda,12000.0,16274.328856605369,4274.328856605369,Without Locality
+1.0,600.0,1.0,Unfurnished,"Miyapur, NH 9",7500.0,8436.730906185318,936.7309061853175,Without Locality
+2.0,1180.0,,Semi-Furnished,"Miyapur, NH 9",15000.0,15933.344070528243,933.3440705282428,Without Locality
+3.0,1500.0,3.0,Semi-Furnished,Almasguda,15000.0,24203.744680671196,9203.744680671196,Without Locality
+1.0,750.0,1.0,Unfurnished,"Mallampet, Outer Ring Road",10000.0,10902.772368902011,902.7723689020113,Without Locality
+3.0,1300.0,3.0,Furnished,"Ghatkesar, NH 2 2",12000.0,20831.589691789704,8831.589691789704,Without Locality
+2.0,1200.0,2.0,Semi-Furnished,"Manikonda, Outer Ring Road",16000.0,16274.328856605369,274.32885660536886,Without Locality
+3.0,1250.0,2.0,Furnished,Raj Bhawan Road,35000.0,21972.08104395605,13027.918956043952,Without Locality
+1.0,100.0,1.0,Unfurnished,"Hafeezpet, NH 9",9000.0,6338.576197987885,2661.4238020121147,Without Locality
+2.0,1000.0,3.0,Unknown,Secunderabad,12000.0,14407.20278468135,2407.2027846813507,Without Locality
+2.0,110.0,2.0,Unfurnished,Sangareddy District,10000.0,9837.241752488704,162.75824751129585,Without Locality
+2.0,1400.0,2.0,Unknown,"Mallampet, Outer Ring Road",13000.0,16164.716480278976,3164.7164802789757,Without Locality
+3.0,1450.0,3.0,Semi-Furnished,"Chandanagar, NH 9",30000.0,21540.164176046183,8459.835823953817,Without Locality
+1.0,200.0,1.0,Unfurnished,Moula Ali,3300.0,6953.948852088169,3653.9488520881687,Without Locality
+2.0,950.0,2.0,Unfurnished,Masab Tank,20000.0,10408.28432214727,9591.71567785273,Without Locality
+2.0,1200.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",9000.0,16274.328856605369,7274.328856605369,Without Locality
+3.0,1450.0,3.0,Semi-Furnished,"Miyapur, NH 9",18000.0,21540.164176046183,3540.1641760461825,Without Locality
+2.0,1100.0,2.0,Unfurnished,Begumpet,18000.0,10836.853660978804,7163.146339021196,Without Locality
+2.0,1200.0,2.0,Unfurnished,"Uppal, NH 2 2",12000.0,12399.503854062566,399.50385406256646,Without Locality
+2.0,1000.0,1.0,Semi-Furnished,"Banjara Hills, NH 9",23000.0,13054.422942709809,9945.577057290191,Without Locality
+1.0,600.0,1.0,Semi-Furnished,Kondapur,15500.0,8784.429684667186,6715.570315332814,Without Locality
+2.0,900.0,1.0,Unfurnished,Vinayaka Nagar,7000.0,12053.616711436522,5053.616711436522,Without Locality
+1.0,650.0,,Furnished,"Basheer Bagh, NH 7",9000.0,10333.341856291854,1333.3418562918541,Without Locality
+2.0,1450.0,2.0,Semi-Furnished,"Arvind Nagar Colony, Toli Chowki",12500.0,18824.566750416256,6324.566750416256,Without Locality
+1.0,450.0,,Semi-Furnished,"Chandulal bela colony, shahalibanda",9000.0,10319.743031505524,1319.7430315055244,Without Locality
+3.0,1150.0,,Semi-Furnished,New Nallakunta,18000.0,17922.047094109592,77.95290589040815,Without Locality
+3.0,2405.0,3.0,Semi-Furnished,"Manikonda, Outer Ring Road",60000.0,52610.32419432421,7389.67580567579,Without Locality
+2.0,1100.0,2.0,Furnished,"Chandanagar, NH 9",16000.0,23810.017081067097,7810.017081067097,Without Locality
+2.0,1300.0,2.0,Semi-Furnished,Madhapur,25000.0,14259.804532477328,10740.195467522672,Without Locality
+2.0,1100.0,2.0,Unfurnished,Meerpet,10000.0,10836.853660978804,836.8536609788043,Without Locality
+1.0,500.0,1.0,Unknown,Kothapet,10500.0,6781.730848959211,3718.2691510407894,Without Locality
+2.0,1200.0,2.0,Unknown,"Manikonda, Outer Ring Road",15000.0,14167.650050385495,832.349949614505,Without Locality
+2.0,600.0,1.0,Unfurnished,Ramchandrapuram Mandal,13000.0,8843.62591529675,4156.3740847032495,Without Locality
+2.0,1100.0,2.0,Semi-Furnished,Bandlaguda Jagir,12500.0,13992.952680766064,1492.952680766064,Without Locality
+3.0,2000.0,,Unfurnished,Mithila Nagar-Banjara Hills,30000.0,33354.215192215175,3354.215192215175,Without Locality
+2.0,900.0,1.0,Semi-Furnished,Gwachiwali,12000.0,11729.809980725613,270.19001927438694,Without Locality
+3.0,1800.0,3.0,Unfurnished,Bandlaguda Jagir,17000.0,49003.97375309875,32003.973753098748,Without Locality
+3.0,1500.0,3.0,Furnished,"Pragathi Nagar, Kukatpally",16000.0,24565.452981333492,8565.452981333492,Without Locality
+3.0,2500.0,,Unfurnished,"Vikrampuri, Secunderabad",35000.0,47138.70548895549,12138.705488955493,Without Locality
+2.0,850.0,2.0,Unfurnished,Mehdipatnam,11000.0,11178.898522171281,178.898522171281,Without Locality
+2.0,1300.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",12000.0,14259.804532477328,2259.8045324773284,Without Locality
+2.0,720.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",9500.0,14260.016898370435,4760.016898370435,Without Locality
+2.0,1135.0,2.0,Semi-Furnished,Suchitra Circle,16000.0,16304.809129695188,304.80912969518795,Without Locality
+2.0,950.0,2.0,Furnished,"Anandbagh, Secunderabad, Moula Ali Road",12000.0,14137.725316078262,2137.725316078262,Without Locality
+3.0,1500.0,3.0,Semi-Furnished,"Banjara Hills, NH 9",28000.0,24203.744680671196,3796.255319328804,Without Locality
+3.0,3200.0,3.0,Semi-Furnished,"Kukatpally, NH 9",45000.0,77296.3516483517,32296.3516483517,Without Locality
+1.0,600.0,2.0,Unfurnished,Secretariat Hills,9000.0,9147.779962581868,147.77996258186795,Without Locality
+3.0,1300.0,,Semi-Furnished,"Banjara Hills, NH 9",32000.0,19164.60872460873,12835.39127539127,Without Locality
+1.0,500.0,1.0,Unfurnished,KPHB Road,9000.0,6521.371612916615,2478.628387083385,Without Locality
+2.0,1200.0,2.0,Semi-Furnished,BHEL,11000.0,16274.328856605369,5274.328856605369,Without Locality
+2.0,1500.0,2.0,Unfurnished,"Hayathnagar, NH 9",12000.0,14433.550211640215,2433.550211640215,Without Locality
+3.0,1970.0,3.0,Unknown,Kompally,25000.0,38647.74181836681,13647.741818366812,Without Locality
+2.0,1100.0,2.0,Furnished,"Miyapur, NH 9",22000.0,23810.017081067097,1810.017081067097,Without Locality
+3.0,2000.0,3.0,Semi-Furnished,Kapra,20000.0,32911.53709253709,12911.537092537088,Without Locality
+2.0,1050.0,,Semi-Furnished,Unknown,16000.0,13965.940693110211,2034.0593068897888,Without Locality
+1.0,80.0,1.0,Semi-Furnished,Rhoda Mistri Nagar,3000.0,5762.936159211159,2762.936159211159,Without Locality
+2.0,650.0,2.0,Unfurnished,Unknown,9500.0,10697.373652167613,1197.3736521676128,Without Locality
+2.0,875.0,2.0,Semi-Furnished,Attapur,9000.0,12498.36754403067,3498.3675440306706,Without Locality
+2.0,600.0,1.0,Unfurnished,Meerpet,5000.0,8843.62591529675,3843.6259152967505,Without Locality
+3.0,1800.0,3.0,Furnished,Unknown,25000.0,46709.798456173456,21709.798456173456,Without Locality
+2.0,60.0,2.0,Unfurnished,"Gulmohar Park Colony, Serilingampally",8500.0,9837.241752488704,1337.2417524887042,Without Locality
+2.0,1100.0,2.0,Semi-Furnished,Mehdipatnam,14000.0,13992.952680766064,7.047319233935923,Without Locality
+3.0,1850.0,3.0,Unknown,"Red Hills, Lakdikapul, NH 7",27000.0,46309.9358188108,19309.9358188108,Without Locality
+2.0,600.0,2.0,Unfurnished,Suraram,8000.0,10477.819640755526,2477.819640755526,Without Locality
+2.0,600.0,1.0,Unfurnished,"Nallagandla, Serilingampally",15000.0,8843.62591529675,6156.3740847032495,Without Locality
+2.0,950.0,2.0,Unfurnished,Chanda Nagar,9000.0,10408.28432214727,1408.2843221472704,Without Locality
+3.0,1500.0,2.0,Semi-Furnished,Shivaji Nagar,18000.0,26850.283247863255,8850.283247863255,Without Locality
+1.0,680.0,1.0,Unfurnished,Bapu Nagar-Langar Houz,6000.0,10836.171420138546,4836.171420138546,Without Locality
+2.0,200.0,2.0,Unfurnished,Puppalaguda,13000.0,9272.269193566144,3727.730806433856,Without Locality
+1.0,540.0,1.0,Unfurnished,Kondapur,14000.0,7338.070531511783,6661.929468488217,Without Locality
+2.0,1450.0,2.0,Unknown,Nagole,15000.0,17601.149334461832,2601.149334461832,Without Locality
+2.0,1060.0,2.0,Semi-Furnished,Dammaiguda,8500.0,13969.970104874916,5469.970104874916,Without Locality
+3.0,1600.0,3.0,Semi-Furnished,Jubilee Hills,42000.0,22016.171187886186,19983.828812113814,Without Locality
+3.0,1300.0,3.0,Unfurnished,Rock Town Colony,14000.0,17948.769860139855,3948.769860139855,Without Locality
+2.0,800.0,2.0,Semi-Furnished,Qutub Shahi Tombs,13000.0,13018.005823685035,18.005823685034557,Without Locality
+2.0,1100.0,2.0,Unfurnished,Nizampet,12000.0,10836.853660978804,1163.1463390211957,Without Locality
+3.0,2210.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally",25000.0,38834.25961075959,13834.25961075959,Without Locality
+3.0,1650.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",20000.0,24108.75251911053,4108.752519110531,Without Locality
+3.0,1725.0,3.0,Furnished,Unknown,35000.0,39400.25240500239,4400.252405002393,Without Locality
+1.0,300.0,1.0,Unknown,Unknown,6000.0,6867.5186105976345,867.5186105976345,Without Locality
+2.0,1140.0,2.0,Semi-Furnished,Nizampet,9500.0,16281.403598189656,6781.403598189656,Without Locality
+2.0,1020.0,2.0,Furnished,"Boduppal, NH 2 2",21000.0,18831.920246420257,2168.079753579743,Without Locality
+2.0,650.0,2.0,Unfurnished,Vandanapuri colony,10000.0,10697.373652167613,697.3736521676128,Without Locality
+2.0,1000.0,,Unknown,Hydershakote,9000.0,14242.103407435396,5242.103407435396,Without Locality
+2.0,1000.0,2.0,Unfurnished,Nagole,12000.0,13502.565840545452,1502.5658405454524,Without Locality
+3.0,1360.0,3.0,Unknown,Badesahebguda,15000.0,17601.191491693502,2601.191491693502,Without Locality
+2.0,1200.0,,Unknown,Unknown,9000.0,14167.650050385495,5167.650050385495,Without Locality
+2.0,800.0,2.0,Semi-Furnished,Prakash Nagar,15500.0,13018.005823685035,2481.9941763149654,Without Locality
+3.0,1700.0,3.0,Furnished,Gopanapalli,37000.0,35088.05414492914,1911.9458550708587,Without Locality
+3.0,1100.0,1.0,Semi-Furnished,"Manikonda, Outer Ring Road",10000.0,16185.87106180856,6185.871061808561,Without Locality
+3.0,2000.0,3.0,Semi-Furnished,"Bongloor, Outer Ring Road",15000.0,32911.53709253709,17911.537092537088,Without Locality
+2.0,950.0,2.0,Unfurnished,"Bolarum, Medchal Road",10000.0,10408.28432214727,408.28432214727036,Without Locality
+1.0,500.0,,Unfurnished,"Hafeezpet, NH 9",8500.0,7458.113633593024,1041.8863664069759,Grouped Locality
+2.0,950.0,2.0,Unfurnished,"Manikonda, Outer Ring Road",13000.0,10708.406338039942,2291.593661960058,Grouped Locality
+1.0,850.0,2.0,Unfurnished,"in Boduppal, NH 2 2",4700.0,10946.889868628421,6246.889868628421,Grouped Locality
+2.0,1124.0,2.0,Furnished,"Uppal, NH 2 2",19000.0,22144.248266548268,3144.2482665482676,Grouped Locality
+2.0,1400.0,2.0,Furnished,Ammenpur,10000.0,20466.9823972324,10466.982397232401,Grouped Locality
+2.0,1200.0,2.0,Semi-Furnished,Patelguda,12000.0,16511.310984177082,4511.310984177082,Grouped Locality
+1.0,600.0,1.0,Unfurnished,"Miyapur, NH 9",7500.0,8246.352397114411,746.3523971144114,Grouped Locality
+2.0,1180.0,,Semi-Furnished,"Miyapur, NH 9",15000.0,15021.001595389725,21.00159538972548,Grouped Locality
+3.0,1500.0,3.0,Semi-Furnished,Almasguda,15000.0,21250.035347216377,6250.035347216377,Grouped Locality
+1.0,750.0,1.0,Unfurnished,"Mallampet, Outer Ring Road",10000.0,10925.688781273335,925.6887812733348,Grouped Locality
+3.0,1300.0,3.0,Furnished,"Ghatkesar, NH 2 2",12000.0,20145.199997058502,8145.199997058502,Grouped Locality
+2.0,1200.0,2.0,Semi-Furnished,"Manikonda, Outer Ring Road",16000.0,15321.073692678245,678.9263073217553,Grouped Locality
+3.0,1250.0,2.0,Furnished,Raj Bhawan Road,35000.0,21691.14633977134,13308.853660228659,Grouped Locality
+1.0,100.0,1.0,Unfurnished,"Hafeezpet, NH 9",9000.0,6324.532980265062,2675.467019734938,Grouped Locality
+2.0,1000.0,3.0,Unknown,Secunderabad,12000.0,14301.170015489151,2301.1700154891514,Grouped Locality
+2.0,110.0,2.0,Unfurnished,Sangareddy District,10000.0,9750.371051094078,249.6289489059218,Grouped Locality
+2.0,1400.0,2.0,Unknown,"Mallampet, Outer Ring Road",13000.0,16368.712665348081,3368.712665348081,Grouped Locality
+3.0,1450.0,3.0,Semi-Furnished,"Chandanagar, NH 9",30000.0,20204.34451223655,9795.655487763452,Grouped Locality
+1.0,200.0,1.0,Unfurnished,Moula Ali,3300.0,6924.897210028247,3624.897210028247,Grouped Locality
+2.0,950.0,2.0,Unfurnished,Masab Tank,20000.0,11836.485691377771,8163.514308622229,Grouped Locality
+2.0,1200.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",9000.0,16511.310984177082,7511.310984177082,Grouped Locality
+3.0,1450.0,3.0,Semi-Furnished,"Miyapur, NH 9",18000.0,22250.230375864885,4250.230375864885,Grouped Locality
+2.0,1100.0,2.0,Unfurnished,Begumpet,18000.0,10894.743315422938,7105.256684577062,Grouped Locality
+2.0,1200.0,2.0,Unfurnished,"Uppal, NH 2 2",12000.0,12734.418448235767,734.4184482357668,Grouped Locality
+2.0,1000.0,1.0,Semi-Furnished,"Banjara Hills, NH 9",23000.0,12977.014314568181,10022.985685431819,Grouped Locality
+1.0,600.0,1.0,Semi-Furnished,Kondapur,15500.0,9036.252982877695,6463.747017122305,Grouped Locality
+2.0,900.0,1.0,Unfurnished,Vinayaka Nagar,7000.0,12361.650066344368,5361.650066344368,Grouped Locality
+1.0,650.0,,Furnished,"Basheer Bagh, NH 7",9000.0,10528.144153994153,1528.1441539941534,Grouped Locality
+2.0,1450.0,2.0,Semi-Furnished,"Arvind Nagar Colony, Toli Chowki",12500.0,19137.715936169912,6637.715936169912,Grouped Locality
+1.0,450.0,,Semi-Furnished,"Chandulal bela colony, shahalibanda",9000.0,10440.208574362063,1440.2085743620628,Grouped Locality
+3.0,1150.0,,Semi-Furnished,New Nallakunta,18000.0,18243.322468982195,243.32246898219455,Grouped Locality
+3.0,2405.0,3.0,Semi-Furnished,"Manikonda, Outer Ring Road",60000.0,50516.72582972585,9483.274170274148,Grouped Locality
+2.0,1100.0,2.0,Furnished,"Chandanagar, NH 9",16000.0,23437.903495578503,7437.903495578503,Grouped Locality
+2.0,1300.0,2.0,Semi-Furnished,Madhapur,25000.0,14348.71063538975,10651.28936461025,Grouped Locality
+2.0,1100.0,2.0,Unfurnished,Meerpet,10000.0,10870.406465427879,870.4064654278791,Grouped Locality
+1.0,500.0,1.0,Unknown,Kothapet,10500.0,7108.5959094546315,3391.4040905453685,Grouped Locality
+2.0,1200.0,2.0,Unknown,"Manikonda, Outer Ring Road",15000.0,13992.824142033396,1007.1758579666039,Grouped Locality
+2.0,600.0,1.0,Unfurnished,Ramchandrapuram Mandal,13000.0,8812.291268351675,4187.708731648325,Grouped Locality
+2.0,1100.0,2.0,Semi-Furnished,Bandlaguda Jagir,12500.0,13879.631368577808,1379.6313685778077,Grouped Locality
+3.0,2000.0,,Unfurnished,Mithila Nagar-Banjara Hills,30000.0,29160.72910422908,839.2708957709183,Grouped Locality
+2.0,900.0,1.0,Semi-Furnished,Gwachiwali,12000.0,11876.90516343007,123.09483656992961,Grouped Locality
+3.0,1800.0,3.0,Unfurnished,Bandlaguda Jagir,17000.0,42616.70645095645,25616.70645095645,Grouped Locality
+3.0,1500.0,3.0,Furnished,"Pragathi Nagar, Kukatpally",16000.0,24187.3214919919,8187.321491991901,Grouped Locality
+3.0,2500.0,,Unfurnished,"Vikrampuri, Secunderabad",35000.0,45720.54981129983,10720.549811299832,Grouped Locality
+2.0,850.0,2.0,Unfurnished,Mehdipatnam,11000.0,11216.066597439736,216.06659743973614,Grouped Locality
+2.0,1300.0,2.0,Semi-Furnished,"Gandhamguda, Bairagiguda",12000.0,14348.71063538975,2348.7106353897507,Grouped Locality
+2.0,720.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",9500.0,13871.436161614169,4371.436161614169,Grouped Locality
+2.0,1135.0,2.0,Semi-Furnished,Suchitra Circle,16000.0,16429.28005601355,429.2800560135511,Grouped Locality
+2.0,950.0,2.0,Furnished,"Anandbagh, Secunderabad, Moula Ali Road",12000.0,14856.861368203086,2856.8613682030864,Grouped Locality
+3.0,1500.0,3.0,Semi-Furnished,"Banjara Hills, NH 9",28000.0,21250.035347216377,6749.964652783623,Grouped Locality
+3.0,3200.0,3.0,Semi-Furnished,"Kukatpally, NH 9",45000.0,77249.72466422469,32249.72466422469,Grouped Locality
+1.0,600.0,2.0,Unfurnished,Secretariat Hills,9000.0,9081.998727955975,81.99872795597548,Grouped Locality
+3.0,1300.0,,Semi-Furnished,"Banjara Hills, NH 9",32000.0,18439.729338278477,13560.270661721523,Grouped Locality
+1.0,500.0,1.0,Unfurnished,KPHB Road,9000.0,6563.686107020796,2436.313892979204,Grouped Locality
+2.0,1200.0,2.0,Semi-Furnished,BHEL,11000.0,16511.310984177082,5511.310984177082,Grouped Locality
+2.0,1500.0,2.0,Unfurnished,"Hayathnagar, NH 9",12000.0,13744.64587381837,1744.64587381837,Grouped Locality
+3.0,1970.0,3.0,Unknown,Kompally,25000.0,38376.54743404744,13376.54743404744,Grouped Locality
+2.0,1100.0,2.0,Furnished,"Miyapur, NH 9",22000.0,23209.429996854997,1209.4299968549967,Grouped Locality
+3.0,2000.0,3.0,Semi-Furnished,Kapra,20000.0,27436.486901986897,7436.486901986897,Grouped Locality
+2.0,1050.0,,Semi-Furnished,Unknown,16000.0,13551.018774739576,2448.9812252604243,Grouped Locality
+1.0,80.0,1.0,Semi-Furnished,Rhoda Mistri Nagar,3000.0,5758.500901875903,2758.500901875903,Grouped Locality
+2.0,650.0,2.0,Unfurnished,Unknown,9500.0,10933.038016721455,1433.0380167214553,Grouped Locality
+2.0,875.0,2.0,Semi-Furnished,Attapur,9000.0,11887.375958215054,2887.375958215054,Grouped Locality
+2.0,600.0,1.0,Unfurnished,Meerpet,5000.0,8812.291268351675,3812.291268351675,Grouped Locality
+3.0,1800.0,3.0,Furnished,Unknown,25000.0,42167.97087172088,17167.970871720878,Grouped Locality
+2.0,60.0,2.0,Unfurnished,"Gulmohar Park Colony, Serilingampally",8500.0,9750.371051094078,1250.3710510940782,Grouped Locality
+2.0,1100.0,2.0,Semi-Furnished,Mehdipatnam,14000.0,14576.197340996052,576.1973409960519,Grouped Locality
+3.0,1850.0,3.0,Unknown,"Red Hills, Lakdikapul, NH 7",27000.0,43654.27222777223,16654.272227772228,Grouped Locality
+2.0,600.0,2.0,Unfurnished,Suraram,8000.0,10284.205939333595,2284.205939333595,Grouped Locality
+2.0,600.0,1.0,Unfurnished,"Nallagandla, Serilingampally",15000.0,9283.798434625945,5716.201565374055,Grouped Locality
+2.0,950.0,2.0,Unfurnished,Chanda Nagar,9000.0,11836.485691377771,2836.485691377771,Grouped Locality
+3.0,1500.0,2.0,Semi-Furnished,Shivaji Nagar,18000.0,24882.059566499272,6882.0595664992725,Grouped Locality
+1.0,680.0,1.0,Unfurnished,Bapu Nagar-Langar Houz,6000.0,10805.713181833642,4805.713181833642,Grouped Locality
+2.0,200.0,2.0,Unfurnished,Puppalaguda,13000.0,9153.223961146987,3846.7760388530132,Grouped Locality
+1.0,540.0,1.0,Unfurnished,Kondapur,14000.0,7464.604802672701,6535.395197327299,Grouped Locality
+2.0,1450.0,2.0,Unknown,Nagole,15000.0,17874.334075253064,2874.334075253064,Grouped Locality
+2.0,1060.0,2.0,Semi-Furnished,Dammaiguda,8500.0,14142.030749076528,5642.030749076528,Grouped Locality
+3.0,1600.0,3.0,Semi-Furnished,Jubilee Hills,42000.0,20898.95631162234,21101.04368837766,Grouped Locality
+3.0,1300.0,3.0,Unfurnished,Rock Town Colony,14000.0,17627.146051298372,3627.146051298372,Grouped Locality
+2.0,800.0,2.0,Semi-Furnished,Qutub Shahi Tombs,13000.0,12846.914874327718,153.08512567228172,Grouped Locality
+2.0,1100.0,2.0,Unfurnished,Nizampet,12000.0,10870.406465427879,1129.593534572121,Grouped Locality
+3.0,2210.0,3.0,Semi-Furnished,"Nallagandla, Serilingampally",25000.0,39010.68807118808,14010.68807118808,Grouped Locality
+3.0,1650.0,2.0,Semi-Furnished,"Pocharam, NH 2 2",20000.0,23850.478813585538,3850.478813585538,Grouped Locality
+3.0,1725.0,3.0,Furnished,Unknown,35000.0,37369.42344692346,2369.423446923458,Grouped Locality
+1.0,300.0,1.0,Unknown,Unknown,6000.0,6180.423162527184,180.4231625271841,Grouped Locality
+2.0,1140.0,2.0,Semi-Furnished,Nizampet,9500.0,16412.04596510446,6912.045965104458,Grouped Locality
+2.0,1020.0,2.0,Furnished,"Boduppal, NH 2 2",21000.0,19301.180176584407,1698.8198234155934,Grouped Locality
+2.0,650.0,2.0,Unfurnished,Vandanapuri colony,10000.0,10439.341334748007,439.3413347480073,Grouped Locality
+2.0,1000.0,,Unknown,Hydershakote,9000.0,14261.084899826319,5261.084899826319,Grouped Locality
+2.0,1000.0,2.0,Unfurnished,Nagole,12000.0,13912.121993832303,1912.121993832303,Grouped Locality
+3.0,1360.0,3.0,Unknown,Badesahebguda,15000.0,16959.942451609564,1959.9424516095642,Grouped Locality
+2.0,1200.0,,Unknown,Unknown,9000.0,13585.081796864042,4585.081796864042,Grouped Locality
+2.0,800.0,2.0,Semi-Furnished,Prakash Nagar,15500.0,12846.914874327718,2653.0851256722817,Grouped Locality
+3.0,1700.0,3.0,Furnished,Gopanapalli,37000.0,34644.55216505716,2355.447834942839,Grouped Locality
+3.0,1100.0,1.0,Semi-Furnished,"Manikonda, Outer Ring Road",10000.0,16849.2169108125,6849.216910812502,Grouped Locality
+3.0,2000.0,3.0,Semi-Furnished,"Bongloor, Outer Ring Road",15000.0,27436.486901986897,12436.486901986897,Grouped Locality
+2.0,950.0,2.0,Unfurnished,"Bolarum, Medchal Road",10000.0,11836.485691377771,1836.4856913777712,Grouped Locality
