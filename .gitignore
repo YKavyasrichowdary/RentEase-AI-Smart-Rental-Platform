@@ -41,3 +41,23 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ML datasets and generated outputs
+ml-service/data/raw/
+ml-service/data/processed/
+
+# Model artifacts
+ml-service/models/*.pkl
+ml-service/models/*.joblib
+ml-service/models/*.pt
+ml-service/models/*.onnx
+
+# Trained ML model artifacts
+ml-service/models/
