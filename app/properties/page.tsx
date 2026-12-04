@@ -55,6 +55,9 @@ type ApiProperty = {
     name: string;
     createdAt: string;
   };
+  latestAssessment: {
+  trustScore: number;
+} | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -78,7 +81,7 @@ function adaptApiPropertyToCardProperty(apiProp: ApiProperty): Property {
     furnishing:
       (apiProp.furnishing as "Unfurnished" | "Semi-furnished" | "Fully furnished") ||
       "Semi-furnished",
-    trustScore: 88,
+    trustScore: apiProp.latestAssessment?.trustScore ?? null,
     images: imageUrls,
     amenities: ["Power Backup", "Security", "Parking"],
     description: apiProp.description,

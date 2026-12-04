@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -35,6 +36,9 @@ interface EstimatorFormProps {
   values: RentEstimatorValues;
   loading: boolean;
   error: string | null;
+  localities: string[];
+  localityLoading: boolean;
+  localityError: string | null;
   onChange: <
     K extends keyof RentEstimatorValues,
   >(
@@ -51,6 +55,9 @@ export function EstimatorForm({
   values,
   loading,
   error,
+  localities,
+  localityLoading,
+  localityError,
   onChange,
   onToggleAmenity,
   onSubmit,
@@ -61,12 +68,12 @@ export function EstimatorForm({
       className="surface-panel p-6 sm:p-7"
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Location">
+        <Field label="City">
           <Select
             value={values.city}
-            onValueChange={(value) =>
-              onChange("city", value as string)
-            }
+            onValueChange={(value) => {
+              if (value !== null) onChange("city", value);
+            }}
           >
             <SelectTrigger>
               <SelectValue />
@@ -74,10 +81,7 @@ export function EstimatorForm({
 
             <SelectContent>
               {CITIES.map((city) => (
-                <SelectItem
-                  key={city}
-                  value={city}
-                >
+                <SelectItem key={city} value={city}>
                   {city}
                 </SelectItem>
               ))}
@@ -85,12 +89,52 @@ export function EstimatorForm({
           </Select>
         </Field>
 
+        <Field label="Hyderabad Locality">
+          <Select
+            value={values.locality}
+            onValueChange={(value) => {
+              if (value !== null) onChange("locality", value);
+            }}
+            disabled={
+              localityLoading ||
+              localities.length === 0
+            }
+          >
+            <SelectTrigger>
+              <SelectValue
+                placeholder={
+                  localityLoading
+                    ? "Loading localities..."
+                    : "Select locality"
+                }
+              />
+            </SelectTrigger>
+
+            <SelectContent>
+              {localities.map((locality) => (
+                <SelectItem
+                  key={locality}
+                  value={locality}
+                >
+                  {locality}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          {localityError && (
+            <p className="text-xs text-destructive">
+              {localityError}
+            </p>
+          )}
+        </Field>
+
         <Field label="Property Type">
           <Select
             value={values.type}
-            onValueChange={(value) =>
-              onChange("type", value as string)
-            }
+            onValueChange={(value) => {
+              if (value !== null) onChange("type", value);
+            }}
           >
             <SelectTrigger>
               <SelectValue />
@@ -98,10 +142,7 @@ export function EstimatorForm({
 
             <SelectContent>
               {PROPERTY_TYPES.map((type) => (
-                <SelectItem
-                  key={type}
-                  value={type}
-                >
+                <SelectItem key={type} value={type}>
                   {type}
                 </SelectItem>
               ))}
@@ -112,9 +153,9 @@ export function EstimatorForm({
         <Field label="Bedrooms">
           <Select
             value={values.beds}
-            onValueChange={(value) =>
-              onChange("beds", value as string)
-            }
+            onValueChange={(value) => {
+              if (value !== null) onChange("beds", value);
+            }}
           >
             <SelectTrigger>
               <SelectValue />
@@ -138,9 +179,9 @@ export function EstimatorForm({
         <Field label="Bathrooms">
           <Select
             value={values.baths}
-            onValueChange={(value) =>
-              onChange("baths", value as string)
-            }
+            onValueChange={(value) => {
+              if (value !== null) onChange("baths", value);
+            }}
           >
             <SelectTrigger>
               <SelectValue />
@@ -178,12 +219,41 @@ export function EstimatorForm({
           />
         </Field>
 
+        <Field label="Floor number">
+          <Input
+            type="number"
+            min="0"
+            step="1"
+            value={values.floor}
+            onChange={(event) =>
+              onChange("floor", event.target.value)
+            }
+            placeholder="2"
+          />
+        </Field>
+
+        <Field label="Property age (years)">
+          <Input
+            type="number"
+            min="0"
+            step="1"
+            value={values.propertyAge}
+            onChange={(event) =>
+              onChange(
+                "propertyAge",
+                event.target.value,
+              )
+            }
+            placeholder="5"
+          />
+        </Field>
+
         <Field label="Furnishing">
           <Select
             value={values.furnishing}
-            onValueChange={(value) =>
-              onChange("furnishing", value as string)
-            }
+            onValueChange={(value) => {
+              if (value !== null) onChange("furnishing", value);
+            }}
           >
             <SelectTrigger>
               <SelectValue />
@@ -191,13 +261,38 @@ export function EstimatorForm({
 
             <SelectContent>
               {FURNISHING.map((item) => (
-                <SelectItem
-                  key={item}
-                  value={item}
-                >
+                <SelectItem key={item} value={item}>
                   {item}
                 </SelectItem>
               ))}
+            </SelectContent>
+          </Select>
+        </Field>
+
+        <Field label="Parking">
+          <Select
+            value={values.parking}
+            onValueChange={(value) => {
+              if (value !== null) onChange("parking", value);
+            }}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+
+            <SelectContent>
+              <SelectItem value="BOTH">
+                Two-wheeler and four-wheeler
+              </SelectItem>
+              <SelectItem value="TWO_WHEELER">
+                Two-wheeler only
+              </SelectItem>
+              <SelectItem value="FOUR_WHEELER">
+                Four-wheeler only
+              </SelectItem>
+              <SelectItem value="NONE">
+                No parking
+              </SelectItem>
             </SelectContent>
           </Select>
         </Field>
@@ -255,8 +350,35 @@ export function EstimatorForm({
               </label>
             );
           })}
+
+          <label
+            className={cn(
+              "flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+              values.swimmingPool
+                ? "border-primary/40 bg-accent text-accent-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-primary/30",
+            )}
+          >
+            <Checkbox
+              checked={values.swimmingPool}
+              onCheckedChange={(checked) =>
+                onChange(
+                  "swimmingPool",
+                  checked === true,
+                )
+              }
+              className="size-3.5"
+            />
+            Swimming Pool
+          </label>
         </div>
       </div>
+
+      <p className="mt-4 text-xs text-muted-foreground">
+        The current machine-learning model supports
+        Hyderabad localities only. Property type is
+        collected for display but is not a model input.
+      </p>
 
       {error ? (
         <p
@@ -271,7 +393,11 @@ export function EstimatorForm({
         type="submit"
         size="lg"
         className="mt-6 w-full"
-        disabled={loading}
+        disabled={
+          loading ||
+          localityLoading ||
+          localities.length === 0
+        }
       >
         {loading ? (
           <Loader2 className="size-4 animate-spin" />
@@ -297,12 +423,7 @@ function Field({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "space-y-2",
-        className,
-      )}
-    >
+    <div className={cn("space-y-2", className)}>
       <Label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         {label}
       </Label>

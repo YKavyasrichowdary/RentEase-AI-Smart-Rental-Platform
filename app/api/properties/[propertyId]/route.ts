@@ -86,6 +86,9 @@ export async function PUT(
       bathrooms,
       furnishing,
       amenities,
+      floor,
+      propertyAge,
+      parking,
     } = data;
 
     const rentalMode =
@@ -176,6 +179,56 @@ export async function PUT(
     const numericBedrooms = Number(bedrooms);
     const numericBathrooms = Number(bathrooms);
 
+    // Validate ML assessment property fields
+    const numericFloor = Number(floor);
+
+    if (
+      floor === undefined ||
+      floor === null ||
+      !Number.isInteger(numericFloor) ||
+      numericFloor < 0 ||
+      numericFloor > 200
+    ) {
+      return NextResponse.json(
+        { error: "Enter a valid floor number (0–200)." },
+        { status: 400 }
+      );
+    }
+
+    const numericPropertyAge =
+      propertyAge === undefined || propertyAge === null
+        ? null
+        : Number(propertyAge);
+
+    if (
+      numericPropertyAge !== null &&
+      (!Number.isInteger(numericPropertyAge) ||
+        numericPropertyAge < 0 ||
+        numericPropertyAge > 200)
+    ) {
+      return NextResponse.json(
+        { error: "Property age must be between 0 and 200 years." },
+        { status: 400 }
+      );
+    }
+
+    const validParkingOptions = [
+      "BOTH",
+      "TWO_WHEELER",
+      "FOUR_WHEELER",
+      "NONE",
+    ];
+
+    if (
+      typeof parking !== "string" ||
+      !validParkingOptions.includes(parking)
+    ) {
+      return NextResponse.json(
+        { error: "Select a valid parking option." },
+        { status: 400 }
+      );
+    }
+
     if (
       !Number.isFinite(numericArea) ||
       numericArea <= 0 ||
@@ -256,13 +309,13 @@ export async function PUT(
     };
 
     type DesiredUnit = {
-  id?: string;
-  name: string;
-  description: string | null;
-  rent: number;
-  area: number | null;
-  maxOccupants: number | null;
-};
+      id?: string;
+      name: string;
+      description: string | null;
+      rent: number;
+      area: number | null;
+      maxOccupants: number | null;
+    };
 
     let desiredUnits: DesiredUnit[] = [];
     let propertyRent: number;
@@ -278,14 +331,14 @@ export async function PUT(
       propertyRent = Number(rent);
 
       desiredUnits = [
-  {
-    name: "Entire Property",
-    description: "Complete property available for rent.",
-    rent: propertyRent,
-    area: null,
-    maxOccupants: null,
-  },
-];
+        {
+          name: "Entire Property",
+          description: "Complete property available for rent.",
+          rent: propertyRent,
+          area: null,
+          maxOccupants: null,
+        },
+      ];
     } else {
       if (
         !Array.isArray(data.rooms) ||
@@ -314,29 +367,29 @@ export async function PUT(
 
         const item = room as Record<string, unknown>;
         const roomArea = Number(item.area);
-const maxOccupants = Number(item.maxOccupants);
+        const maxOccupants = Number(item.maxOccupants);
 
-if (
-  !Number.isInteger(roomArea) ||
-  roomArea <= 0 ||
-  roomArea > numericArea
-) {
-  return NextResponse.json(
-    { error: `Enter a valid room area for ${String(item.name).trim()}.` },
-    { status: 400 }
-  );
-}
+        if (
+          !Number.isInteger(roomArea) ||
+          roomArea <= 0 ||
+          roomArea > numericArea
+        ) {
+          return NextResponse.json(
+            { error: `Enter a valid room area for ${String(item.name).trim()}.` },
+            { status: 400 }
+          );
+        }
 
-if (
-  !Number.isInteger(maxOccupants) ||
-  maxOccupants < 1 ||
-  maxOccupants > 20
-) {
-  return NextResponse.json(
-    { error: `Enter a valid maximum occupancy for ${String(item.name).trim()} (1–20).` },
-    { status: 400 }
-  );
-}
+        if (
+          !Number.isInteger(maxOccupants) ||
+          maxOccupants < 1 ||
+          maxOccupants > 20
+        ) {
+          return NextResponse.json(
+            { error: `Enter a valid maximum occupancy for ${String(item.name).trim()} (1–20).` },
+            { status: 400 }
+          );
+        }
 
         if (
           typeof item.name !== "string" ||
@@ -361,7 +414,7 @@ if (
 
         const roomDescription =
           typeof item.description === "string" &&
-          item.description.trim()
+            item.description.trim()
             ? item.description.trim()
             : null;
 
@@ -393,13 +446,13 @@ if (
         }
 
         desiredUnits.push({
-  id: item.id as string | undefined,
-  name: item.name.trim(),
-  description: roomDescription,
-  rent: roomRent,
-  area: roomArea,
-  maxOccupants,
-});
+          id: item.id as string | undefined,
+          name: item.name.trim(),
+          description: roomDescription,
+          rent: roomRent,
+          area: roomArea,
+          maxOccupants,
+        });
       }
 
       const roomNames = desiredUnits.map((unit) =>
@@ -489,11 +542,11 @@ if (
         if (!current) continue;
 
         const detailsChanged =
-  current.name !== desired.name ||
-  (current.description ?? null) !== desired.description ||
-  Number(current.rent) !== desired.rent ||
-  current.area !== desired.area ||
-  current.maxOccupants !== desired.maxOccupants;
+          current.name !== desired.name ||
+          (current.description ?? null) !== desired.description ||
+          Number(current.rent) !== desired.rent ||
+          current.area !== desired.area ||
+          current.maxOccupants !== desired.maxOccupants;
 
         if (
           detailsChanged &&
@@ -531,6 +584,9 @@ if (
           bedrooms: numericBedrooms,
           bathrooms: numericBathrooms,
           furnishing: normalizedFurnishing,
+          floor: numericFloor,
+          propertyAge: numericPropertyAge,
+          parking,
           amenities: normalizedAmenities,
           rentalMode,
           roomPricingMode,
@@ -550,30 +606,30 @@ if (
             (unit) => unit.id === desired.id
           );
 
-         await tx.rentalUnit.update({
-  where: { id: desired.id },
-  data: {
-    name: desired.name,
-    description: desired.description,
-    rent: desired.rent,
-    area: desired.area,
-    maxOccupants: desired.maxOccupants,
-    // Preserve existing AVAILABLE / UNAVAILABLE status.
-    // RENTED units can only remain unchanged.
-    status: current?.status,
-  },
-});
+          await tx.rentalUnit.update({
+            where: { id: desired.id },
+            data: {
+              name: desired.name,
+              description: desired.description,
+              rent: desired.rent,
+              area: desired.area,
+              maxOccupants: desired.maxOccupants,
+              // Preserve existing AVAILABLE / UNAVAILABLE status.
+              // RENTED units can only remain unchanged.
+              status: current?.status,
+            },
+          });
         } else {
           await tx.rentalUnit.create({
-           data: {
-  propertyId,
-  name: desired.name,
-  description: desired.description,
-  rent: desired.rent,
-  area: desired.area,
-  maxOccupants: desired.maxOccupants,
-  status: "AVAILABLE",
-},
+            data: {
+              propertyId,
+              name: desired.name,
+              description: desired.description,
+              rent: desired.rent,
+              area: desired.area,
+              maxOccupants: desired.maxOccupants,
+              status: "AVAILABLE",
+            },
           });
         }
       }
@@ -679,16 +735,16 @@ export async function GET(
             createdAt: "asc",
           },
           select: {
-  id: true,
-  name: true,
-  description: true,
-  rent: true,
-  area: true,
-  maxOccupants: true,
-  status: true,
-  createdAt: true,
-  updatedAt: true,
-},
+            id: true,
+            name: true,
+            description: true,
+            rent: true,
+            area: true,
+            maxOccupants: true,
+            status: true,
+            createdAt: true,
+            updatedAt: true,
+          },
         },
       },
     });
@@ -715,22 +771,25 @@ export async function GET(
         bedrooms: property.bedrooms,
         bathrooms: property.bathrooms,
         furnishing: property.furnishing,
+        floor: property.floor,
+        propertyAge: property.propertyAge,
+        parking: property.parking,
         amenities: property.amenities,
         status: property.status,
         rentalMode: property.rentalMode,
         roomPricingMode: property.roomPricingMode,
 
         rentalUnits: property.rentalUnits.map((unit) => ({
-  id: unit.id,
-  name: unit.name,
-  description: unit.description,
-  rent: Number(unit.rent),
-  area: unit.area,
-  maxOccupants: unit.maxOccupants,
-  status: unit.status,
-  createdAt: unit.createdAt,
-  updatedAt: unit.updatedAt,
-})),
+          id: unit.id,
+          name: unit.name,
+          description: unit.description,
+          rent: Number(unit.rent),
+          area: unit.area,
+          maxOccupants: unit.maxOccupants,
+          status: unit.status,
+          createdAt: unit.createdAt,
+          updatedAt: unit.updatedAt,
+        })),
         rejectionReason: property.rejectionReason,
         createdAt: property.createdAt,
         updatedAt: property.updatedAt,
@@ -745,9 +804,18 @@ export async function GET(
           ? {
             trustScore: assessment.trustScore,
             signals: assessment.signals,
-            estimatedRentLow: Number(assessment.estimatedRentLow),
-            estimatedRentMid: Number(assessment.estimatedRentMid),
-            estimatedRentHigh: Number(assessment.estimatedRentHigh),
+            estimatedRentLow:
+              assessment.estimatedRentLow === null
+                ? null
+                : Number(assessment.estimatedRentLow),
+            estimatedRentMid:
+              assessment.estimatedRentMid === null
+                ? null
+                : Number(assessment.estimatedRentMid),
+            estimatedRentHigh:
+              assessment.estimatedRentHigh === null
+                ? null
+                : Number(assessment.estimatedRentHigh),
             listedRentOutsideRange:
               assessment.listedRentOutsideRange,
             propertyUpdatedAt: assessment.propertyUpdatedAt,

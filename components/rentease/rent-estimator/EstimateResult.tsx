@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -7,22 +8,15 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
-import {
-  cn,
-} from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 import {
   formatINR,
   priceVerdict,
 } from "@/lib/rentease-data";
 
-import {
-  Disclaimer,
-} from "../Section";
-
-import {
-  useCountUp,
-} from "../TrustScore";
+import { Disclaimer } from "../Section";
+import { useCountUp } from "../TrustScore";
 
 import type {
   RentEstimateResult,
@@ -64,18 +58,17 @@ export function EstimateResult({
         </h3>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Fill in the property details and
-          RentEase will model an expected monthly
-          rent range from comparable listings in
-          that locality.
+          Enter the property details to receive a
+          machine-learning-based monthly rent
+          prediction using supported Hyderabad
+          locality data.
         </p>
 
         <Disclaimer>
-          Estimates are indicative. An unusual gap
-          between listed rent and the expected range
-          is treated as one signal within
-          listing-risk assessment — never as a
-          conclusion on its own.
+          Predictions are indicative and depend on
+          the quality and coverage of the historical
+          training data. They should not be treated
+          as guaranteed market values.
         </Disclaimer>
       </div>
     );
@@ -96,6 +89,12 @@ function EstimateCard({
   result: RentEstimateResult;
   listedRent: number;
 }) {
+  const predicted = useCountUp(
+    result.mid,
+    true,
+    700,
+  );
+
   const low = useCountUp(
     result.low,
     true,
@@ -133,18 +132,33 @@ function EstimateCard({
       className="surface-panel p-6 sm:p-7"
     >
       <p className="label-eyebrow">
-        Estimated monthly rent
+        Random Forest prediction
       </p>
 
-      <p className="mt-3 font-display text-3xl font-semibold tabular-nums text-foreground sm:text-[2.25rem]">
-        {formatINR(low)} – {formatINR(high)}
+      <p className="mt-3 font-display text-3xl font-semibold tabular-nums text-foreground sm:text-[2.5rem]">
+        {formatINR(predicted)}
       </p>
 
       <p className="mt-1.5 text-sm text-muted-foreground">
-        Expected market range
+        Predicted monthly rent
       </p>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      <div className="mt-5 rounded-xl border border-primary/20 bg-accent/40 p-4">
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          Indicative rent range
+        </p>
+
+        <p className="mt-2 font-display text-xl font-semibold tabular-nums">
+          {formatINR(low)} – {formatINR(high)}
+        </p>
+
+        <p className="mt-1 text-xs text-muted-foreground">
+          Based on the model's held-out locality-grouped
+          mean absolute error.
+        </p>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-surface p-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Listed rent
@@ -191,9 +205,19 @@ function EstimateCard({
         />
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 space-y-3">
         <Disclaimer>
-          A rent far outside the expected range
+          Typical absolute error on the held-out
+          locality-grouped test set:{" "}
+          {formatINR(result.typicalAbsoluteError)}.
+          This is a model evaluation metric, not a
+          confidence interval or a guarantee that
+          the actual rent will fall within the
+          displayed range.
+        </Disclaimer>
+
+        <Disclaimer>
+          A rent far outside the indicative range
           can indicate an outdated listing, an
           unusual inclusion, or a listing that
           warrants further verification. RentEase

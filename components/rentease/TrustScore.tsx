@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -24,13 +25,11 @@ const TONE: Record<
     ring: "var(--primary)",
     chip: "bg-accent text-accent-foreground",
   },
-
   moderate: {
     text: "text-warm",
     ring: "var(--warm)",
     chip: "bg-warm-soft text-foreground",
   },
-
   elevated: {
     text: "text-destructive",
     ring: "var(--destructive)",
@@ -60,9 +59,7 @@ export function useCountUp(
       const easedProgress =
         1 - Math.pow(1 - progress, 3);
 
-      setValue(
-        Math.round(target * easedProgress),
-      );
+      setValue(Math.round(target * easedProgress));
 
       if (progress < 1) {
         raf = requestAnimationFrame(tick);
@@ -78,7 +75,7 @@ export function useCountUp(
 }
 
 interface TrustScoreRingProps {
-  score: number;
+  score: number | null;
   size?: number;
   className?: string;
 }
@@ -95,18 +92,35 @@ export function TrustScoreRing({
     amount: 0.4,
   });
 
+  const stroke = size / 14;
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+
+  if (score === null) {
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "flex flex-col items-center justify-center rounded-full border-4 border-dashed border-border text-center",
+          className,
+        )}
+        style={{ width: size, height: size }}
+      >
+        <span className="text-2xl font-semibold text-muted-foreground">
+          —
+        </span>
+
+        <span className="mt-2 max-w-24 text-xs font-medium text-muted-foreground">
+          Assessment unavailable
+        </span>
+      </div>
+    );
+  }
+
   const band = riskBand(score);
   const tone = TONE[band];
 
-  const value = useCountUp(
-    score,
-    inView,
-  );
-
-  const stroke = size / 14;
-  const radius = (size - stroke) / 2;
-  const circumference =
-    2 * Math.PI * radius;
+  const value = useCountUp(score, inView);
 
   return (
     <div
@@ -122,7 +136,6 @@ export function TrustScoreRing({
         height={size}
         className="-rotate-90"
       >
-        {/* Background Ring */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -132,7 +145,6 @@ export function TrustScoreRing({
           strokeWidth={stroke}
         />
 
-        {/* Animated Score Ring */}
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -147,8 +159,7 @@ export function TrustScoreRing({
           }}
           animate={{
             strokeDashoffset: inView
-              ? circumference *
-                (1 - score / 100)
+              ? circumference * (1 - score / 100)
               : circumference,
           }}
           transition={{
@@ -158,7 +169,6 @@ export function TrustScoreRing({
         />
       </svg>
 
-      {/* Score Content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
           className={cn(
@@ -187,7 +197,7 @@ export function TrustScoreRing({
 }
 
 interface TrustBadgeProps {
-  score: number;
+  score: number | null;
   className?: string;
 }
 
@@ -195,6 +205,20 @@ export function TrustBadge({
   score,
   className,
 }: TrustBadgeProps) {
+  if (score === null) {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/95 px-2.5 py-1 text-xs font-medium text-muted-foreground shadow-card backdrop-blur",
+          className,
+        )}
+      >
+        <ShieldCheck className="size-3.5" />
+        Assessment unavailable
+      </span>
+    );
+  }
+
   const band = riskBand(score);
   const tone = TONE[band];
 
@@ -207,9 +231,7 @@ export function TrustBadge({
       )}
     >
       <ShieldCheck className="size-3.5" />
-
       {score}
-
       <span className="font-medium text-muted-foreground">
         Trust
       </span>
@@ -218,7 +240,7 @@ export function TrustBadge({
 }
 
 interface RiskChipProps {
-  score: number;
+  score: number | null;
   className?: string;
 }
 
@@ -226,6 +248,19 @@ export function RiskChip({
   score,
   className,
 }: RiskChipProps) {
+  if (score === null) {
+    return (
+      <span
+        className={cn(
+          "inline-flex rounded-full bg-muted px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-widest text-muted-foreground",
+          className,
+        )}
+      >
+        Not assessed
+      </span>
+    );
+  }
+
   const band = riskBand(score);
 
   return (

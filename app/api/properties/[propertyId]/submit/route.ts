@@ -8,7 +8,6 @@ type RouteContext = {
   }>;
 };
 
-const TRUST_SCORE_THRESHOLD = 75;
 const MIN_IMAGES_REQUIRED = 5;
 
 export async function POST(
@@ -73,8 +72,7 @@ export async function POST(
     if (!latestAssessment) {
       return NextResponse.json(
         {
-          error: "Complete the Trust Score assessment before submitting.",
-        },
+error: "Complete the Listing Reliability Assessment before submitting.",        },
         { status: 400 },
       );
     }
@@ -93,17 +91,7 @@ export async function POST(
       );
     }
 
-    // 7. Enforce minimum Trust Score
-    if (latestAssessment.trustScore < TRUST_SCORE_THRESHOLD) {
-      return NextResponse.json(
-        {
-          error: `Your Trust Score must be at least ${TRUST_SCORE_THRESHOLD}/100 to submit.`,
-          trustScore: latestAssessment.trustScore,
-          threshold: TRUST_SCORE_THRESHOLD,
-        },
-        { status: 403 },
-      );
-    }
+
 
     // 8. Verify image count and submit atomically
     const result = await prisma.$transaction(async (tx) => {
@@ -184,14 +172,32 @@ export async function POST(
         id: property.id,
         status: "SUBMITTED",
       },
-      assessment: {
-        trustScore: latestAssessment.trustScore,
-        threshold: TRUST_SCORE_THRESHOLD,
-        listedRentOutsideRange:
-          latestAssessment.listedRentOutsideRange,
-        requiresAdminPriceReview:
-          latestAssessment.listedRentOutsideRange,
-      },
+assessment: {
+  trustScore: latestAssessment.trustScore,
+  scoreStatus:
+    (latestAssessment.signals as Array<{
+      key?: string;
+      status?: string;
+    }>).some(
+      (signal) =>
+        signal.key === "price_reasonableness" &&
+        signal.status === "UNAVAILABLE",
+    )
+      ? "PROVISIONAL"
+      : "COMPLETE",
+  listedRentOutsideRange:
+    latestAssessment.listedRentOutsideRange,
+  requiresAdminPriceReview:
+    latestAssessment.listedRentOutsideRange === true ||
+    (latestAssessment.signals as Array<{
+      key?: string;
+      status?: string;
+    }>).some(
+      (signal) =>
+        signal.key === "price_reasonableness" &&
+        signal.status === "UNAVAILABLE",
+    ),
+},
     });
   } catch (error) {
     console.error("Property submission error:", error);

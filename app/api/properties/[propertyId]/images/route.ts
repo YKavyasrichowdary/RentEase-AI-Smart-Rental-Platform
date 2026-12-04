@@ -67,6 +67,16 @@ export async function POST(
                 { status: 400 }
             );
         }
+          if (
+            !Number.isInteger(sortOrder) ||
+            sortOrder < 0 ||
+            sortOrder > 14
+        ) {
+            return NextResponse.json(
+                { message: "Image sort order must be between 0 and 14." },
+                { status: 400 },
+            );
+        }
 
         if (file.size === 0 || file.size >= MAX_IMAGE_SIZE) {
             return NextResponse.json(
@@ -101,21 +111,12 @@ export async function POST(
 
         if (existingImageCount >= MAX_IMAGES_PER_PROPERTY) {
             return NextResponse.json(
-                { message: "A property can have a maximum of 5 images." },
+                { message: "A property can have a maximum of 15 images." },
                 { status: 409 }
             );
         }
 
-        if (
-            !Number.isInteger(sortOrder) ||
-            sortOrder < 0 ||
-            sortOrder > 14
-        ) {
-            return NextResponse.json(
-                { message: "Image sort order must be between 0 and 14." },
-                { status: 400 },
-            );
-        }
+      
 
         const extension = {
             "image/jpeg": "jpg",
@@ -221,7 +222,7 @@ export async function POST(
         }
         if (error instanceof Error && error.message === "IMAGE_LIMIT_REACHED") {
             return NextResponse.json(
-                { message: "A property can have a maximum of 5 images." },
+                { message: "A property can have a maximum of 15 images." },
                 { status: 409 }
             );
         }

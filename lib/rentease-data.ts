@@ -39,7 +39,7 @@ export type Property = {
   baths: number;
   area: number;
   furnishing: "Unfurnished" | "Semi-furnished" | "Fully furnished";
-  trustScore: number;
+  trustScore: number | null;
   images: (string | StaticImageData)[];
   amenities: string[];
   description: string;
@@ -247,8 +247,14 @@ export const LOCATIONS = [
   { city: "Delhi", image: cityDelhi, listings: 1660, medianRent: 28000 },
 ];
 
-export function formatINR(value: number): string {
-  return "₹" + value.toLocaleString("en-IN");
+export function formatINR(
+  value: number | null | undefined
+): string {
+  if (value == null || !Number.isFinite(value)) {
+    return "Not available";
+  }
+
+  return "\u20B9" + value.toLocaleString("en-IN");
 }
 
 export function riskBand(score: number): RiskBand {

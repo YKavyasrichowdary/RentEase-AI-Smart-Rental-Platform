@@ -119,7 +119,7 @@ function adaptApiProperty(
         | "Semi-furnished"
         | "Fully furnished") || "Semi-furnished",
 
-    trustScore: assessment?.trustScore ?? 0,
+    trustScore: assessment?.trustScore ?? null,
 
     images:
       apiProp.images.length > 0
@@ -323,20 +323,27 @@ export default function SearchClient({
         return false;
       }
 
-      if (property.trustScore < filters.minTrust) {
-        return false;
-      }
+if (filters.minTrust > 0) {
+  if (
+    property.trustScore === null ||
+    property.trustScore < filters.minTrust
+  ) {
+    return false;
+  }
+}
 
       if (property.area < filters.minArea) {
         return false;
       }
 
-      if (
-        filters.lowerRisk &&
-        property.trustScore < 85
-      ) {
-        return false;
-      }
+if (filters.lowerRisk) {
+  if (
+    property.trustScore === null ||
+    property.trustScore < 85
+  ) {
+    return false;
+  }
+}
 
       if (
         filters.amenities.length > 0 &&

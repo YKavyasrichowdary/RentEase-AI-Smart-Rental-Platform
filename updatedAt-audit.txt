@@ -1,0 +1,86 @@
+﻿C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\properties\[propertyId]\decision\route.ts:158 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\properties\route.ts:32 -> updatedAt: "asc",
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\trust-score\route.ts:94 -> updatedAt: true,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\trust-score\route.ts:117 -> propertyUpdatedAt: true,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\trust-score\route.ts:123 -> updatedAt: "desc",
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\trust-score\route.ts:176 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\admin\trust-score\route.ts:206 -> propertyUpdatedAt: assessment.propertyUpdatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\landlord\properties\route.ts:31 -> updatedAt: "desc",
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\landlord\properties\route.ts:72 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\landlord\properties\route.ts:87 -> updatedAt: unit.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\landlord\properties\route.ts:118 -> propertyUpdatedAt:
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\assessment\route.ts:286 -> propertyUpdatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\images\route.ts:187 -> data: { updatedAt: new Date() },
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\images\route.ts:372 -> updatedAt: new Date(),
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\submit\route.ts:140 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\route.ts:572 -> updatedAt: existingProperty.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\route.ts:746 -> updatedAt: true,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\route.ts:791 -> updatedAt: unit.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\route.ts:795 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\[propertyId]\route.ts:821 -> propertyUpdatedAt: assessment.propertyUpdatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\route.ts:44 -> propertyUpdatedAt: new Date().toISOString(),
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\route.ts:47 -> updatedAt: new Date().toISOString(),
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\route.ts:633 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\api\properties\route.ts:648 -> propertyUpdatedAt: validAssessment.propertyUpdatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\admin\properties\[propertyId]\AdminPropertyReviewClient.tsx:38 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\admin\trust-score\trust-score-dashboard.tsx:24 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\admin\trust-score\trust-score-dashboard.tsx:44 -> propertyUpdatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\admin\AdminDashboardClient.tsx:49 -> propertyUpdatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\admin\AdminDashboardClient.tsx:74 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\properties\[propertyId]\LandlordPropertyDetailClient.tsx:42 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\properties\[propertyId]\LandlordPropertyDetailClient.tsx:58 -> propertyUpdatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\properties\[propertyId]\LandlordPropertyDetailClient.tsx:71 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\LandlordDashboardClient.tsx:89 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\LandlordDashboardClient.tsx:102 -> propertyUpdatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\landlord\LandlordDashboardClient.tsx:115 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\tenant\TenantDashboardClient.tsx:54 -> propertyUpdatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\dashboard\tenant\TenantDashboardClient.tsx:84 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\properties\[propertyId]\page.tsx:135 -> updatedAt: property.updatedAt,
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\app\properties\page.tsx:62 -> updatedAt: string;
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespace.ts:1066 -> updatedAt: 'updatedAt'
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespace.ts:1094 -> updatedAt: 'updatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespace.ts:1122 -> propertyUpdatedAt: 'propertyUpdatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespace.ts:1147 -> updatedAt: 'updatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespace.ts:1180 -> updatedAt: 'updatedAt'
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespaceBrowser.ts:88 -> updatedAt: 'updatedAt'
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespaceBrowser.ts:116 -> updatedAt: 'updatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespaceBrowser.ts:144 -> propertyUpdatedAt: 'propertyUpdatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespaceBrowser.ts:169 -> updatedAt: 'updatedAt',
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\internal\prismaNamespaceBrowser.ts:202 -> updatedAt: 'updatedAt'
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:72 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:98 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:125 -> updatedAt: number
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:342 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:2196 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\Property.ts:2649 -> readonly updatedAt: Prisma.FieldRef<"Property", 'DateTime'>
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:51 -> propertyUpdatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:63 -> propertyUpdatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:76 -> propertyUpdatedAt: number
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:229 -> propertyUpdatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:343 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:357 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:396 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:548 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:560 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:614 -> propertyUpdatedAt: Date | string
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:736 -> propertyUpdatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\PropertyAssessment.ts:1170 -> readonly propertyUpdatedAt: Prisma.FieldRef<"PropertyAssessment", 'DateTime'>
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:35 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:47 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:59 -> updatedAt: number
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:182 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:924 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalRequest.ts:1359 -> readonly updatedAt: Prisma.FieldRef<"RentalRequest", 'DateTime'>
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:51 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:64 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:77 -> updatedAt: number
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:230 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:861 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\RentalUnit.ts:1296 -> readonly updatedAt: Prisma.FieldRef<"RentalUnit", 'DateTime'>
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:35 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:46 -> updatedAt: Date | null
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:57 -> updatedAt: number
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:176 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:901 -> updatedAt: Date
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\generated\prisma\models\User.ts:1336 -> readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+C:\Users\Rajesh Kumar\Desktop\kavya-major-project\rentease\lib\rentease-property-adapter.ts:53 -> updatedAt: string | Date;

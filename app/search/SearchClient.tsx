@@ -129,7 +129,7 @@ function adaptApiProperty(
     baths: Number(property.bathrooms),
     area: Number(property.area),
     furnishing: property.furnishing as Property["furnishing"],
-    trustScore: assessment?.trustScore ?? 0,
+    trustScore: assessment?.trustScore ?? null,
     images: imageUrls.length
       ? imageUrls
       : [
@@ -334,21 +334,28 @@ export default function SearchClient({
       ) {
         return false;
       }
+      if (filters.minTrust > 0) {
+        if (
+          property.trustScore === null ||
+          property.trustScore < filters.minTrust
+        ) {
+          return false;
+        }
+      }
 
-      if (property.trustScore < filters.minTrust) {
-        return false;
+      if (filters.lowerRisk) {
+        if (
+          property.trustScore === null ||
+          property.trustScore < 85
+        ) {
+          return false;
+        }
       }
 
       if (property.area < filters.minArea) {
         return false;
       }
 
-      if (
-        filters.lowerRisk &&
-        property.trustScore < 85
-      ) {
-        return false;
-      }
 
       if (
         filters.amenities.length > 0 &&

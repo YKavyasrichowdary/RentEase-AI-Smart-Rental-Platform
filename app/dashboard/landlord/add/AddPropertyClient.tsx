@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -45,18 +45,28 @@ import {
 import {
   FormField,
 } from "@/components/rentease/landlord/FormField";
+type AssessmentSignal = {
+  key: string;
+  label: string;
+  weight: number;
+  score: number | null;
+  status: "AVAILABLE" | "UNAVAILABLE";
+  explanation: string;
+  warnings: string[];
+};
+
 type Assessment = {
   score: number;
-  signals: {
-    label: string;
-    score: number;
-  }[];
+  scoreStatus: "COMPLETE" | "PROVISIONAL";
+  availableWeight: number;
+  signals: AssessmentSignal[];
   issues: string[];
   estimate: {
     low: number;
-    high: number;
     mid: number;
-  };
+    high: number;
+    typicalAbsoluteError?: number;
+  } | null;
   listed: number;
 };
 
@@ -79,6 +89,9 @@ type PropertyForm = {
   baths: string;
   furnishing: string;
   description: string;
+  floor: string;
+  propertyAge: string;
+  parking: string;
 };
 
 type RentalMode = "ENTIRE_PROPERTY" | "INDIVIDUAL_ROOMS";
@@ -96,19 +109,21 @@ type RentalRoom = {
 };
 
 export default function AddPropertyClient() {
-  const [form, setForm] =
-    useState<PropertyForm>({
-      title: "",
-      type: "Apartment",
-      city: "Hyderabad",
-      locality: "",
-      rent: "",
-      area: "",
-      beds: "2",
-      baths: "2",
-      furnishing: "Semi-furnished",
-      description: "",
-    });
+  const [form, setForm] = useState<PropertyForm>({
+    title: "",
+    type: "Apartment",
+    city: "Hyderabad",
+    locality: "",
+    rent: "",
+    area: "",
+    beds: "2",
+    baths: "2",
+    furnishing: "Semi-furnished",
+    description: "",
+    floor: "",
+    propertyAge: "",
+    parking: "NONE",
+  });
 
   const [amenities, setAmenities] =
     useState<string[]>([]);
@@ -140,6 +155,58 @@ export default function AddPropertyClient() {
 
   const [rooms, setRooms] = useState<RentalRoom[]>([]);
 
+  const [localities, setLocalities] = useState<string[]>([]);
+  const [localityLoading, setLocalityLoading] = useState(true);
+  const [localityError, setLocalityError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadLocalities() {
+      try {
+        setLocalityLoading(true);
+        setLocalityError(null);
+
+        const response = await fetch("/api/ml/localities", {
+          cache: "no-store",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.error ?? "Unable to load supported localities."
+          );
+        }
+
+        if (!Array.isArray(data.localities)) {
+          throw new Error("Invalid locality data received.");
+        }
+
+        if (!cancelled) {
+          setLocalities(data.localities);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setLocalityError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load supported localities."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLocalityLoading(false);
+        }
+      }
+    }
+
+    loadLocalities();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const set = (
     key: keyof PropertyForm,
     value: string,
@@ -213,9 +280,9 @@ export default function AddPropertyClient() {
       next.title = "Give the listing a descriptive title.";
     }
 
-    if (form.locality.trim().length < 3) {
-      next.locality = "Add the locality or neighbourhood.";
-    }
+    if (!form.locality || !localities.includes(form.locality)) {
+  next.locality = "Select a supported Hyderabad locality.";
+}
 
     if (
       rentalMode === "ENTIRE_PROPERTY" ||
@@ -265,6 +332,30 @@ export default function AddPropertyClient() {
         )
       ) {
         next.rooms = "Enter a valid area in sq ft for every room.";
+      }
+
+      if (
+        form.floor === "" ||
+        !Number.isInteger(Number(form.floor)) ||
+        Number(form.floor) < 0 ||
+        Number(form.floor) > 200
+      ) {
+        next.floor = "Enter a floor number between 0 and 200.";
+      }
+
+      if (
+        form.propertyAge !== "" &&
+        (!Number.isInteger(Number(form.propertyAge)) ||
+          Number(form.propertyAge) < 0 ||
+          Number(form.propertyAge) > 200)
+      ) {
+        next.propertyAge = "Property age must be between 0 and 200 years.";
+      }
+
+      if (
+        !["BOTH", "TWO_WHEELER", "FOUR_WHEELER", "NONE"].includes(form.parking)
+      ) {
+        next.parking = "Select a valid parking option.";
       }
 
       if (
@@ -344,6 +435,9 @@ export default function AddPropertyClient() {
         area: Number(form.area),
         bedrooms: Number(form.beds),
         bathrooms: Number(form.baths),
+        floor: Number(form.floor),
+        propertyAge: form.propertyAge === "" ? null : Number(form.propertyAge),
+        parking: form.parking,
         furnishing: form.furnishing,
         amenities,
         latitude: null,
@@ -524,6 +618,8 @@ export default function AddPropertyClient() {
 
       setAssessment({
         score: serverAssessment.trustScore,
+        scoreStatus: serverAssessment.scoreStatus,
+        availableWeight: serverAssessment.availableWeight,
         signals: serverAssessment.signals,
         issues,
         estimate: serverAssessment.estimate,
@@ -531,7 +627,7 @@ export default function AddPropertyClient() {
       });
 
       toast.success("Property assessment completed", {
-        description: `Server-generated Trust Score: ${serverAssessment.trustScore}/100.`,
+        description: `Server-generated Listing Reliability Score: ${serverAssessment.trustScore}/100.`,
       });
     } catch (error) {
       console.error(
@@ -555,10 +651,7 @@ export default function AddPropertyClient() {
       return;
     }
 
-    if (assessment.score < 75) {
-      toast.error("Your Trust Score must be at least 75 to submit.");
-      return;
-    }
+
 
     setLoading(true);
 
@@ -722,7 +815,7 @@ export default function AddPropertyClient() {
     <DashboardShell
       role="Landlord"
       title="Add a property"
-      subtitle="Publish a listing and RentEase generates a trust assessment and rent estimate before it goes live."
+      subtitle="Publish a listing and RentEase generates a listing reliability assessment and rent estimate before it goes live."
       nav={[
         {
           label: "Overview",
@@ -1056,17 +1149,38 @@ export default function AddPropertyClient() {
               label="Locality"
               error={errors.locality}
             >
-              <Input
+              <Select
                 value={form.locality}
-                onChange={(event) =>
-                  set(
-                    "locality",
-                    event.target.value,
-                  )
-                }
-                placeholder="Gachibowli"
-              />
+                onValueChange={(value) => {
+                  if (value) set("locality", value);
+                }}
+                disabled={localityLoading || localities.length === 0}
+              >
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={
+                      localityLoading
+                        ? "Loading localities..."
+                        : "Select locality"
+                    }
+                  />
+                </SelectTrigger>
+
+                <SelectContent>
+                  {localities.map((locality) => (
+                    <SelectItem key={locality} value={locality}>
+                      {locality}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormField>
+
+            {localityError && (
+              <p className="text-sm text-destructive">
+                {localityError}
+              </p>
+            )}
 
             {(
               rentalMode === "ENTIRE_PROPERTY" ||
@@ -1202,6 +1316,50 @@ export default function AddPropertyClient() {
                       {number}
                     </SelectItem>
                   ))}
+                </SelectContent>
+              </Select>
+            </FormField>
+            <FormField label="Floor number" error={errors.floor}>
+              <Input
+                type="number"
+                min="0"
+                max="200"
+                step="1"
+                value={form.floor}
+                onChange={(event) =>
+                  set("floor", event.target.value.replace(/[^0-9]/g, ""))
+                }
+                placeholder="Enter floor number"
+              />
+            </FormField>
+
+            <FormField label="Property age (years)" error={errors.propertyAge}>
+              <Input
+                type="number"
+                min="0"
+                max="200"
+                step="1"
+                value={form.propertyAge}
+                onChange={(event) =>
+                  set("propertyAge", event.target.value.replace(/[^0-9]/g, ""))
+                }
+                placeholder="Optional"
+              />
+            </FormField>
+
+            <FormField label="Parking availability" error={errors.parking}>
+              <Select
+                value={form.parking}
+                onValueChange={(value) => value && set("parking", value)}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Choose parking availability" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="BOTH">Two-wheeler and four-wheeler</SelectItem>
+                  <SelectItem value="TWO_WHEELER">Two-wheeler only</SelectItem>
+                  <SelectItem value="FOUR_WHEELER">Four-wheeler only</SelectItem>
+                  <SelectItem value="NONE">No parking</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -1342,7 +1500,7 @@ export default function AddPropertyClient() {
                 {loading ? "Saving and generating assessment…" : "Save"}
               </Button>
 
-              {assessment && assessment.score >= 75 && (
+              {assessment && (
                 <Button
                   type="button"
                   size="lg"
@@ -1361,7 +1519,7 @@ export default function AddPropertyClient() {
         <div className="lg:sticky lg:top-24">
           {loading ? (
             <Panel
-              title="Listing Trust Assessment"
+              title="Listing Reliability Assessment"
               description="Reviewing your listing…"
             >
               <div className="space-y-4">
@@ -1380,17 +1538,11 @@ export default function AddPropertyClient() {
             />
           ) : (
             <Panel
-              title="Listing Trust Assessment"
+              title="Listing Reliability Assessment"
               description="Submit the form to generate a trust assessment, risk indicators and a rent estimate."
             >
               <Disclaimer>
-                RentEase assesses listing risk
-                from completeness, price
-                consistency, image similarity,
-                location consistency and
-                information quality. It does
-                not verify ownership or legal
-                title.
+                The Listing Reliability Assessment evaluates listing completeness, price reasonableness, listing consistency, photo coverage, and location data quality. The score is an indicative assessment based on the information provided and available rent-estimation data. It does not verify landlord identity, property ownership or legal title, the physical property address, or photo authenticity. If rent-estimation data is unavailable, the assessment may be provisional and require manual review.
               </Disclaimer>
             </Panel>
           )}
